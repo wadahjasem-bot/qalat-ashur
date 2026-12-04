@@ -1,8 +1,8 @@
 {
-  "id": "iq.ashur.school",
+  "id": "/qalat-ashur/",
   "name": "ثانوية قلعة آشور للبنين",
   "short_name": "قلعة آشور",
-  "description": "منظومة الإدارة المدرسية الذكية وسجل الدرجات الإلكتروني لثانوية قلعة آشور للبنين - تربية آشور",
+  "description": "منظومة الإدارة المدرسية الذكية وسجل الدرجات الإلكتروني لثانوية قلعة آشور للبنين",
   "start_url": "/qalat-ashur/",
   "scope": "/qalat-ashur/",
   "display": "standalone",
@@ -13,15 +13,15 @@
   "background_color": "#f3faf7",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3976/3976625.png",
+      "src": "icon.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/192/3976/3976625.png",
+      "src": "icon.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
