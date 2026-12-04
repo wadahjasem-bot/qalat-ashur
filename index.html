@@ -256,7 +256,6 @@
 
   <!-- القائمة الجانبية للحاسوب (Sidebar) -->
   <aside class="no-print hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 right-0 bg-gradient-to-b from-emerald-900 via-emerald-800 to-emerald-900 text-white shadow-2xl z-30">
-    <!-- شعار المدرسة -->
     <div class="p-6 flex items-center gap-3 border-b border-emerald-700/60">
       <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-mint-500 flex items-center justify-center shadow-lg border border-white/30 shrink-0">
         <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
@@ -270,7 +269,6 @@
       </div>
     </div>
 
-    <!-- روابط التنقل -->
     <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
       <button onclick="switchTab('portals')" id="nav-portals" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-bold transition-all bg-white/15 text-white shadow-inner border border-white/15">
         <i data-lucide="key-round" class="w-5 h-5 text-orange-400"></i>
@@ -305,7 +303,6 @@
       </div>
     </nav>
 
-    <!-- توقيع المطور / المشرف -->
     <div class="p-4 m-4 rounded-2xl bg-emerald-950/60 border border-emerald-700/50 text-center space-y-1">
       <p class="text-[11px] text-emerald-300 font-semibold">إعداد وتصميم</p>
       <p class="text-sm font-extrabold text-gold-400 flex items-center justify-center gap-1.5">
@@ -317,7 +314,6 @@
 
   <!-- المحتوى الرئيسي -->
   <main class="flex-1 md:mr-72 min-h-screen flex flex-col">
-    <!-- الشريط العلوي -->
     <header class="no-print sticky top-0 z-20 bg-white/85 backdrop-blur-md border-b border-emerald-100 px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-sm">
       <div class="flex items-center gap-3">
         <div class="md:hidden w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow">
@@ -341,10 +337,9 @@
       </div>
     </header>
 
-    <!-- منطقة عرض الأقسام -->
     <div class="p-4 sm:p-8 pb-24 md:pb-8 flex-1 max-w-7xl w-full mx-auto">
 
-      <!-- ==================== 0. شاشة قفل الإدارة ==================== -->
+      <!-- 0. شاشة قفل الإدارة -->
       <section id="section-admin-gate" class="hidden py-6">
         <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-md mx-auto text-center space-y-5 border-t-4 border-t-amber-500">
           <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center mx-auto shadow-lg">
@@ -373,7 +368,7 @@
         </div>
       </section>
 
-      <!-- ==================== 1. لوحة التحكم الرئيسية ==================== -->
+      <!-- 1. لوحة التحكم الرئيسية -->
       <section id="section-dashboard" class="hidden space-y-6">
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-emerald-800 via-emerald-700 to-teal-600 text-white p-6 sm:p-8 shadow-soft-3d">
           <div class="relative z-10 max-w-2xl">
@@ -514,7 +509,7 @@
         </div>
       </section>
 
-      <!-- ==================== 2. إدارة الطلاب والمدرسين (EMIS) ==================== -->
+      <!-- 2. إدارة الطلاب والمدرسين (EMIS) -->
       <section id="section-people" class="hidden space-y-5">
         <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
           <div class="flex bg-emerald-100/70 p-1.5 rounded-2xl w-fit">
@@ -598,7 +593,7 @@
         </div>
       </section>
 
-      <!-- ==================== 3. سجل الدرجات الإلكتروني الذكي ==================== -->
+      <!-- 3. سجل الدرجات الإلكتروني الذكي -->
       <section id="section-grades" class="hidden space-y-6">
         <div class="glass-card rounded-3xl p-5 space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -689,7 +684,7 @@
         </div>
       </section>
 
-      <!-- ==================== 4. الجداول المدرسية والامتحانية ==================== -->
+      <!-- 4. الجداول المدرسية والامتحانية -->
       <section id="section-schedules" class="hidden space-y-6">
         <div class="glass-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
@@ -750,7 +745,7 @@
         </div>
       </section>
 
-      <!-- ==================== 5. قسم الأرقام السرية وبوابات الدخول ==================== -->
+      <!-- 5. قسم الأرقام السرية وبوابات الدخول -->
       <section id="section-portals" class="space-y-6">
         <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
           <div class="flex flex-wrap gap-2">
@@ -842,7 +837,7 @@
           </div>
         </div>
 
-        <!-- (ب) بوابة دخول المدرس لإدخال الدرجات (تدعم تعدد المواد للمدرس الواحد) -->
+        <!-- (ب) بوابة دخول المدرس لإدخال الدرجات -->
         <div id="portal-view-teacher_login" class="hidden space-y-6">
           <div id="teacher-login-box" class="glass-card rounded-3xl p-6 sm:p-10 max-w-lg mx-auto text-center space-y-5 border-t-4 border-t-orange-500">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center mx-auto shadow-lg">
@@ -980,7 +975,7 @@
     </div>
   </main>
 
-  <!-- شريط التنقل السفلي للهواتف المحمولة (خلفية برتقالية ذهبية وأيقونات ونصوص سوداء غامقة واضحة) -->
+  <!-- شريط التنقل السفلي للهواتف المحمولة -->
   <nav class="no-print md:hidden fixed bottom-2 inset-x-3 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-amber-500 border-2 border-amber-700 flex justify-around items-center py-2 px-1 z-30 shadow-2xl">
     <button onclick="switchTab('portals')" id="mob-nav-portals" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl bg-white/80 text-slate-950 font-extrabold text-[11px] shadow-sm">
       <i data-lucide="key-round" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
@@ -1006,7 +1001,6 @@
 
   <!-- ==================== النوافذ المنبثقة (Modals) ==================== -->
 
-  <!-- 1. نافذة إضافة أو تعديل طالب / مدرس (تدعم اختيار أكثر من مادة للمدرس الواحد) -->
   <div id="modal-add-person" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-emerald-100 space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1082,7 +1076,6 @@
     </div>
   </div>
 
-  <!-- 2. نافذة استيراد جدول (صورة / PDF / Word) -->
   <div id="modal-upload-schedule" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-emerald-100 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1120,7 +1113,6 @@
     </div>
   </div>
 
-  <!-- 3. نافذة معاينة الملفات المرفوعة -->
   <div id="modal-preview-file" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-4xl w-full p-5 shadow-2xl flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
@@ -1139,7 +1131,6 @@
     </div>
   </div>
 
-  <!-- 4. نافذة تغيير رمز دخول الإدارة -->
   <div id="modal-admin-pin" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1157,7 +1148,6 @@
     </div>
   </div>
 
-  <!-- إشعار عائم (Toast Notification) -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-emerald-900 text-white px-5 py-3 rounded-2xl shadow-xl border border-emerald-500/40 flex items-center gap-2.5 text-sm font-bold">
       <i data-lucide="check-circle-2" class="w-5 h-5 text-gold-400"></i>
@@ -1165,9 +1155,7 @@
     </div>
   </div>
 
-  <!-- ==================== البرمجة والمنطق التفاعلي ==================== -->
   <script>
-    // 1. قاعدة بيانات الطلاب الحقيقية المستخرجة من ملفات EMIS الـ 6 لثانوية قلعة آشور للبنين (289 طالباً)
     const DEFAULT_STUDENTS = [
       {"name": "أوراس طه حسن", "grade": "الأول المتوسط", "section": "أ", "nationalId": "201467895293"},
       {"name": "احمد جبر احمد", "grade": "الأول المتوسط", "section": "أ", "nationalId": "201348471787"},
@@ -1460,7 +1448,6 @@
       {"name": "ياسر محمد عجيل", "grade": "السادس العلمي", "section": "أ", "nationalId": "200516208732"}
     ];
 
-    // قائمة الهيئة التدريسية الحقيقية المستخرجة من ملف EMIS لثانوية قلعة آشور للبنين (16 تدريسي)
     const DEFAULT_TEACHERS = [
       { id: 'tr_1', name: 'وضاح جاسم محمد جواد اللهيبي', subjects: ['الأحياء'], specialty: 'الأحياء', empType: 'ملاك', teacherNum: '113983221', emisId: '198500458732' },
       { id: 'tr_2', name: 'فخري ذياب محمد محمود المحمود', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005259', emisId: '199503328085' },
@@ -1480,7 +1467,6 @@
       { id: 'tr_16', name: 'خلف وسمي محمد محمود الجبوري', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '199716961396' }
     ];
 
-    // 2. إعدادات الصفوف الدراسية والمواد المقررة
     const CLASSES_CONFIG = [
       { id: '1st_mid', name: 'الأول المتوسط', hasTwoSections: true, badge: 'شعبتان (أ و ب) • + الاجتماعيات والأخلاقية' },
       { id: '2nd_mid', name: 'الثاني المتوسط', hasTwoSections: false, badge: 'شعبة (أ) • + الاجتماعيات والأخلاقية' },
@@ -1540,7 +1526,6 @@
       return subjects;
     }
 
-    // 3. حالة التطبيق والتخزين المحلي
     const STORAGE_KEY = 'qalat_ashur_school_v4';
     const DEFAULT_ADMIN_PIN = '201591';
 
@@ -3158,16 +3143,8 @@
         window.CloudSyncEngine.init();
       }
 
-      // تسجيل Service Worker مدمج لتفعيل خصائص تطبيق الأندرويد (PWA / PWABuilder)
       if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', e => self.skipWaiting());
-          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
+        navigator.serviceWorker.register('sw.js').catch(() => {});
       }
     };
   </script>
