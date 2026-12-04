@@ -1,8 +1,8 @@
-const CACHE_NAME = 'qalat-ashur-v1';
+const CACHE_NAME = 'qalat-ashur-v2';
 const ASSETS = [
-  '/qalat-ashur/',
-  '/qalat-ashur/index.html',
-  '/qalat-ashur/manifest.json'
+  './',
+  './index.html',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
