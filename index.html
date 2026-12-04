@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ثانوية قلعة آشور للبنين - منظومة الإدارة المدرسية الذكية</title>
+  <!-- إعدادات تطبيق الأندرويد و PWABuilder -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3976/3976625.png" />
   <!-- خط القاهرة العربي العصري -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3150,6 +3156,18 @@
 
       if (window.CloudSyncEngine) {
         window.CloudSyncEngine.init();
+      }
+
+      // تسجيل Service Worker مدمج لتفعيل خصائص تطبيق الأندرويد (PWA / PWABuilder)
+      if ('serviceWorker' in navigator) {
+        const swCode = `
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+        `;
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
       }
     };
   </script>
