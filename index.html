@@ -316,6 +316,12 @@
       box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
       background-color: #ecfdf5;
     }
+    .grade-input.grade-fail {
+      color: #dc2626 !important;
+      border-color: #f87171 !important;
+      background-color: #fef2f2 !important;
+      font-weight: 800 !important;
+    }
 
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
@@ -525,12 +531,18 @@
             <span class="text-xs font-extrabold text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">منطقة محمية للخصوصية</span>
             <h3 class="text-xl font-extrabold text-emerald-950 mt-2">تسجيل دخول إدارة المدرسة</h3>
             <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              للحفاظ على سرية بيانات الطلاب وأرقامهم السرية وسجلات الدرجات والغياب، يرجى إدخال رمز الإدارة السري للمتابعة.
+              للحفاظ على سرية بيانات الطلاب وأرقامهم السرية وسجلات الدرجات والغياب، يرجى إدخال اسم المستخدم والرقم السري للإدارة (6 أرقام).
             </p>
           </div>
-          <div class="space-y-2 text-right">
-            <label class="block text-xs font-bold text-emerald-950">الرمز السري للإدارة:</label>
-            <input type="password" id="admin-pass-input" placeholder="••••••" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-3 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
+          <div class="space-y-3 text-right">
+            <div>
+              <label class="block text-xs font-bold text-emerald-950 mb-1">اسم المستخدم للإدارة:</label>
+              <input type="text" id="admin-user-input" placeholder="مثال: admin" onkeydown="if(event.key==='Enter') document.getElementById('admin-pass-input').focus()" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-emerald-950 mb-1">الرقم السري للإدارة (6 أرقام):</label>
+              <input type="password" id="admin-pass-input" maxlength="6" placeholder="••••••" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-3 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
+            </div>
           </div>
           <div class="flex gap-2">
             <button onclick="switchTab('portals')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs sm:text-sm transition">
@@ -555,7 +567,7 @@
               </span>
               <button onclick="openChangeAdminPinModal()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/90 hover:bg-amber-500 text-white text-xs font-bold shadow transition">
                 <i data-lucide="key" class="w-3 h-3"></i>
-                <span>تغيير رمز الإدارة</span>
+                <span>تغيير بيانات دخول الإدارة</span>
               </button>
             </div>
             <h3 class="text-2xl sm:text-3xl font-extrabold mb-2 leading-snug">ثانوية قلعة آشور للبنين</h3>
@@ -1190,11 +1202,17 @@
             <div>
               <span class="inline-block text-[11px] font-extrabold bg-emerald-950/60 text-amber-300 border border-orange-400/60 px-3 py-0.5 rounded-full mb-2">الهيئة التدريسية</span>
               <h3 class="text-xl font-extrabold text-white">بوابة دخول المدرس (الدرجات والحضور)</h3>
-              <p class="text-xs text-emerald-100 mt-1">أدخل الرقم السري الخاص بك لفتح سجل الدرجات والحضور للمواد المكلف بتدريسها</p>
+              <p class="text-xs text-emerald-100 mt-1">أدخل اسم المستخدم والرقم السري (6 أرقام) لفتح سجل الدرجات والحضور</p>
             </div>
             <div class="space-y-3 text-right">
-              <label class="block text-xs font-extrabold text-amber-200">الرقم السري للمدرس:</label>
-              <input type="text" id="teacher-pin-input" maxlength="4" placeholder="••••" onkeydown="if(event.key==='Enter') loginTeacherByPin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-3 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
+              <div>
+                <label class="block text-xs font-extrabold text-amber-200 mb-1">اسم المستخدم للمدرس:</label>
+                <input type="text" id="teacher-user-input" placeholder="مثال: t101" onkeydown="if(event.key==='Enter') document.getElementById('teacher-pin-input').focus()" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
+              </div>
+              <div>
+                <label class="block text-xs font-extrabold text-amber-200 mb-1">الرقم السري للمدرس (6 أرقام):</label>
+                <input type="password" id="teacher-pin-input" maxlength="6" placeholder="••••••" onkeydown="if(event.key==='Enter') loginTeacherByPin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-3 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
+              </div>
             </div>
             <button onclick="loginTeacherByPin()" class="w-full portal-btn-glossy-blue-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
               <i data-lucide="log-in" class="w-4 h-4 text-amber-200 relative z-10"></i>
@@ -1501,6 +1519,10 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">المواد الدراسية المكلف بتدريسها (يمكن اختيار أكثر من مادة):</label>
           <div id="person-form-subjects-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40"></div>
         </div>
+        <div>
+          <label class="block text-xs font-bold text-emerald-900 mb-1">اسم المستخدم لدخول المدرس:</label>
+          <input type="text" id="person-form-username" placeholder="مثال: t101" class="w-full px-3 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none text-sm font-mono font-extrabold bg-emerald-50/30" />
+        </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">نوع التوظيف:</label>
@@ -1523,9 +1545,9 @@
       </div>
 
       <div>
-        <label class="block text-xs font-bold text-emerald-900 mb-1">الرقم السري للدخول (4 أرقام):</label>
+        <label id="person-form-pin-label" class="block text-xs font-bold text-emerald-900 mb-1">الرقم السري للدخول (4 أرقام):</label>
         <div class="flex gap-2">
-          <input type="text" id="person-form-pin" maxlength="4" placeholder="مثال: 4821" class="flex-1 px-4 py-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-base font-mono font-extrabold text-center tracking-widest bg-amber-50/30" />
+          <input type="text" id="person-form-pin" maxlength="6" placeholder="مثال: 4821" class="flex-1 px-4 py-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-base font-mono font-extrabold text-center tracking-widest bg-amber-50/30" />
           <button type="button" onclick="fillRandomPinInForm()" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs flex items-center gap-1 transition shrink-0" title="توليد رقم عشوائي">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span>توليد</span>
@@ -1591,26 +1613,26 @@
           <button onclick="closeModal('modal-preview-file')" class="text-slate-400 hover:text-slate-700 p-1">
             <i data-lucide="x" class="w-6 h-6"></i>
           </button>
-        </div>
-      </div>
-      <div id="preview-file-content" class="flex-1 overflow-auto flex items-center justify-center bg-slate-100 rounded-2xl p-4 min-h-[300px]"></div>
-    </div>
-  </div>
-
-  <!-- نافذة تغيير رمز الإدارة -->
+  <!-- نافذة تغيير بيانات الإدارة -->
   <div id="modal-admin-pin" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-extrabold text-lg text-emerald-950">تغيير الرقم السري للإدارة</h3>
+        <h3 class="font-extrabold text-lg text-emerald-950">تغيير اسم المستخدم والرقم السري للإدارة</h3>
         <button onclick="closeModal('modal-admin-pin')" class="text-slate-400 hover:text-slate-600">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <p class="text-xs text-slate-500">أدخل الرمز السري الجديد الخاص بإدارة المدرسة (4 إلى 8 أرقام):</p>
-      <input type="text" id="new-admin-pin-input" maxlength="8" placeholder="مثال: 201591" class="w-full text-center tracking-widest font-mono text-xl font-extrabold py-3 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none" />
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستخدم للإدارة:</label>
+        <input type="text" id="new-admin-user-input" placeholder="مثال: admin" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none" />
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">الرقم السري الجديد للإدارة (6 أرقام بالضبط):</label>
+        <input type="text" id="new-admin-pin-input" maxlength="6" placeholder="مثال: 201591" class="w-full text-center tracking-widest font-mono text-xl font-extrabold py-3 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none" />
+      </div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="closeModal('modal-admin-pin')" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 bg-slate-100">إلغاء</button>
-        <button onclick="saveNewAdminPin()" class="btn-emerald-3d px-5 py-2 rounded-xl text-sm font-bold text-white">حفظ الرمز الجديد</button>
+        <button onclick="saveNewAdminPin()" class="btn-emerald-3d px-5 py-2 rounded-xl text-sm font-bold text-white">حفظ البيانات الجديدة</button>
       </div>
     </div>
   </div>
@@ -1916,22 +1938,22 @@
     ];
 
     const DEFAULT_TEACHERS = [
-      { id: 'tr_1', name: 'وضاح جاسم محمد جواد اللهيبي', subjects: ['الأحياء'], specialty: 'الأحياء', empType: 'ملاك', teacherNum: '113983221', emisId: '198500458732' },
-      { id: 'tr_2', name: 'فخري ذياب محمد محمود المحمود', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005259', emisId: '199503328085' },
-      { id: 'tr_3', name: 'حارث اسماعيل حسين فرج الحماده', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '114010573', emisId: '198471609883' },
-      { id: 'tr_4', name: 'محمود عبدالله احمد عيسى الجبوري', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005148', emisId: '199190280065' },
-      { id: 'tr_5', name: 'احمد محمود عبدالله دلي الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '151975868', emisId: '198981231699' },
-      { id: 'tr_6', name: 'وليد محمد خاير حمد الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '113983193', emisId: '198010139200' },
-      { id: 'tr_7', name: 'حسين خلف محمد محمود الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '152084246', emisId: '199495188134' },
-      { id: 'tr_8', name: 'محمد اسماعيل خليل محمود سنبس', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '152032625', emisId: '199532282465' },
-      { id: 'tr_9', name: 'فهد علي محمد صالح الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '113983205', emisId: '198357606644' },
-      { id: 'tr_10', name: 'علي احمد علي صالح الصالح', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '113937174', emisId: '197933499445' },
-      { id: 'tr_11', name: 'احمد خضر صالح محمد عبدالله', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '140954261', emisId: '199532792639' },
-      { id: 'tr_12', name: 'اياد سالم احمد عطيه الجبوري', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005053', emisId: '199477423121' },
-      { id: 'tr_13', name: 'وضاح احمد صالح محمد العبدالله', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '140955516', emisId: '199532947991' },
-      { id: 'tr_14', name: 'طه محمد طه محمود حماده', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '200363615158' },
-      { id: 'tr_15', name: 'نايف مسلط حليو محمد السحل', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '199152523057' },
-      { id: 'tr_16', name: 'خلف وسمي محمد محمود الجبوري', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '199716961396' }
+      { id: 'tr_1', username: 't101', name: 'وضاح جاسم محمد جواد اللهيبي', subjects: ['الأحياء'], specialty: 'الأحياء', empType: 'ملاك', teacherNum: '113983221', emisId: '198500458732' },
+      { id: 'tr_2', username: 't102', name: 'فخري ذياب محمد محمود المحمود', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005259', emisId: '199503328085' },
+      { id: 'tr_3', username: 't103', name: 'حارث اسماعيل حسين فرج الحماده', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '114010573', emisId: '198471609883' },
+      { id: 'tr_4', username: 't104', name: 'محمود عبدالله احمد عيسى الجبوري', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005148', emisId: '199190280065' },
+      { id: 'tr_5', username: 't105', name: 'احمد محمود عبدالله دلي الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '151975868', emisId: '198981231699' },
+      { id: 'tr_6', username: 't106', name: 'وليد محمد خاير حمد الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '113983193', emisId: '198010139200' },
+      { id: 'tr_7', username: 't107', name: 'حسين خلف محمد محمود الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '152084246', emisId: '199495188134' },
+      { id: 'tr_8', username: 't108', name: 'محمد اسماعيل خليل محمود سنبس', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '152032625', emisId: '199532282465' },
+      { id: 'tr_9', username: 't109', name: 'فهد علي محمد صالح الجبوري', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '113983205', emisId: '198357606644' },
+      { id: 'tr_10', username: 't110', name: 'علي احمد علي صالح الصالح', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '113937174', emisId: '197933499445' },
+      { id: 'tr_11', username: 't111', name: 'احمد خضر صالح محمد عبدالله', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '140954261', emisId: '199532792639' },
+      { id: 'tr_12', username: 't112', name: 'اياد سالم احمد عطيه الجبوري', subjects: [], specialty: 'غير محدد', empType: 'عقد', teacherNum: '11005053', emisId: '199477423121' },
+      { id: 'tr_13', username: 't113', name: 'وضاح احمد صالح محمد العبدالله', subjects: [], specialty: 'غير محدد', empType: 'ملاك', teacherNum: '140955516', emisId: '199532947991' },
+      { id: 'tr_14', username: 't114', name: 'طه محمد طه محمود حماده', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '200363615158' },
+      { id: 'tr_15', username: 't115', name: 'نايف مسلط حليو محمد السحل', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '199152523057' },
+      { id: 'tr_16', username: 't116', name: 'خلف وسمي محمد محمود الجبوري', subjects: [], specialty: 'غير محدد', empType: 'محاضر مجاني', teacherNum: '-', emisId: '199716961396' }
     ];
 
     const CLASSES_CONFIG = [
@@ -1991,12 +2013,12 @@
         subjects.splice(3, 0, 'جرائم البعث');
       }
       return subjects;
-    }
-
-    const STORAGE_KEY = 'qalat_ashur_school_v5';
+    const STORAGE_KEY = 'qalat_ashur_school_v6';
+    const DEFAULT_ADMIN_USER = 'admin';
     const DEFAULT_ADMIN_PIN = '201591';
 
     let appState = {
+      adminUsername: DEFAULT_ADMIN_USER,
       adminPin: DEFAULT_ADMIN_PIN,
       students: [],
       teachers: [],
@@ -2245,34 +2267,44 @@
     }
 
     function verifyAdminLogin() {
-      const entered = (document.getElementById('admin-pass-input').value || '').trim();
-      const correctPin = String(appState.adminPin || DEFAULT_ADMIN_PIN);
-      if (entered === correctPin) {
+      const enteredUser = (document.getElementById('admin-user-input').value || '').trim().toLowerCase();
+      const enteredPin = (document.getElementById('admin-pass-input').value || '').trim();
+      const correctUser = String(appState.adminUsername || DEFAULT_ADMIN_USER).trim().toLowerCase();
+      const correctPin = String(appState.adminPin || DEFAULT_ADMIN_PIN).trim();
+      if (enteredUser === correctUser && enteredPin === correctPin) {
         isAdminUnlocked = true;
+        document.getElementById('admin-user-input').value = '';
         document.getElementById('admin-pass-input').value = '';
         updateAdminUIState();
         showToast('تم فتح لوحة تحكم الإدارة بنجاح');
         switchTab(pendingAdminTab || 'dashboard');
       } else {
-        showToast('الرمز السري للإدارة غير صحيح!');
+        showToast('اسم المستخدم أو الرقم السري للإدارة غير صحيح!');
       }
     }
 
     function openChangeAdminPinModal() {
+      document.getElementById('new-admin-user-input').value = appState.adminUsername || DEFAULT_ADMIN_USER;
       document.getElementById('new-admin-pin-input').value = appState.adminPin || DEFAULT_ADMIN_PIN;
       document.getElementById('modal-admin-pin').classList.remove('hidden');
     }
 
     function saveNewAdminPin() {
+      const newUser = (document.getElementById('new-admin-user-input').value || '').trim();
       const val = (document.getElementById('new-admin-pin-input').value || '').trim();
-      if (!/^\d{4,8}$/.test(val)) {
-        showToast('يجب أن يتكون الرمز السري من 4 إلى 8 أرقام');
+      if (!newUser || newUser.length < 3) {
+        showToast('يرجى إدخال اسم مستخدم صحيح (3 أحرف على الأقل)');
         return;
       }
+      if (!/^\d{6}$/.test(val)) {
+        showToast('يجب أن يتكون الرقم السري للإدارة من 6 أرقام بالضبط');
+        return;
+      }
+      appState.adminUsername = newUser;
       appState.adminPin = val;
       saveState();
       closeModal('modal-admin-pin');
-      showToast(`تم تحديث رمز الإدارة السري إلى: ${val}`);
+      showToast(`تم تحديث بيانات الإدارة (${newUser} / ${val})`);
     }
 
     function getAllUsedPinsSet(excludeId = null) {
@@ -2286,34 +2318,61 @@
       return used;
     }
 
-    function generateUniquePin(existingSet) {
+    function getAllUsedUsernamesSet(excludeId = null) {
+      const used = new Set();
+      appState.teachers.forEach(t => {
+        if (t.id !== excludeId && t.username) used.add(String(t.username).toLowerCase());
+      });
+      return used;
+    }
+
+    function generateUniquePin(existingSet, digits = 4) {
       let pin;
       let attempts = 0;
+      const min = digits === 6 ? 100000 : 1000;
+      const span = digits === 6 ? 900000 : 9000;
       do {
-        pin = String(Math.floor(1000 + Math.random() * 9000));
+        pin = String(Math.floor(min + Math.random() * span));
         attempts++;
-      } while (existingSet.has(pin) && attempts < 9000);
+      } while (existingSet.has(pin) && attempts < 20000);
       existingSet.add(pin);
       return pin;
     }
 
+    function generateNextTeacherUsername(existingSet) {
+      let num = 101;
+      while (existingSet.has('t' + num)) {
+        num++;
+      }
+      const uname = 't' + num;
+      existingSet.add(uname);
+      return uname;
+    }
+
     function ensureAllPinsExist() {
-      const used = new Set();
+      const usedPins = new Set();
+      const usedUsernames = new Set();
       let changed = false;
       appState.students.forEach(s => {
-        if (!s.pin || String(s.pin).length !== 4 || used.has(String(s.pin))) {
-          s.pin = generateUniquePin(used);
+        if (!s.pin || String(s.pin).length !== 4 || usedPins.has(String(s.pin))) {
+          s.pin = generateUniquePin(usedPins, 4);
           changed = true;
         } else {
-          used.add(String(s.pin));
+          usedPins.add(String(s.pin));
         }
       });
-      appState.teachers.forEach(t => {
-        if (!t.pin || String(t.pin).length !== 4 || used.has(String(t.pin))) {
-          t.pin = generateUniquePin(used);
+      appState.teachers.forEach((t, idx) => {
+        if (!t.username || usedUsernames.has(String(t.username).toLowerCase())) {
+          t.username = generateNextTeacherUsername(usedUsernames);
           changed = true;
         } else {
-          used.add(String(t.pin));
+          usedUsernames.add(String(t.username).toLowerCase());
+        }
+        if (!t.pin || !/^\d{6}$/.test(String(t.pin)) || usedPins.has(String(t.pin))) {
+          t.pin = generateUniquePin(usedPins, 6);
+          changed = true;
+        } else {
+          usedPins.add(String(t.pin));
         }
       });
       if (changed) saveState();
@@ -2327,7 +2386,7 @@
         gradeId: GRADE_NAME_TO_ID[s.grade] || '1st_mid',
         section: s.section || 'أ',
         emisId: s.nationalId,
-        pin: generateUniquePin(usedPins)
+        pin: generateUniquePin(usedPins, 4)
       }));
     }
 
@@ -2336,16 +2395,17 @@
       appState.students.forEach(s => { if (s.pin) usedPins.add(s.pin); });
       return DEFAULT_TEACHERS.map(t => ({
         ...t,
-        pin: generateUniquePin(usedPins)
+        pin: generateUniquePin(usedPins, 6)
       }));
     }
 
     function initDefaultData() {
-      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('qalat_ashur_school_v4') || localStorage.getItem('qalat_ashur_school_v3');
+      const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('qalat_ashur_school_v5') || localStorage.getItem('qalat_ashur_school_v4') || localStorage.getItem('qalat_ashur_school_v3');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           appState = {
+            adminUsername: parsed.adminUsername || DEFAULT_ADMIN_USER,
             adminPin: parsed.adminPin || DEFAULT_ADMIN_PIN,
             students: Array.isArray(parsed.students) && parsed.students.length > 0 ? parsed.students : buildStudentsFromDefault(),
             teachers: Array.isArray(parsed.teachers) && parsed.teachers.length > 0 ? parsed.teachers : buildTeachersFromDefault(),
@@ -2363,6 +2423,7 @@
         }
       }
 
+      appState.adminUsername = DEFAULT_ADMIN_USER;
       appState.adminPin = DEFAULT_ADMIN_PIN;
       appState.students = buildStudentsFromDefault();
       appState.teachers = buildTeachersFromDefault();
@@ -2398,6 +2459,7 @@
         if (remoteState && remoteState.students && remoteState.teachers) {
           const prevNotifId = appState.notifications?.[0]?.id;
           appState = {
+            adminUsername: remoteState.adminUsername || DEFAULT_ADMIN_USER,
             adminPin: remoteState.adminPin || DEFAULT_ADMIN_PIN,
             students: remoteState.students,
             teachers: remoteState.teachers,
@@ -2408,6 +2470,7 @@
             scheduleFiles: remoteState.scheduleFiles || [],
             interactiveSchedules: remoteState.interactiveSchedules || {}
           };
+          ensureAllPinsExist();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           updateDashboardStats();
           renderNotificationCenter();
@@ -2440,7 +2503,7 @@
         });
         document.getElementById('section-admin-gate').classList.remove('hidden');
         document.getElementById('page-title').textContent = PAGE_TITLES['admin-gate'];
-        setTimeout(() => document.getElementById('admin-pass-input')?.focus(), 100);
+        setTimeout(() => document.getElementById('admin-user-input')?.focus(), 100);
         lucide.createIcons();
         return;
       }
@@ -2988,7 +3051,7 @@
           <th class="py-3.5 px-4">اسم التدريسي</th>
           <th class="py-3.5 px-4">المواد الدراسية المكلف بها</th>
           <th class="py-3.5 px-4">نوع التوظيف</th>
-          <th class="py-3.5 px-4">الرقم السري (PIN)</th>
+          <th class="py-3.5 px-4">اسم المستخدم والرقم السري (6 أرقام)</th>
           <th class="py-3.5 px-4">الرقم الوطني (EMIS)</th>
           <th class="py-3.5 px-4 text-center no-print">إجراءات</th>
         `;
@@ -3032,10 +3095,16 @@
                 <span class="border px-2.5 py-1 rounded-full text-xs font-extrabold ${empColor}">${t.empType || 'ملاك'}</span>
               </td>
               <td class="py-3 px-4">
-                <button onclick="copyTextToClipboard('${t.pin || ''}', 'الرقم السري للمدرس')" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg transition" title="انقر للنسخ">
-                  <span>${t.pin || '----'}</span>
-                  <i data-lucide="copy" class="w-3 h-3 text-amber-600"></i>
-                </button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="copyTextToClipboard('${t.username || ''}', 'اسم المستخدم للمدرس')" class="inline-flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-950 font-mono font-extrabold text-xs px-2 py-1 rounded-lg transition" title="نسخ اسم المستخدم">
+                    <span>${t.username || '-'}</span>
+                    <i data-lucide="user" class="w-3 h-3 text-emerald-600"></i>
+                  </button>
+                  <button onclick="copyTextToClipboard('${t.pin || ''}', 'الرقم السري للمدرس')" class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-mono font-extrabold text-xs px-2 py-1 rounded-lg transition" title="نسخ الرقم السري">
+                    <span>${t.pin || '------'}</span>
+                    <i data-lucide="copy" class="w-3 h-3 text-amber-600"></i>
+                  </button>
+                </div>
               </td>
               <td class="py-3 px-4 font-mono text-xs text-slate-500">${t.emisId || '-'}</td>
               <td class="py-3 px-4 text-center no-print">
@@ -3071,9 +3140,10 @@
     }
 
     function fillRandomPinInForm() {
+      const type = document.getElementById('person-form-type').value;
       const editId = document.getElementById('person-form-edit-id').value;
       const used = getAllUsedPinsSet(editId || null);
-      document.getElementById('person-form-pin').value = generateUniquePin(used);
+      document.getElementById('person-form-pin').value = generateUniquePin(used, type === 'teacher' ? 6 : 4);
     }
 
     function openAddPersonModal(type) {
@@ -3087,16 +3157,25 @@
       document.getElementById('person-form-section').value = 'أ';
 
       const used = getAllUsedPinsSet();
-      document.getElementById('person-form-pin').value = generateUniquePin(used);
+      const pinInput = document.getElementById('person-form-pin');
+      const pinLabel = document.getElementById('person-form-pin-label');
 
       if (type === 'student') {
         document.getElementById('modal-person-title').textContent = 'إضافة طالب جديد';
         document.getElementById('person-field-grade').classList.remove('hidden');
         document.getElementById('person-field-specialty').classList.add('hidden');
+        pinLabel.textContent = 'الرقم السري للطالب (4 أرقام):';
+        pinInput.maxLength = 4;
+        pinInput.value = generateUniquePin(used, 4);
       } else {
         document.getElementById('modal-person-title').textContent = 'إضافة مدرس جديد';
         document.getElementById('person-field-grade').classList.add('hidden');
         document.getElementById('person-field-specialty').classList.remove('hidden');
+        const usedUsers = getAllUsedUsernamesSet();
+        document.getElementById('person-form-username').value = generateNextTeacherUsername(usedUsers);
+        pinLabel.textContent = 'الرقم السري للمدرس (6 أرقام):';
+        pinInput.maxLength = 6;
+        pinInput.value = generateUniquePin(used, 6);
       }
       document.getElementById('modal-add-person').classList.remove('hidden');
       lucide.createIcons();
@@ -3109,11 +3188,15 @@
       document.getElementById('person-form-type').value = 'teacher';
       document.getElementById('person-form-edit-id').value = tr.id;
       document.getElementById('person-form-name').value = tr.name;
+      document.getElementById('person-form-username').value = tr.username || '';
       renderTeacherSubjectsCheckboxes(getTeacherSubjectsList(tr));
       document.getElementById('person-form-emp-type').value = tr.empType || 'ملاك';
       document.getElementById('person-form-teacher-num').value = tr.teacherNum || '';
       document.getElementById('person-form-emisid').value = tr.emisId || '';
-      document.getElementById('person-form-pin').value = tr.pin || '';
+      const pinInput = document.getElementById('person-form-pin');
+      document.getElementById('person-form-pin-label').textContent = 'الرقم السري للمدرس (6 أرقام):';
+      pinInput.maxLength = 6;
+      pinInput.value = tr.pin || '';
 
       document.getElementById('modal-person-title').textContent = 'تعديل بيانات التدريسي والمواد';
       document.getElementById('person-field-grade').classList.add('hidden');
@@ -3132,7 +3215,10 @@
       document.getElementById('person-form-grade').value = st.gradeId;
       document.getElementById('person-form-section').value = st.section || 'أ';
       document.getElementById('person-form-emisid').value = st.emisId || '';
-      document.getElementById('person-form-pin').value = st.pin || '';
+      const pinInput = document.getElementById('person-form-pin');
+      document.getElementById('person-form-pin-label').textContent = 'الرقم السري للطالب (4 أرقام):';
+      pinInput.maxLength = 4;
+      pinInput.value = st.pin || '';
 
       document.getElementById('modal-person-title').textContent = 'تعديل بيانات الطالب / الشعبة';
       document.getElementById('person-field-grade').classList.remove('hidden');
@@ -3153,11 +3239,14 @@
         return;
       }
 
+      const requiredDigits = type === 'teacher' ? 6 : 4;
+      const pinRegex = type === 'teacher' ? /^\d{6}$/ : /^\d{4}$/;
       const usedPins = getAllUsedPinsSet(editId || null);
+
       if (!pin) {
-        pin = generateUniquePin(usedPins);
-      } else if (!/^\d{4}$/.test(pin)) {
-        showToast('يجب أن يتكون الرقم السري من 4 أرقام بالضبط');
+        pin = generateUniquePin(usedPins, requiredDigits);
+      } else if (!pinRegex.test(pin)) {
+        showToast(`يجب أن يتكون الرقم السري من ${requiredDigits} أرقام بالضبط`);
         return;
       } else if (usedPins.has(pin)) {
         showToast('هذا الرقم السري مستخدم مسبقاً، اختر رقماً آخر أو اضغط توليد');
@@ -3193,6 +3282,15 @@
           showToast(`تمت إضافة الطالب برقم سري: ${pin}`);
         }
       } else {
+        const usedUsers = getAllUsedUsernamesSet(editId || null);
+        let username = (document.getElementById('person-form-username').value || '').trim();
+        if (!username) {
+          username = generateNextTeacherUsername(usedUsers);
+        } else if (usedUsers.has(username.toLowerCase())) {
+          showToast('اسم المستخدم هذا مستخدم مسبقاً لمدرس آخر!');
+          return;
+        }
+
         const checkedBoxes = Array.from(document.querySelectorAll('input[name="teacher-subject-chk"]:checked'));
         const selectedSubjects = checkedBoxes.map(cb => cb.value);
         const specialty = selectedSubjects.length > 0 ? selectedSubjects.join(' ، ') : 'غير محدد';
@@ -3204,6 +3302,7 @@
           if (idx !== -1) {
             appState.teachers[idx] = {
               ...appState.teachers[idx],
+              username,
               name,
               subjects: selectedSubjects,
               specialty,
@@ -3217,6 +3316,7 @@
         } else {
           appState.teachers.push({
             id: 'tr_' + Date.now(),
+            username,
             name,
             subjects: selectedSubjects,
             specialty,
@@ -3225,7 +3325,7 @@
             pin,
             emisId: emisId || String(Math.floor(199000000000 + Math.random() * 99999999))
           });
-          showToast(`تمت إضافة التدريسي برقم سري: ${pin}`);
+          showToast(`تمت إضافة التدريسي (${username} / ${pin})`);
         }
       }
 
@@ -3363,11 +3463,17 @@
         const rec = appState.grades[key] || {};
         const calc = calculateStudentRowGrades(rec);
 
+        const failCls = (val) => (val !== '' && val !== null && val !== undefined && Number(val) < 50) ? ' grade-fail' : '';
+        const avgStyle = (val, baseBg) => {
+          if (val === null || val === undefined) return `text-slate-400 ${baseBg}`;
+          return val < 50 ? 'text-red-600 bg-red-100/90 font-extrabold' : `text-emerald-900 ${baseBg}`;
+        };
+
         const finalColor = calc.finalGrade === null
           ? 'text-slate-400'
           : calc.finalGrade >= 50
           ? 'text-emerald-700 bg-emerald-100/80'
-          : 'text-red-600 bg-red-100/80';
+          : 'text-red-600 bg-red-100/90';
 
         const secPill = secFilter === 'all'
           ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1">(${st.section || 'أ'})</span>`
@@ -3379,15 +3485,15 @@
             <td class="py-2.5 px-3 text-right font-extrabold text-emerald-950 sticky right-0 bg-white/95 z-10 border-l border-emerald-50">
               ${st.name}${secPill}
             </td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this)" class="grade-input" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this)" class="grade-input" /></td>
-            <td id="cell-t1-${st.id}" class="p-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term1Avg ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this)" class="grade-input" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this)" class="grade-input" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this)" class="grade-input" /></td>
-            <td id="cell-t2-${st.id}" class="p-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term2Avg ?? '-'}</td>
-            <td id="cell-effort-${st.id}" class="p-2 font-extrabold text-teal-900 bg-teal-50/80">${calc.annualEffort ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this)" class="grade-input" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this)" class="grade-input${failCls(rec.m1_1)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this)" class="grade-input${failCls(rec.m1_2)}" /></td>
+            <td id="cell-t1-${st.id}" class="p-2 font-extrabold ${avgStyle(calc.term1Avg, 'bg-emerald-50/70')}">${calc.term1Avg ?? '-'}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this)" class="grade-input${failCls(rec.midYear)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this)" class="grade-input${failCls(rec.m2_1)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this)" class="grade-input${failCls(rec.m2_2)}" /></td>
+            <td id="cell-t2-${st.id}" class="p-2 font-extrabold ${avgStyle(calc.term2Avg, 'bg-emerald-50/70')}">${calc.term2Avg ?? '-'}</td>
+            <td id="cell-effort-${st.id}" class="p-2 font-extrabold ${calc.annualEffort !== null && calc.annualEffort < 50 ? 'text-red-600 bg-red-100/90' : 'text-teal-900 bg-teal-50/80'}">${calc.annualEffort ?? '-'}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this)" class="grade-input${failCls(rec.finalExam)}" /></td>
             <td id="cell-final-${st.id}" class="p-2.5 font-extrabold text-base ${finalColor}">${calc.finalGrade ?? '-'}</td>
           </tr>
         `;
@@ -3399,6 +3505,13 @@
       if (val !== '') {
         if (val > 100) { val = 100; inputEl.value = 100; }
         if (val < 0) { val = 0; inputEl.value = 0; }
+        if (val < 50) {
+          inputEl.classList.add('grade-fail');
+        } else {
+          inputEl.classList.remove('grade-fail');
+        }
+      } else {
+        inputEl.classList.remove('grade-fail');
       }
 
       const key = `${studentId}_${subject}`;
@@ -3412,13 +3525,22 @@
       const efEl = document.getElementById(`${prefix}cell-effort-${studentId}`);
       const fnEl = document.getElementById(`${prefix}cell-final-${studentId}`);
 
-      if (t1El) t1El.textContent = calc.term1Avg ?? '-';
-      if (t2El) t2El.textContent = calc.term2Avg ?? '-';
-      if (efEl) efEl.textContent = calc.annualEffort ?? '-';
+      if (t1El) {
+        t1El.textContent = calc.term1Avg ?? '-';
+        t1El.className = 'p-2 font-extrabold ' + (calc.term1Avg !== null && calc.term1Avg < 50 ? 'text-red-600 bg-red-100/90' : 'text-emerald-900 bg-emerald-50/70');
+      }
+      if (t2El) {
+        t2El.textContent = calc.term2Avg ?? '-';
+        t2El.className = 'p-2 font-extrabold ' + (calc.term2Avg !== null && calc.term2Avg < 50 ? 'text-red-600 bg-red-100/90' : 'text-emerald-900 bg-emerald-50/70');
+      }
+      if (efEl) {
+        efEl.textContent = calc.annualEffort ?? '-';
+        efEl.className = 'p-2 font-extrabold ' + (calc.annualEffort !== null && calc.annualEffort < 50 ? 'text-red-600 bg-red-100/90' : 'text-teal-900 bg-teal-50/80');
+      }
       if (fnEl) {
         fnEl.textContent = calc.finalGrade ?? '-';
         fnEl.className = 'p-2.5 font-extrabold text-base ' + (
-          calc.finalGrade === null ? 'text-slate-400' : calc.finalGrade >= 50 ? 'text-emerald-700 bg-emerald-100/80' : 'text-red-600 bg-red-100/80'
+          calc.finalGrade === null ? 'text-slate-400' : calc.finalGrade >= 50 ? 'text-emerald-700 bg-emerald-100/80' : 'text-red-600 bg-red-100/90'
         );
       }
     }
@@ -3818,13 +3940,14 @@
           <th class="py-3 px-4 w-12">#</th>
           <th class="py-3 px-4">اسم التدريسي</th>
           <th class="py-3 px-4">المواد الدراسية</th>
-          <th class="py-3 px-4">الرقم السري (PIN)</th>
+          <th class="py-3 px-4">اسم المستخدم</th>
+          <th class="py-3 px-4">الرقم السري (6 أرقام)</th>
           <th class="py-3 px-4 text-center no-print">إجراءات</th>
         `;
 
         const list = appState.teachers.filter(t => {
           const subsStr = getTeacherSubjectsList(t).join(' ');
-          return t.name.toLowerCase().includes(search) || (t.pin && t.pin.includes(search)) || subsStr.includes(search);
+          return t.name.toLowerCase().includes(search) || (t.username && t.username.toLowerCase().includes(search)) || (t.pin && t.pin.includes(search)) || subsStr.includes(search);
         });
 
         tbody.innerHTML = list.map((t, idx) => {
@@ -3836,12 +3959,15 @@
               <td class="py-2.5 px-4 font-extrabold text-emerald-950">${t.name}</td>
               <td class="py-2.5 px-4 text-xs font-bold text-emerald-800">${subsLabel}</td>
               <td class="py-2.5 px-4">
+                <span class="font-mono font-extrabold text-sm bg-emerald-100 text-emerald-950 border border-emerald-300 px-2.5 py-1 rounded-xl inline-block">${t.username || '-'}</span>
+              </td>
+              <td class="py-2.5 px-4">
                 <span class="font-mono font-extrabold text-base tracking-widest bg-amber-100 text-amber-950 border border-amber-300 px-3 py-1 rounded-xl inline-block">${t.pin}</span>
               </td>
               <td class="py-2.5 px-4 text-center no-print">
-                <button onclick="copyTextToClipboard('${t.pin}', 'الرقم السري للمدرس ${t.name}')" class="text-emerald-700 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 transition">
+                <button onclick="copyTextToClipboard('المستخدم: ${t.username} | الرقم السري: ${t.pin}', 'بيانات دخول المدرس ${t.name}')" class="text-emerald-700 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg text-xs font-bold inline-flex items-center gap-1 transition">
                   <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                  <span>نسخ</span>
+                  <span>نسخ البيانات</span>
                 </button>
               </td>
             </tr>
@@ -3855,12 +3981,12 @@
       const used = new Set();
       if (currentPinsListType === 'students') {
         appState.teachers.forEach(t => used.add(t.pin));
-        appState.students.forEach(s => { s.pin = generateUniquePin(used); });
+        appState.students.forEach(s => { s.pin = generateUniquePin(used, 4); });
         showToast('تم توليد أرقام سرية جديدة لجميع الطلاب');
       } else {
         appState.students.forEach(s => used.add(s.pin));
-        appState.teachers.forEach(t => { t.pin = generateUniquePin(used); });
-        showToast('تم توليد أرقام سرية جديدة لجميع المدرسين');
+        appState.teachers.forEach(t => { t.pin = generateUniquePin(used, 6); });
+        showToast('تم توليد أرقام سرية جديدة (6 أرقام) لجميع المدرسين');
       }
       saveState();
       renderPinsAdminTable();
@@ -3881,15 +4007,15 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(stRows), 'أرقام الطلاب السرية');
 
       const trRows = [
-        ['ثانوية قلعة آشور للبنين - سجل الأرقام السرية للهيئة التدريسية'],
+        ['ثانوية قلعة آشور للبنين - سجل بيانات دخول الهيئة التدريسية'],
         [],
-        ['ت', 'اسم التدريسي', 'المواد الدراسية', 'الرقم السري (PIN)']
+        ['ت', 'اسم التدريسي', 'المواد الدراسية', 'اسم المستخدم', 'الرقم السري (6 أرقام)']
       ];
       appState.teachers.forEach((t, i) => {
         const tSubs = getTeacherSubjectsList(t);
-        trRows.push([i + 1, t.name, tSubs.length > 0 ? tSubs.join(' ، ') : 'غير محدد', t.pin]);
+        trRows.push([i + 1, t.name, tSubs.length > 0 ? tSubs.join(' ، ') : 'غير محدد', t.username || '', t.pin]);
       });
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(trRows), 'أرقام المدرسين السرية');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(trRows), 'بيانات دخول المدرسين');
 
       XLSX.writeFile(wb, 'الأرقام_السرية_ثانوية_قلعة_آشور.xlsx');
       showToast('تم تصدير سجل الأرقام السرية إلى Excel');
@@ -3932,6 +4058,9 @@
       tbody.innerHTML = subjects.map(sub => {
         const rec = appState.grades[`${student.id}_${sub}`] || {};
         const calc = calculateStudentRowGrades(rec);
+        const cellRed = (val, baseCls) => (val !== '' && val !== null && val !== undefined && Number(val) < 50)
+          ? 'text-red-600 bg-red-100/90 font-extrabold'
+          : baseCls;
         const finalBadge = calc.finalGrade === null
           ? '<span class="text-slate-400">-</span>'
           : calc.finalGrade >= 50
@@ -3941,15 +4070,15 @@
         return `
           <tr class="hover:bg-emerald-50/60">
             <td class="py-3 px-3 text-right font-extrabold text-emerald-950">${sub}</td>
-            <td class="py-2.5 px-2 font-bold">${rec.m1_1 ?? '-'}</td>
-            <td class="py-2.5 px-2 font-bold">${rec.m1_2 ?? '-'}</td>
-            <td class="py-2.5 px-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term1Avg ?? '-'}</td>
-            <td class="py-2.5 px-2 font-bold">${rec.midYear ?? '-'}</td>
-            <td class="py-2.5 px-2 font-bold">${rec.m2_1 ?? '-'}</td>
-            <td class="py-2.5 px-2 font-bold">${rec.m2_2 ?? '-'}</td>
-            <td class="py-2.5 px-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term2Avg ?? '-'}</td>
-            <td class="py-2.5 px-2 font-extrabold text-teal-900 bg-teal-50/80">${calc.annualEffort ?? '-'}</td>
-            <td class="py-2.5 px-2 font-bold">${rec.finalExam ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(rec.m1_1, 'font-bold')}">${rec.m1_1 ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(rec.m1_2, 'font-bold')}">${rec.m1_2 ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(calc.term1Avg, 'font-extrabold text-emerald-900 bg-emerald-50/70')}">${calc.term1Avg ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(rec.midYear, 'font-bold')}">${rec.midYear ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(rec.m2_1, 'font-bold')}">${rec.m2_1 ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(rec.m2_2, 'font-bold')}">${rec.m2_2 ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(calc.term2Avg, 'font-extrabold text-emerald-900 bg-emerald-50/70')}">${calc.term2Avg ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(calc.annualEffort, 'font-extrabold text-teal-900 bg-teal-50/80')}">${calc.annualEffort ?? '-'}</td>
+            <td class="py-2.5 px-2 ${cellRed(rec.finalExam, 'font-bold')}">${rec.finalExam ?? '-'}</td>
             <td class="py-2.5 px-3">${finalBadge}</td>
           </tr>
         `;
@@ -3988,14 +4117,15 @@
     }
 
     function loginTeacherByPin() {
+      const uname = (document.getElementById('teacher-user-input').value || '').trim().toLowerCase();
       const pin = (document.getElementById('teacher-pin-input').value || '').trim();
-      if (!pin) {
-        showToast('يرجى إدخال الرقم السري للمدرس');
+      if (!uname || !pin) {
+        showToast('يرجى إدخال اسم المستخدم والرقم السري للمدرس');
         return;
       }
-      const teacher = appState.teachers.find(t => String(t.pin) === pin);
+      const teacher = appState.teachers.find(t => String(t.username || '').trim().toLowerCase() === uname && String(t.pin) === pin);
       if (!teacher) {
-        showToast('الرقم السري للمدرس غير صحيح!');
+        showToast('اسم المستخدم أو الرقم السري للمدرس غير صحيح!');
         return;
       }
 
@@ -4052,11 +4182,17 @@
         const rec = appState.grades[key] || {};
         const calc = calculateStudentRowGrades(rec);
 
+        const failCls = (val) => (val !== '' && val !== null && val !== undefined && Number(val) < 50) ? ' grade-fail' : '';
+        const avgStyle = (val, baseBg) => {
+          if (val === null || val === undefined) return `text-slate-400 ${baseBg}`;
+          return val < 50 ? 'text-red-600 bg-red-100/90 font-extrabold' : `text-emerald-900 ${baseBg}`;
+        };
+
         const finalColor = calc.finalGrade === null
           ? 'text-slate-400'
           : calc.finalGrade >= 50
           ? 'text-emerald-700 bg-emerald-100/80'
-          : 'text-red-600 bg-red-100/80';
+          : 'text-red-600 bg-red-100/90';
 
         return `
           <tr class="hover:bg-amber-50/50 transition">
@@ -4064,15 +4200,15 @@
             <td class="py-2.5 px-3 text-right font-extrabold text-emerald-950 sticky right-0 bg-white/95 z-10 border-l border-emerald-50">
               ${st.name} <span class="text-[10px] text-slate-500">(${st.section || 'أ'})</span>
             </td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this, 'tr_')" class="grade-input" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this, 'tr_')" class="grade-input" /></td>
-            <td id="tr_cell-t1-${st.id}" class="p-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term1Avg ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this, 'tr_')" class="grade-input" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this, 'tr_')" class="grade-input" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this, 'tr_')" class="grade-input" /></td>
-            <td id="tr_cell-t2-${st.id}" class="p-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term2Avg ?? '-'}</td>
-            <td id="tr_cell-effort-${st.id}" class="p-2 font-extrabold text-teal-900 bg-teal-50/80">${calc.annualEffort ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this, 'tr_')" class="grade-input" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this, 'tr_')" class="grade-input${failCls(rec.m1_1)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this, 'tr_')" class="grade-input${failCls(rec.m1_2)}" /></td>
+            <td id="tr_cell-t1-${st.id}" class="p-2 font-extrabold ${avgStyle(calc.term1Avg, 'bg-emerald-50/70')}">${calc.term1Avg ?? '-'}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this, 'tr_')" class="grade-input${failCls(rec.midYear)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this, 'tr_')" class="grade-input${failCls(rec.m2_1)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this, 'tr_')" class="grade-input${failCls(rec.m2_2)}" /></td>
+            <td id="tr_cell-t2-${st.id}" class="p-2 font-extrabold ${avgStyle(calc.term2Avg, 'bg-emerald-50/70')}">${calc.term2Avg ?? '-'}</td>
+            <td id="tr_cell-effort-${st.id}" class="p-2 font-extrabold ${calc.annualEffort !== null && calc.annualEffort < 50 ? 'text-red-600 bg-red-100/90' : 'text-teal-900 bg-teal-50/80'}">${calc.annualEffort ?? '-'}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this, 'tr_')" class="grade-input${failCls(rec.finalExam)}" /></td>
             <td id="tr_cell-final-${st.id}" class="p-2.5 font-extrabold text-base ${finalColor}">${calc.finalGrade ?? '-'}</td>
           </tr>
         `;
@@ -4114,6 +4250,7 @@
 
     function logoutTeacherPortal() {
       loggedInTeacher = null;
+      document.getElementById('teacher-user-input').value = '';
       document.getElementById('teacher-pin-input').value = '';
       document.getElementById('teacher-workspace-card').classList.add('hidden');
       document.getElementById('teacher-login-box').classList.remove('hidden');
