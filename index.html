@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#065f46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/jpeg" href="icon.jpg" />
-  <link rel="apple-touch-icon" href="icon.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23065f46'/%3E%3Cpath d='M256 128L96 204l160 76 130-62v98h32V204L256 128zm-96 156v64c0 35 43 64 96 64s96-29 96-64v-64l-96 46-96-46z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23065f46'/%3E%3Cpath d='M256 128L96 204l160 76 130-62v98h32V204L256 128zm-96 156v64c0 35 43 64 96 64s96-29 96-64v-64l-96 46-96-46z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -178,7 +178,6 @@
       box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
     }
 
-    /* تصميم البوابات الخضراء بإطار برتقالي لامع وتأثير 3D */
     .portal-tab-green-orange-3d {
       background: linear-gradient(145deg, #059669 0%, #065f46 100%);
       border: 2px solid #fb923c;
@@ -221,7 +220,6 @@
       box-shadow: 0 2px 0 #9a3412;
     }
 
-    /* زر أزرق لامع 3D مطابق للافتة الترحيب العلوية */
     .portal-btn-glossy-blue-3d {
       background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #0ea5e9 100%);
       border: 2px solid #7dd3fc;
@@ -239,7 +237,6 @@
       box-shadow: 0 2px 0 #1d4ed8, 0 4px 10px rgba(2, 132, 199, 0.4);
     }
 
-    /* لافتة ترحيبية باللون الأزرق اللامع المشرق */
     .welcome-glossy-blue-banner {
       background: linear-gradient(135deg, #0284c7 0%, #2563eb 48%, #0ea5e9 100%);
       border: 2px solid #7dd3fc;
@@ -440,7 +437,6 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- جرس الإشعارات الفورية للجميع -->
         <button onclick="openNotificationsDrawer()" class="relative p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 transition" title="مركز الإشعارات والتبليغات">
           <i data-lucide="bell" class="w-5 h-5 text-emerald-700"></i>
           <span id="notif-unread-badge" class="hidden absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow animate-pulse">0</span>
@@ -476,92 +472,88 @@
           <div class="space-y-3 text-right">
             <div>
               <label class="block text-xs font-bold text-emerald-950 mb-1">اسم المستخدم للإدارة:</label>
-              <input type="text" id="admin-user-input" placeholder="admin" dir="ltr" onkeydown="if(event.key==='Enter') document.getElementById('admin-pass-input').focus()" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
+              <input type="text" id="admin-user-input" placeholder="admin" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter') document.getElementById('admin-pass-input').focus()" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
             </div>
             <div>
               <label class="block text-xs font-bold text-emerald-950 mb-1">الرقم السري للإدارة (6 أرقام):</label>
-              <input type="password" id="admin-pass-input" maxlength="6" placeholder="••••••" dir="ltr" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-2.5 px-4 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
+              <div class="relative">
+                <input type="password" id="admin-pass-input" inputmode="numeric" maxlength="6" placeholder="••••••" dir="ltr" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-2.5 px-12 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none bg-white" />
+                <button type="button" onclick="toggleSecretField('admin-pass-input', this)" class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-600 p-1.5" title="إظهار / إخفاء الرمز">
+                  <i data-lucide="eye" class="w-5 h-5"></i>
+                </button>
+              </div>
             </div>
           </div>
-          <div class="flex gap-2">
-            <button onclick="switchTab('portals')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-xs sm:text-sm transition">
-              العودة للبوابات
-            </button>
-            <button onclick="verifyAdminLogin()" class="flex-1 btn-gold-3d text-white font-extrabold py-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
-              <i data-lucide="unlock" class="w-4 h-4"></i>
-              <span>فتح لوحة الإدارة</span>
-            </button>
-          </div>
+          <button onclick="verifyAdminLogin()" class="w-full btn-gold-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>فتح لوحة الإدارة</span>
+          </button>
+          <button onclick="switchTab('portals')" class="text-xs font-bold text-slate-500 hover:text-emerald-700 underline">
+            العودة إلى بوابات الطالب والمدرس
+          </button>
         </div>
       </section>
 
-      <!-- 1. لوحة التحكم الرئيسية -->
+      <!-- 1. لوحة تحكم الإدارة -->
       <section id="section-dashboard" class="hidden space-y-6">
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-l from-emerald-800 via-emerald-700 to-teal-600 text-white p-6 sm:p-8 shadow-soft-3d">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 bg-gradient-to-l from-emerald-800 via-emerald-700 to-teal-700 text-white relative overflow-hidden">
           <div class="relative z-10 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold border border-white/20">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
-                الرقم الإحصائي: 201591 | إعداد: أ. وضاح جاسم
-              </span>
-              <button onclick="openChangeAdminPinModal()" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/90 hover:bg-amber-500 text-white text-xs font-bold shadow transition">
-                <i data-lucide="key" class="w-3 h-3"></i>
-                <span>بيانات دخول الإدارة (اسم المستخدم والرمز)</span>
-              </button>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-extrabold mb-2 leading-snug">ثانوية قلعة آشور للبنين</h3>
-            <p class="text-emerald-100 text-sm sm:text-base mb-5 leading-relaxed">
-              منظومة الإدارة المدرسية المتكاملة: تضم 289 طالباً موزعين على الصفوف والشعب (أ و ب)، و16 تدريسي من الملاك والعقود والمحاضرين، مع نظام الحضور اليومي والتبليغات والإشعارات الفورية.
+            <span class="inline-block bg-white/15 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full mb-3 border border-white/20">
+              العام الدراسي 2025 - 2026 • الرقم الإحصائي: 201591
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold mb-2 leading-snug">لوحة الإدارة الذكية - ثانوية قلعة آشور للبنين</h3>
+            <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+              إدارة شاملة لبيانات 289 طالباً و 16 تدريسياً، متابعة الحضور اليومي، نشر التبليغات والإشعارات الفورية، وإدارة السجلات الامتحانية.
             </p>
-            <div class="flex flex-wrap gap-3">
-              <button onclick="switchTab('attendance')" class="bg-white text-emerald-900 hover:bg-emerald-50 font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm">
-                <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-600"></i>
-                <span>الحضور والغياب اليومي</span>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button onclick="switchTab('attendance')" class="bg-teal-500 hover:bg-teal-400 text-white font-bold px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 shadow-lg transition">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                <span>سجل الحضور اليومي</span>
               </button>
-              <button onclick="switchTab('announcements')" class="bg-emerald-950/40 hover:bg-emerald-950/60 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2 text-sm">
-                <i data-lucide="megaphone" class="w-4 h-4 text-gold-400"></i>
-                <span>نشر تبليغ إداري</span>
+              <button onclick="switchTab('announcements')" class="bg-amber-500 hover:bg-amber-400 text-white font-bold px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 shadow-lg transition">
+                <i data-lucide="megaphone" class="w-4 h-4"></i>
+                <span>نشر تبليغ وإشعار</span>
               </button>
-              <button onclick="switchTab('grades')" class="bg-emerald-950/40 hover:bg-emerald-950/60 text-white border border-white/25 font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2 text-sm">
-                <i data-lucide="calculator" class="w-4 h-4 text-gold-400"></i>
-                <span>سجل الدرجات</span>
+              <button onclick="switchTab('portals'); switchPortalMode('admin_pins');" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-5 py-2.5 rounded-2xl text-sm flex items-center gap-2 backdrop-blur transition">
+                <i data-lucide="key-round" class="w-4 h-4 text-amber-300"></i>
+                <span>الأرقام السرية للطلاب والمدرسين</span>
               </button>
-              <button onclick="switchTab('portals'); switchPortalMode('admin_pins')" class="bg-gradient-to-l from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 text-sm">
-                <i data-lucide="key-round" class="w-4 h-4"></i>
-                <span>سجل الأرقام السرية</span>
+              <button onclick="openChangeAdminPinModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 backdrop-blur transition">
+                <i data-lucide="settings" class="w-4 h-4 text-emerald-200"></i>
+                <span>بيانات دخول الإدارة</span>
               </button>
             </div>
           </div>
-          <div class="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 w-44 h-44 rounded-full bg-white/10 border border-white/20 items-center justify-center backdrop-blur-sm">
-            <i data-lucide="school" class="w-20 h-20 text-gold-400/90"></i>
+          <div class="hidden lg:flex absolute left-8 bottom-0 top-0 items-center opacity-15 pointer-events-none">
+            <i data-lucide="school" class="w-56 h-56 text-white"></i>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-inner">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
               <i data-lucide="users" class="w-7 h-7"></i>
             </div>
             <div>
-              <p class="text-xs font-bold text-slate-500">إجمالي الطلاب</p>
+              <p class="text-xs font-bold text-slate-500">إجمالي الطلبة</p>
               <h4 id="stat-students" class="text-2xl font-extrabold text-emerald-950 mt-0.5">289</h4>
-              <span class="text-[11px] text-emerald-600 font-semibold">مدمجون من EMIS</span>
+              <span class="text-[11px] text-emerald-600 font-semibold">مسجلون في 8 شعب</span>
             </div>
           </div>
 
           <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 shadow-inner">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
               <i data-lucide="briefcase" class="w-7 h-7"></i>
             </div>
             <div>
               <p class="text-xs font-bold text-slate-500">الهيئة التدريسية</p>
               <h4 id="stat-teachers" class="text-2xl font-extrabold text-emerald-950 mt-0.5">16</h4>
-              <span class="text-[11px] text-orange-600 font-semibold">حماية اسم مستخدم + 6 أرقام</span>
+              <span class="text-[11px] text-amber-600 font-semibold">كادر ملاك وعقد ومحاضرين</span>
             </div>
           </div>
 
           <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center shrink-0 shadow-inner">
+            <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
               <i data-lucide="user-check" class="w-7 h-7"></i>
             </div>
             <div>
@@ -572,113 +564,44 @@
           </div>
 
           <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-green-100 text-green-600 flex items-center justify-center shrink-0 shadow-inner">
-              <i data-lucide="award" class="w-7 h-7"></i>
+            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+              <i data-lucide="trending-up" class="w-7 h-7"></i>
             </div>
             <div>
               <p class="text-xs font-bold text-slate-500">نسبة النجاح المرصودة</p>
               <h4 id="stat-passrate" class="text-2xl font-extrabold text-emerald-950 mt-0.5">100%</h4>
-              <span class="text-[11px] text-green-600 font-semibold">حساب تلقائي وجبر كسور</span>
+              <span class="text-[11px] text-sky-600 font-semibold">تحديث تلقائي مباشر</span>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 glass-card rounded-3xl p-6">
-            <div class="flex items-center justify-between mb-5">
-              <h4 class="font-extrabold text-emerald-950 flex items-center gap-2">
-                <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i>
-                توزيع طلاب ثانوية قلعة آشور حسب الصفوف والشعب
-              </h4>
-            </div>
-            <div id="grades-overview-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5"></div>
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2">
+              <i data-lucide="layers" class="w-5 h-5 text-emerald-600"></i>
+              الصفوف والشعب الدراسية المعتمدة
+            </h4>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">انقر على أي صف لفتح سجل درجاته</span>
           </div>
-
-          <div class="glass-card rounded-3xl p-6 flex flex-col justify-between">
-            <div>
-              <h4 class="font-extrabold text-emerald-950 flex items-center gap-2 mb-4">
-                <i data-lucide="zap" class="w-5 h-5 text-gold-500"></i>
-                وصول سريع للأدوات
-              </h4>
-              <div class="space-y-3">
-                <button onclick="switchTab('people'); openAddPersonModal('student')" class="w-full p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/70 flex items-center justify-between transition group">
-                  <div class="flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center">
-                      <i data-lucide="user-plus" class="w-4 h-4"></i>
-                    </span>
-                    <span class="font-bold text-sm text-emerald-950">إضافة طالب جديد</span>
-                  </div>
-                  <i data-lucide="chevron-left" class="w-4 h-4 text-emerald-600 group-hover:-translate-x-1 transition"></i>
-                </button>
-
-                <button onclick="switchTab('people'); switchPeopleSubTab('teachers'); openAddPersonModal('teacher')" class="w-full p-3.5 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200/80 flex items-center justify-between transition group">
-                  <div class="flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-xl bg-orange-500 text-white flex items-center justify-center shadow-sm">
-                      <i data-lucide="user-check" class="w-4 h-4"></i>
-                    </span>
-                    <span class="font-bold text-sm text-orange-950">إضافة مدرس وتحديد مواده</span>
-                  </div>
-                  <i data-lucide="chevron-left" class="w-4 h-4 text-orange-600 group-hover:-translate-x-1 transition"></i>
-                </button>
-
-                <button onclick="exportSectionsExcel()" class="w-full p-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100 border border-teal-200/70 flex items-center justify-between transition group">
-                  <div class="flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center">
-                      <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                    </span>
-                    <span class="font-bold text-sm text-teal-950">تصدير قوائم الشعب (Excel)</span>
-                  </div>
-                  <i data-lucide="chevron-left" class="w-4 h-4 text-teal-600 group-hover:-translate-x-1 transition"></i>
-                </button>
-              </div>
-            </div>
-
-            <div class="mt-6 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-mint-50 border border-emerald-200 text-xs text-emerald-800 leading-relaxed">
-              <strong>تنظيم الشعب والمواد:</strong> يمكنك تكليف أي مدرس بمادة واحدة أو عدة مواد من تبويب المدرسين.
-            </div>
-          </div>
+          <div id="grades-overview-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </section>
 
-      <!-- قسم الحضور والغياب اليومي (للإدارة) -->
+      <!-- 2. قسم الحضور والغياب اليومي -->
       <section id="section-attendance" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-5 space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+          <div class="flex flex-wrap items-center gap-3">
             <div>
-              <h3 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2">
-                <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-600"></i>
-                نظام الحضور والغياب اليومي - ثانوية قلعة آشور للبنين
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">تسجيل الحضور والغياب والإجازات اليومية لكل صف وشعبة مع تنبيه الغياب المتكرر</p>
-            </div>
-            <div class="flex flex-wrap gap-2 no-print">
-              <button onclick="markAllPresentAdmin()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-                <i data-lucide="check-check" class="w-4 h-4"></i>
-                <span>تحضير الكل كحاضرين</span>
-              </button>
-              <button onclick="exportAttendanceExcel()" class="bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                <span>تصدير Excel</span>
-              </button>
-              <button onclick="broadcastAttendanceAlert()" class="btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-1.5">
-                <i data-lucide="bell-ring" class="w-4 h-4"></i>
-                <span>إرسال إشعار الغياب اليومي</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 border-t border-emerald-100 no-print">
-            <div>
-              <label class="block text-xs font-bold text-emerald-900 mb-1.5">1. تاريخ اليوم:</label>
-              <input type="date" id="att-date-select" onchange="renderAdminAttendanceTable()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-sm text-emerald-950 bg-white" />
+              <label class="block text-xs font-bold text-slate-500 mb-1">التاريخ:</label>
+              <input type="date" id="att-date-select" onchange="renderAdminAttendanceTable()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-emerald-900 mb-1.5">2. الصف الدراسي:</label>
-              <select id="att-class-select" onchange="renderAdminAttendanceTable()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-sm text-emerald-950 bg-white"></select>
+              <label class="block text-xs font-bold text-slate-500 mb-1">الصف الدراسي:</label>
+              <select id="att-class-select" onchange="renderAdminAttendanceTable()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none"></select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-emerald-900 mb-1.5">3. الشعبة:</label>
-              <select id="att-section-select" onchange="renderAdminAttendanceTable()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-sm text-emerald-950 bg-white">
+              <label class="block text-xs font-bold text-slate-500 mb-1">الشعبة:</label>
+              <select id="att-section-select" onchange="renderAdminAttendanceTable()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none">
                 <option value="all">جميع الشعب</option>
                 <option value="أ">شعبة أ</option>
                 <option value="ب">شعبة ب</option>
@@ -686,245 +609,230 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-              <span class="text-[11px] font-bold text-emerald-700 block">الحاضرون</span>
-              <span id="att-summary-present" class="text-xl font-extrabold text-emerald-950">0</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-red-50 border border-red-200 text-center">
-              <span class="text-[11px] font-bold text-red-700 block">الغائبون بدون عذر</span>
-              <span id="att-summary-absent" class="text-xl font-extrabold text-red-700">0</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center">
-              <span class="text-[11px] font-bold text-amber-700 block">المجازون بعذر</span>
-              <span id="att-summary-excused" class="text-xl font-extrabold text-amber-800">0</span>
-            </div>
-            <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center">
-              <span class="text-[11px] font-bold text-sky-700 block">المتأخرون</span>
-              <span id="att-summary-late" class="text-xl font-extrabold text-sky-800">0</span>
-            </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="markAllPresentAdmin()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="check-check" class="w-4 h-4"></i>
+              <span>تحضير الكل (حاضر)</span>
+            </button>
+            <button onclick="broadcastAttendanceAlert()" class="btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="bell-ring" class="w-4 h-4"></i>
+              <span>إرسال إشعار الغيابات</span>
+            </button>
+            <button onclick="exportAttendanceExcel()" class="btn-emerald-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>تصدير Excel</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-emerald-500">
+            <p class="text-xs font-bold text-slate-500">حاضر</p>
+            <h4 id="att-summary-present" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</h4>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-red-500">
+            <p class="text-xs font-bold text-slate-500">غائب بدون عذر</p>
+            <h4 id="att-summary-absent" class="text-xl font-extrabold text-red-600 mt-0.5">0</h4>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-amber-500">
+            <p class="text-xs font-bold text-slate-500">مجاز بعذر</p>
+            <h4 id="att-summary-excused" class="text-xl font-extrabold text-amber-600 mt-0.5">0</h4>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-sky-500">
+            <p class="text-xs font-bold text-slate-500">متأخر</p>
+            <h4 id="att-summary-late" class="text-xl font-extrabold text-sky-600 mt-0.5">0</h4>
           </div>
         </div>
 
         <div class="glass-card rounded-3xl overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-right border-collapse min-w-[680px]">
+            <table class="w-full text-right border-collapse text-sm">
               <thead>
-                <tr class="bg-emerald-800 text-white text-xs sm:text-sm">
+                <tr class="bg-emerald-800 text-white">
                   <th class="py-3.5 px-4 w-12">#</th>
                   <th class="py-3.5 px-4">اسم الطالب الكامل</th>
                   <th class="py-3.5 px-4">الشعبة</th>
-                  <th class="py-3.5 px-4 text-center">حالة الحضور اليوم</th>
-                  <th class="py-3.5 px-4 text-center">إجمالي الغيابات</th>
+                  <th class="py-3.5 px-4 text-center">حالة الدوام اليوم</th>
+                  <th class="py-3.5 px-4 text-center">إجمالي الغياب</th>
                 </tr>
               </thead>
-              <tbody id="admin-attendance-tbody" class="divide-y divide-emerald-100 text-sm"></tbody>
+              <tbody id="admin-attendance-tbody" class="divide-y divide-emerald-100"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- قسم تبليغات الإدارة والإعلانات الرسمية -->
+      <!-- 3. قسم تبليغات الإدارة والإعلانات -->
       <section id="section-announcements" class="hidden space-y-6">
         <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2">
               <i data-lucide="megaphone" class="w-5 h-5 text-amber-600"></i>
-              لوحة تبليغات الإدارة والإعلانات المدرسية
+              لوحة التبليغات الإدارية والتعميمات الرسمية
             </h3>
-            <p class="text-xs text-slate-500 mt-0.5">التبليغات الرسمية الصادرة من إدارة ثانوية قلعة آشور للبنين مع تنبيه فوري للجميع</p>
+            <p class="text-xs text-slate-500 mt-0.5">تظهر جميع التبليغات للطلبة والمدرسين وأولياء الأمور فور نشرها مع إشعار تنبيهي مباشر</p>
           </div>
-          <button onclick="openNewAnnouncementModal()" class="admin-only-control hidden btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
+          <button onclick="openNewAnnouncementModal()" class="admin-only-control hidden btn-gold-3d text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
             <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>نشر تبليغ إداري جديد</span>
+            <span>نشر تبليغ جديد وإشعار الجميع</span>
           </button>
         </div>
 
         <div id="announcements-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </section>
 
-      <!-- 2. إدارة الطلاب والمدرسين (EMIS) -->
-      <section id="section-people" class="hidden space-y-5">
-        <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-          <div class="flex bg-emerald-100/70 p-1.5 rounded-2xl w-fit">
-            <button onclick="switchPeopleSubTab('students')" id="subtab-students" class="px-5 py-2 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow transition">
-              الطلاب (<span id="count-students-tab">289</span>)
-            </button>
-            <button onclick="switchPeopleSubTab('teachers')" id="subtab-teachers" class="px-5 py-2 rounded-xl font-bold text-sm text-emerald-900 hover:bg-white/60 transition">
-              المدرسون (<span id="count-teachers-tab">16</span>)
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="exportSectionsExcel()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
-              <i data-lucide="file-down" class="w-4 h-4"></i>
-              <span>تصدير Excel</span>
-            </button>
-            <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>طباعة القائمة</span>
-            </button>
-            <button id="btn-add-person" onclick="openAddPersonModal('student')" class="btn-emerald-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>
-              <span id="btn-add-person-text">إضافة طالب</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="students-filters-wrapper" class="glass-card rounded-3xl p-4 space-y-3.5 no-print">
-          <div>
-            <span class="text-xs font-bold text-slate-500 block mb-2">تصفية سريعة حسب الصف الدراسي:</span>
-            <div id="quick-grade-buttons" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2 border-t border-emerald-100">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="people-search" oninput="renderPeopleTable()" placeholder="ابحث باسم الطالب أو رقم البطاقة الوطنية..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:outline-none text-sm bg-white" />
+      <!-- 4. إدارة الطلاب والمدرسين -->
+      <section id="section-people" class="hidden space-y-6">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex bg-emerald-100/70 p-1.5 rounded-2xl w-fit">
+              <button onclick="switchPeopleSubTab('students')" id="subtab-students" class="px-5 py-2 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow transition">
+                قائمة الطلاب (<span id="count-students-tab">289</span>)
+              </button>
+              <button onclick="switchPeopleSubTab('teachers')" id="subtab-teachers" class="px-5 py-2 rounded-xl font-bold text-sm text-emerald-900 hover:bg-white/60 transition">
+                الكادر التدريسي (<span id="count-teachers-tab">16</span>)
+              </button>
             </div>
 
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl shrink-0">
-              <span class="text-xs font-bold text-slate-500 px-2">الشعبة:</span>
-              <button onclick="setSectionFilter('all')" id="sec-filter-all" class="sec-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow transition">
-                الكل
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative flex-1 sm:w-64">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3"></i>
+                <input type="text" id="people-search" oninput="renderPeopleTable()" placeholder="ابحث بالاسم أو الرقم الوطني..." class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 bg-white" />
+              </div>
+
+              <button onclick="exportSectionsExcel()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition" title="تصدير قوائم الشعب">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>تصدير Excel</span>
               </button>
-              <button onclick="setSectionFilter('أ')" id="sec-filter-أ" class="sec-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-emerald-900 hover:bg-white transition">
-                شعبة أ
-              </button>
-              <button onclick="setSectionFilter('ب')" id="sec-filter-ب" class="sec-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-sky-900 hover:bg-white transition">
-                شعبة ب
+
+              <button onclick="openAddPersonModal('student')" id="btn-add-person" class="btn-emerald-3d text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span id="btn-add-person-text">إضافة طالب</span>
               </button>
             </div>
           </div>
-        </div>
 
-        <div class="hidden print-only text-center mb-4">
-          <h2 class="text-xl font-bold">ثانوية قلعة آشور للبنين - قوائم الطلبة الرسمية</h2>
-          <p id="print-people-subtitle" class="text-sm font-semibold mt-1"></p>
-        </div>
-
-        <div id="people-results-summary" class="flex items-center justify-between px-2 text-xs font-bold text-emerald-900 no-print">
-          <span id="people-showing-text">عرض جميع الطلاب (289 طالباً)</span>
-          <span class="text-slate-500">مرتب أبجدياً حسب القوائم الرسمية</span>
+          <div id="students-filters-wrapper" class="pt-3 border-t border-emerald-100 space-y-3">
+            <div class="flex flex-wrap items-center gap-2" id="quick-grade-buttons"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-2xl w-fit">
+                <span class="text-xs font-bold text-slate-500 px-2">الشعبة:</span>
+                <button onclick="setSectionFilter('all')" id="sec-filter-all" class="sec-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-600 text-white shadow transition">الكل</button>
+                <button onclick="setSectionFilter('أ')" id="sec-filter-أ" class="sec-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white transition">شعبة أ</button>
+                <button onclick="setSectionFilter('ب')" id="sec-filter-ب" class="sec-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-700 hover:bg-white transition">شعبة ب</button>
+              </div>
+              <span id="people-showing-text" class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                عرض 289 طالباً
+              </span>
+            </div>
+          </div>
         </div>
 
         <div class="glass-card rounded-3xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-right border-collapse">
               <thead>
-                <tr id="people-table-head" class="bg-emerald-800 text-white text-sm"></tr>
+                <tr id="people-table-head" class="bg-emerald-800 text-white text-xs sm:text-sm"></tr>
               </thead>
               <tbody id="people-table-body" class="divide-y divide-emerald-100 text-sm"></tbody>
             </table>
           </div>
-          <div id="people-empty-state" class="hidden py-12 text-center">
-            <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-400 flex items-center justify-center mx-auto mb-3">
-              <i data-lucide="users" class="w-8 h-8"></i>
-            </div>
-            <p class="font-bold text-slate-600">لا توجد بيانات مطابقة للتصفية الحالية</p>
-            <p class="text-xs text-slate-400 mt-1">تأكد من اختيار الشعبة الصحيحة أو مسح نص البحث</p>
+          <div id="people-empty-state" class="hidden p-12 text-center text-slate-500">
+            <i data-lucide="folder-open" class="w-12 h-12 mx-auto text-emerald-300 mb-2"></i>
+            <p class="font-bold">لا توجد بيانات مطابقة للبحث</p>
           </div>
         </div>
       </section>
 
-      <!-- 3. سجل الدرجات الإلكتروني الذكي -->
+      <!-- 5. سجل الدرجات العام -->
       <section id="section-grades" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-5 space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
+          <div class="flex flex-wrap items-center gap-3">
             <div>
-              <h3 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2">
-                <i data-lucide="calculator" class="w-5 h-5 text-emerald-600"></i>
-                سجل الدرجات الإلكتروني - ثانوية قلعة آشور للبنين
-              </h3>
-              <p class="text-xs text-slate-500 mt-0.5">اختر الصف والشعبة والمادة لرصد الدرجات (أي درجة أقل من 50 تظهر باللون الأحمر تلقائياً)</p>
+              <label class="block text-xs font-bold text-slate-500 mb-1">الصف الدراسي:</label>
+              <select id="grade-select-class" onchange="onGradeClassChange()" class="px-4 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none focus:border-emerald-500"></select>
             </div>
-            <div class="flex flex-wrap gap-2 no-print">
-              <button onclick="publishGradesNotification()" class="btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-1.5">
-                <i data-lucide="bell-ring" class="w-4 h-4"></i>
-                <span>اعتماد وإرسال إشعار الدرجات</span>
-              </button>
-              <button onclick="exportGradesCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-1.5 transition">
-                <i data-lucide="file-down" class="w-4 h-4"></i>
-                <span>تصدير Excel</span>
-              </button>
-              <button onclick="window.print()" class="btn-emerald-3d text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-1.5">
-                <i data-lucide="printer" class="w-4 h-4"></i>
-                <span>طباعة السجل</span>
-              </button>
-            </div>
-          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2 border-t border-emerald-100 no-print">
             <div>
-              <label class="block text-xs font-bold text-emerald-900 mb-1.5">1. الصف الدراسي:</label>
-              <select id="grade-select-class" onchange="onGradeClassChange()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-sm text-emerald-950 bg-white"></select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-emerald-900 mb-1.5">2. الشعبة:</label>
-              <select id="grade-select-section" onchange="renderGradesTable()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-sm text-emerald-950 bg-white">
+              <label class="block text-xs font-bold text-slate-500 mb-1">الشعبة:</label>
+              <select id="grade-select-section" onchange="renderGradesTable()" class="px-4 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none focus:border-emerald-500">
                 <option value="all">جميع الشعب</option>
                 <option value="أ">شعبة أ</option>
                 <option value="ب">شعبة ب</option>
               </select>
             </div>
+
             <div>
-              <label class="block text-xs font-bold text-emerald-900 mb-1.5">3. المادة الدراسية:</label>
-              <select id="grade-select-subject" onchange="renderGradesTable()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:border-emerald-500 focus:outline-none font-bold text-sm text-emerald-950 bg-white"></select>
+              <label class="block text-xs font-bold text-slate-500 mb-1">المادة الدراسية:</label>
+              <select id="grade-select-subject" onchange="renderGradesTable()" class="px-4 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none focus:border-emerald-500 min-w-[180px]"></select>
             </div>
-            <div class="bg-emerald-50/80 rounded-2xl p-3 border border-emerald-200/70 flex flex-col justify-center">
-              <span id="subject-count-badge" class="text-xs font-extrabold text-emerald-950">11 مادة دراسية</span>
-              <span id="special-subject-tag" class="text-[11px] text-amber-800 font-bold mt-0.5">+ الاجتماعيات والأخلاقية</span>
-            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="publishGradesNotification()" class="btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="bell-ring" class="w-4 h-4"></i>
+              <span>نشر وإشعار الطلاب بالدرجات</span>
+            </button>
+            <button onclick="exportGradesCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>تصدير Excel</span>
+            </button>
+            <button onclick="window.print()" class="btn-emerald-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>طباعة السجل</span>
+            </button>
           </div>
         </div>
 
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-l from-amber-50 to-emerald-50 border border-emerald-200/70 text-xs font-bold text-emerald-900">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-4 h-4 text-gold-500"></i>
+            <span>المواد المقررة لهذا الصف: <strong id="subject-count-badge" class="text-emerald-700">11 مادة</strong></span>
+            <span id="special-subject-tag" class="bg-gold-400/20 text-amber-800 px-2.5 py-0.5 rounded-full border border-gold-400/40"></span>
+          </div>
+          <span class="text-slate-500">يتم جبر الكسور تلقائياً لصالح الطالب • أي درجة أقل من 50 تتلون بالأحمر</span>
+        </div>
+
         <div class="hidden print-only text-center mb-4">
-          <h2 class="text-xl font-bold">ثانوية قلعة آشور للبنين - سجل الدرجات الرسمي</h2>
-          <p class="text-sm mt-1">الصف: <span id="print-class-name" class="font-bold"></span> | الشعبة: <span id="print-section-name" class="font-bold"></span> | المادة: <span id="print-subject-name" class="font-bold"></span></p>
+          <h2 class="text-xl font-bold">ثانوية قلعة آشور للبنين - سجل الدرجات الإلكتروني</h2>
+          <p class="text-sm mt-1">الصف: <span id="print-class-name"></span> | الشعبة: <span id="print-section-name"></span> | المادة: <span id="print-subject-name"></span></p>
         </div>
 
         <div class="glass-card rounded-3xl overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-center border-collapse min-w-[950px]">
+            <table class="w-full text-center border-collapse min-w-[920px]">
               <thead>
-                <tr class="bg-gradient-to-l from-emerald-900 to-emerald-700 text-white text-xs sm:text-sm">
-                  <th class="py-3.5 px-2 w-10">#</th>
-                  <th class="py-3.5 px-3 text-right sticky right-0 bg-emerald-900 z-10 w-52">اسم الطالب</th>
-                  <th class="py-3 px-1.5">شهر 1<br><span class="text-[10px] text-emerald-200">(ف1)</span></th>
-                  <th class="py-3 px-1.5">شهر 2<br><span class="text-[10px] text-emerald-200">(ف1)</span></th>
-                  <th class="py-3 px-2 bg-emerald-950/40 text-gold-400">معدل<br>الفصل 1</th>
-                  <th class="py-3 px-1.5">نصف<br>السنة</th>
-                  <th class="py-3 px-1.5">شهر 1<br><span class="text-[10px] text-emerald-200">(ف2)</span></th>
-                  <th class="py-3 px-1.5">شهر 2<br><span class="text-[10px] text-emerald-200">(ف2)</span></th>
-                  <th class="py-3 px-2 bg-emerald-950/40 text-gold-400">معدل<br>الفصل 2</th>
-                  <th class="py-3 px-2 bg-teal-900/60 text-mint-100">السعي<br>السنوي</th>
-                  <th class="py-3 px-1.5">الامتحان<br>النهائي</th>
-                  <th class="py-3 px-3 bg-emerald-950 text-gold-400 font-extrabold">الدرجة<br>النهائية</th>
+                <tr class="bg-emerald-900 text-white text-xs">
+                  <th rowspan="2" class="py-3 px-2 border-l border-emerald-700 w-10">#</th>
+                  <th rowspan="2" class="py-3 px-3 text-right border-l border-emerald-700 min-w-[180px] sticky right-0 bg-emerald-900 z-10">اسم الطالب</th>
+                  <th colspan="3" class="py-2 px-2 bg-emerald-800 border-l border-emerald-700 text-emerald-100">الفصل الأول</th>
+                  <th rowspan="2" class="py-3 px-2 bg-amber-600/90 border-l border-emerald-700 w-20">نصف السنة</th>
+                  <th colspan="3" class="py-2 px-2 bg-emerald-800 border-l border-emerald-700 text-emerald-100">الفصل الثاني</th>
+                  <th rowspan="2" class="py-3 px-2 bg-teal-700 border-l border-emerald-700 w-24">السعي السنوي</th>
+                  <th rowspan="2" class="py-3 px-2 bg-sky-800 border-l border-emerald-700 w-24">الامتحان النهائي</th>
+                  <th rowspan="2" class="py-3 px-2 bg-emerald-950 text-gold-400 w-24">الدرجة النهائية</th>
+                </tr>
+                <tr class="bg-emerald-800/90 text-[11px] text-emerald-100">
+                  <th class="py-2 px-1 border-l border-emerald-700">شهر 1</th>
+                  <th class="py-2 px-1 border-l border-emerald-700">شهر 2</th>
+                  <th class="py-2 px-1 border-l border-emerald-700 bg-emerald-700 font-bold text-white">المعدل</th>
+                  <th class="py-2 px-1 border-l border-emerald-700">شهر 1</th>
+                  <th class="py-2 px-1 border-l border-emerald-700">شهر 2</th>
+                  <th class="py-2 px-1 border-l border-emerald-700 bg-emerald-700 font-bold text-white">المعدل</th>
                 </tr>
               </thead>
-              <tbody id="grades-table-body" class="divide-y divide-emerald-100 text-sm"></tbody>
+              <tbody id="grades-table-body" class="divide-y divide-emerald-100 text-xs sm:text-sm"></tbody>
             </table>
           </div>
-          <div id="grades-empty-state" class="hidden py-12 text-center">
-            <p class="font-bold text-slate-600">لا يوجد طلاب في هذه الشعبة لهذا الصف</p>
-            <p class="text-xs text-slate-400 mt-1">ملاحظة: الصفوف (الثاني، الرابع، الخامس، السادس) تضم شعبة (أ) فقط</p>
+          <div id="grades-empty-state" class="hidden p-12 text-center text-slate-500">
+            <p class="font-bold">لا يوجد طلاب مسجلون في هذا الصف أو الشعبة حالياً</p>
           </div>
-        </div>
-
-        <div class="no-print glass-card rounded-2xl p-4 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-4">
-            <span class="font-bold text-emerald-800 flex items-center gap-1"><i data-lucide="info" class="w-4 h-4"></i> آلية الحساب التلقائي:</span>
-            <span>• معدل الفصل = (شهر1 + شهر2) ÷ 2</span>
-            <span>• السعي السنوي = (معدل ف1 + نصف السنة + معدل ف2) ÷ 3</span>
-            <span>• الدرجة النهائية = (السعي السنوي + النهائي) ÷ 2</span>
-          </div>
-          <span class="text-red-600 font-bold">● أي درجة أقل من 50 تظهر باللون الأحمر تلقائياً</span>
         </div>
       </section>
 
-      <!-- 4. الجداول المدرسية والامتحانية -->
+      <!-- 6. قسم الجداول والامتحانات -->
       <section id="section-schedules" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap gap-2">
             <button onclick="switchScheduleType('weekly')" id="sched-tab-weekly" class="sched-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow transition">
               جدول الدروس الأسبوعي
@@ -940,301 +848,288 @@
             </button>
           </div>
 
-          <button id="btn-upload-schedule" onclick="openUploadScheduleModal()" class="admin-only-control hidden btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
-            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          <button onclick="openUploadScheduleModal()" class="admin-only-control hidden btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
             <span>استيراد جدول (صورة / PDF / Word)</span>
           </button>
         </div>
 
-        <div class="glass-card rounded-3xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 id="schedule-section-title" class="font-extrabold text-emerald-950 text-lg flex items-center gap-2">
-              <i data-lucide="folder-open" class="w-5 h-5 text-emerald-600"></i>
-              الملفات والجداول المرفقة - جدول الدروس الأسبوعي
-            </h4>
-            <span class="text-xs text-slate-500">يدعم JPG, PNG, PDF, DOC, DOCX</span>
-          </div>
-
-          <div id="schedule-files-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div class="glass-card rounded-3xl p-6">
+          <h4 id="schedule-section-title" class="font-extrabold text-lg text-emerald-950 mb-4 flex items-center gap-2">
+            <i data-lucide="folder-open" class="w-5 h-5 text-emerald-600"></i>
+            الملفات والجداول المرفقة
+          </h4>
+          <div id="schedule-files-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
 
-        <div class="glass-card rounded-3xl p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="glass-card rounded-3xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
-              <h4 class="font-extrabold text-emerald-950 flex items-center gap-2">
-                <i data-lucide="table" class="w-5 h-5 text-emerald-600"></i>
-                الجدول التفاعلي المباشر
-              </h4>
-              <p class="text-xs text-slate-500">يمكن للإدارة تعديل الخلايا مباشرة وسيتم حفظها تلقائياً</p>
+              <h4 class="font-extrabold text-lg text-emerald-950">الجدول الإلكتروني التفاعلي</h4>
+              <p class="text-xs text-slate-500">يمكن للإدارة تعديل الحصص والمواعيد مباشرة، ويظهر الجدول للجميع</p>
             </div>
             <div class="flex items-center gap-2">
-              <select id="schedule-class-select" onchange="renderInteractiveSchedule()" class="px-3 py-2 rounded-xl border border-emerald-200 font-bold text-xs sm:text-sm text-emerald-950 bg-white"></select>
-              <select id="schedule-section-select" onchange="renderInteractiveSchedule()" class="px-3 py-2 rounded-xl border border-emerald-200 font-bold text-xs sm:text-sm text-emerald-950 bg-white">
+              <select id="schedule-class-select" onchange="renderInteractiveSchedule()" class="px-3.5 py-2 rounded-xl border border-emerald-200 font-bold text-xs sm:text-sm text-emerald-950 bg-white"></select>
+              <select id="schedule-section-select" onchange="renderInteractiveSchedule()" class="px-3.5 py-2 rounded-xl border border-emerald-200 font-bold text-xs sm:text-sm text-emerald-950 bg-white">
                 <option value="أ">شعبة أ</option>
                 <option value="ب">شعبة ب</option>
               </select>
-              <button onclick="window.print()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 p-2 rounded-xl transition" title="طباعة">
-                <i data-lucide="printer" class="w-4 h-4"></i>
-              </button>
             </div>
           </div>
-
           <div id="interactive-schedule-container" class="overflow-x-auto"></div>
         </div>
       </section>
 
-      <!-- 5. قسم الأرقام السرية وبوابات الدخول -->
+      <!-- 7. بوابات الدخول الإلكترونية -->
       <section id="section-portals" class="space-y-6">
-        <!-- لافتة ترحيبية باللون الأزرق اللامع المشرق -->
-        <div class="welcome-glossy-blue-banner rounded-3xl p-4 sm:p-5 text-center relative overflow-hidden no-print">
-          <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-blue-950/20 pointer-events-none"></div>
-          <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-2xl bg-white/25 border border-white/60 text-white shadow-md">
-              <i data-lucide="sparkles" class="w-5 h-5 text-amber-200"></i>
-            </span>
-            <h2 class="text-lg sm:text-2xl font-extrabold text-white tracking-wide drop-shadow-md">
-              مرحباً بكم في ثانوية قلعة آشور
-            </h2>
-          </div>
-          <p class="relative z-10 text-[11px] sm:text-xs font-bold text-sky-100 mt-1">
-            منظومة المتابعة الإلكترونية للنتائج والحضور والتبليغات المدرسية
-          </p>
-        </div>
-
-        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-          <div class="flex flex-wrap gap-3">
-            <button onclick="switchPortalMode('student_login')" id="portal-tab-student_login" class="portal-mode-btn portal-tab-green-orange-3d active-portal-tab px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-2">
-              <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-300"></i>
-              <span>بوابة دخول الطالب (النتائج والغياب)</span>
-            </button>
-            <button onclick="switchPortalMode('teacher_login')" id="portal-tab-teacher_login" class="portal-mode-btn portal-tab-green-orange-3d px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-2">
-              <i data-lucide="book-open-check" class="w-4 h-4 text-amber-300"></i>
-              <span>بوابة دخول المدرس (الدرجات والحضور)</span>
-            </button>
-            <button onclick="switchPortalMode('admin_pins')" id="portal-tab-admin_pins" class="admin-only-control hidden portal-mode-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-4 h-4 text-amber-600"></i>
-              <span>سجل الأرقام السرية (للإدارة)</span>
-            </button>
-          </div>
-
-          <div id="portal-admin-export-tools" class="admin-only-control hidden flex flex-wrap items-center gap-2">
-            <button onclick="exportPinsExcel()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span>تصدير الأرقام السرية (Excel)</span>
-            </button>
-            <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>طباعة البطاقات</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- (أ) بوابة دخول الطالب -->
-        <div id="portal-view-student_login" class="space-y-6">
-          <div id="student-login-box" class="portal-card-green-orange-3d rounded-3xl p-6 sm:p-10 max-w-lg mx-auto text-center space-y-5 text-white">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 border-2 border-orange-400 text-white flex items-center justify-center mx-auto shadow-lg">
-              <i data-lucide="user-check" class="w-8 h-8 text-amber-200"></i>
+        <div class="welcome-glossy-blue-banner rounded-3xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/25 flex items-center justify-center border-2 border-sky-200/80 shrink-0 shadow-inner">
+              <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
             </div>
             <div>
-              <span class="inline-block text-[11px] font-extrabold bg-emerald-950/60 text-amber-300 border border-orange-400/60 px-3 py-0.5 rounded-full mb-2">ثانوية قلعة آشور للبنين</span>
-              <h3 class="text-xl font-extrabold text-white">بوابة دخول الطالب (النتائج والغياب)</h3>
-              <p class="text-xs text-emerald-100 mt-1">أدخل الرقم السري الخاص بك (المكون من 4 أرقام) لعرض درجاتك وسجل المواظبة</p>
+              <h3 class="font-extrabold text-base sm:text-xl text-white drop-shadow-sm">مرحباً بكم في البوابة الإلكترونية لثانوية قلعة آشور للبنين</h3>
+              <p class="text-xs sm:text-sm text-sky-100 mt-1 font-medium">يمكن للطلبة الاطلاع على درجاتهم وحضورهم اليومي برقمهم السري، وللمدرسين إدخال الدرجات والغيابات</p>
+            </div>
+          </div>
+          <button onclick="switchTab('announcements')" class="portal-btn-glossy-blue-3d text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shrink-0 flex items-center gap-2">
+            <i data-lucide="megaphone" class="w-4 h-4 text-amber-200"></i>
+            <span>عرض تبليغات الإدارة</span>
+          </button>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 no-print">
+          <div class="flex flex-wrap gap-3">
+            <button onclick="switchPortalMode('student_login')" id="portal-tab-student_login" class="portal-mode-btn portal-tab-green-orange-3d active-portal-tab px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-2">
+              <i data-lucide="user-check" class="w-4 h-4 text-orange-300"></i>
+              <span>بوابة الطالب (بالرقم السري)</span>
+            </button>
+            <button onclick="switchPortalMode('teacher_login')" id="portal-tab-teacher_login" class="portal-mode-btn portal-tab-green-orange-3d px-5 py-3 rounded-2xl font-extrabold text-xs sm:text-sm flex items-center gap-2 opacity-90 hover:opacity-100">
+              <i data-lucide="pen-tool" class="w-4 h-4 text-orange-300"></i>
+              <span>بوابة المدرس (المستخدم + الرمز السري)</span>
+            </button>
+            <button onclick="switchPortalMode('admin_pins')" id="portal-tab-admin_pins" class="admin-only-control hidden portal-mode-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition flex items-center gap-2">
+              <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
+              <span>إدارة الأرقام السرية (للإدارة)</span>
+            </button>
+          </div>
+
+          <div class="admin-only-control hidden flex items-center gap-2">
+            <button onclick="exportPinsExcel()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>تصدير الأرقام السرية Excel</span>
+            </button>
+            <button onclick="window.print()" class="btn-emerald-3d text-white font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>طباعة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- (أ) بوابة الطالب -->
+        <div id="portal-view-student_login" class="space-y-6">
+          <div id="student-login-box" class="portal-card-green-orange-3d rounded-3xl p-6 sm:p-10 max-w-md mx-auto text-center space-y-5 text-white">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 border-2 border-orange-400 text-amber-300 flex items-center justify-center mx-auto shadow-lg">
+              <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-extrabold text-white">بوابة الطالب وولي الأمر</h3>
+              <p class="text-xs text-emerald-100 mt-1">أدخل الرقم السري الخاص بالطالب (4 أرقام) للاطلاع على الدرجات وموقف الحضور والغياب</p>
             </div>
             <div class="space-y-2 text-right">
               <label class="block text-xs font-extrabold text-amber-200">الرقم السري للطالب:</label>
-              <input type="text" id="student-pin-input" maxlength="4" placeholder="••••" dir="ltr" onkeydown="if(event.key==='Enter') loginStudentByPin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-3 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
+              <input type="text" id="student-pin-input" inputmode="numeric" maxlength="4" placeholder="••••" dir="ltr" onkeydown="if(event.key==='Enter') loginStudentByPin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-3 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
             </div>
-            <button onclick="loginStudentByPin()" class="w-full portal-btn-glossy-blue-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+            <button onclick="loginStudentByPin()" class="w-full portal-btn-orange-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
               <i data-lucide="log-in" class="w-4 h-4"></i>
-              <span>عرض سجل درجاتي ومواظبتي</span>
+              <span>دخول وعرض النتيجة والحضور</span>
             </button>
           </div>
 
-          <div id="student-result-card" class="hidden glass-card rounded-3xl p-5 sm:p-8 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-100 pb-4">
+          <div id="student-result-card" class="hidden space-y-5">
+            <div class="glass-card rounded-3xl p-6 bg-gradient-to-l from-emerald-900 to-emerald-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-xs font-bold text-emerald-600">ثانوية قلعة آشور للبنين • بطاقة الدرجات والمواظبة الإلكترونية</span>
-                <h3 id="logged-student-name" class="text-xl sm:text-2xl font-extrabold text-emerald-950 mt-0.5"></h3>
-                <p id="logged-student-meta" class="text-xs font-bold text-slate-500 mt-1"></p>
+                <span class="text-xs font-bold text-gold-400 bg-white/10 px-3 py-1 rounded-full">بطاقة الطالب الإلكترونية</span>
+                <h3 id="logged-student-name" class="text-2xl font-extrabold mt-2"></h3>
+                <p id="logged-student-meta" class="text-xs sm:text-sm text-emerald-200 mt-1"></p>
               </div>
               <div class="flex items-center gap-2 no-print">
-                <button onclick="window.print()" class="btn-emerald-3d text-white text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5">
+                <button onclick="window.print()" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 border border-white/20">
                   <i data-lucide="printer" class="w-4 h-4"></i>
-                  <span>طباعة النتيجة</span>
+                  <span>طباعة البطاقة</span>
                 </button>
-                <button onclick="logoutStudentPortal()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+                <button onclick="logoutStudentPortal()" class="bg-red-500/80 hover:bg-red-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5">
                   <i data-lucide="log-out" class="w-4 h-4"></i>
-                  <span>تسجيل خروج</span>
+                  <span>خروج</span>
                 </button>
               </div>
             </div>
 
-            <!-- ملخص مواظبة الطالب -->
-            <div class="grid grid-cols-3 gap-3">
-              <div class="p-3 rounded-2xl bg-red-50 border border-red-200 text-center">
-                <span class="text-[11px] font-bold text-red-700 block">أيام الغياب بدون عذر</span>
-                <span id="student-portal-absent-days" class="text-lg font-extrabold text-red-700">0</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="glass-card rounded-2xl p-4 border-r-4 border-r-red-500 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-500">أيام الغياب بدون عذر</p>
+                  <h4 id="student-portal-absent-days" class="text-2xl font-extrabold text-red-600 mt-0.5">0 يوم</h4>
+                </div>
+                <i data-lucide="user-x" class="w-8 h-8 text-red-200"></i>
               </div>
-              <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center">
-                <span class="text-[11px] font-bold text-amber-700 block">أيام الإجازة بعذر</span>
-                <span id="student-portal-excused-days" class="text-lg font-extrabold text-amber-800">0</span>
+              <div class="glass-card rounded-2xl p-4 border-r-4 border-r-amber-500 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-500">أيام الإجازة بعذر</p>
+                  <h4 id="student-portal-excused-days" class="text-2xl font-extrabold text-amber-600 mt-0.5">0 يوم</h4>
+                </div>
+                <i data-lucide="file-check" class="w-8 h-8 text-amber-200"></i>
               </div>
-              <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-center">
-                <span class="text-[11px] font-bold text-sky-700 block">أيام التأخر</span>
-                <span id="student-portal-late-days" class="text-lg font-extrabold text-sky-800">0</span>
+              <div class="glass-card rounded-2xl p-4 border-r-4 border-r-sky-500 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-slate-500">مرات التأخر الصباحي</p>
+                  <h4 id="student-portal-late-days" class="text-2xl font-extrabold text-sky-600 mt-0.5">0 يوم</h4>
+                </div>
+                <i data-lucide="clock" class="w-8 h-8 text-sky-200"></i>
               </div>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-center border-collapse min-w-[750px] text-xs sm:text-sm">
-                <thead>
-                  <tr class="bg-emerald-800 text-white">
-                    <th class="py-3 px-3 text-right">المادة الدراسية</th>
-                    <th class="py-3 px-2">شهر 1 (ف1)</th>
-                    <th class="py-3 px-2">شهر 2 (ف1)</th>
-                    <th class="py-3 px-2 bg-emerald-950/50 text-gold-400">معدل ف1</th>
-                    <th class="py-3 px-2">نصف السنة</th>
-                    <th class="py-3 px-2">شهر 1 (ف2)</th>
-                    <th class="py-3 px-2">شهر 2 (ف2)</th>
-                    <th class="py-3 px-2 bg-emerald-950/50 text-gold-400">معدل ف2</th>
-                    <th class="py-3 px-2 bg-teal-900/60 text-mint-100">السعي السنوي</th>
-                    <th class="py-3 px-2">النهائي</th>
-                    <th class="py-3 px-3 bg-emerald-950 text-gold-400 font-extrabold">الدرجة النهائية</th>
-                  </tr>
-                </thead>
-                <tbody id="student-portal-grades-body" class="divide-y divide-emerald-100"></tbody>
-              </table>
+            <div class="glass-card rounded-3xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse min-w-[760px]">
+                  <thead>
+                    <tr class="bg-emerald-900 text-white text-xs">
+                      <th class="py-3 px-3 text-right">المادة الدراسية</th>
+                      <th class="py-3 px-2">شهر 1 (ف1)</th>
+                      <th class="py-3 px-2">شهر 2 (ف1)</th>
+                      <th class="py-3 px-2 bg-emerald-800">معدل ف1</th>
+                      <th class="py-3 px-2 bg-amber-600/90">نصف السنة</th>
+                      <th class="py-3 px-2">شهر 1 (ف2)</th>
+                      <th class="py-3 px-2">شهر 2 (ف2)</th>
+                      <th class="py-3 px-2 bg-emerald-800">معدل ف2</th>
+                      <th class="py-3 px-2 bg-teal-700">السعي السنوي</th>
+                      <th class="py-3 px-2 bg-sky-800">النهائي</th>
+                      <th class="py-3 px-2 bg-emerald-950 text-gold-400">النتيجة النهائية</th>
+                    </tr>
+                  </thead>
+                  <tbody id="student-portal-grades-body" class="divide-y divide-emerald-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- (ب) بوابة دخول المدرس لإدخال الدرجات والحضور (اسم مستخدم + 6 أرقام) -->
+        <!-- (ب) بوابة المدرس (اسم مستخدم + رقم سري 6 أرقام) -->
         <div id="portal-view-teacher_login" class="hidden space-y-6">
-          <div id="teacher-login-box" class="portal-card-green-orange-3d rounded-3xl p-6 sm:p-10 max-w-lg mx-auto text-center space-y-5 text-white">
-            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-emerald-600 border-2 border-orange-400 text-white flex items-center justify-center mx-auto shadow-lg">
-              <i data-lucide="shield-user" class="w-8 h-8 text-amber-200"></i>
+          <div id="teacher-login-box" class="portal-card-green-orange-3d rounded-3xl p-6 sm:p-10 max-w-md mx-auto text-center space-y-5 text-white">
+            <div class="w-16 h-16 rounded-2xl bg-white/15 border-2 border-orange-400 text-amber-300 flex items-center justify-center mx-auto shadow-lg">
+              <i data-lucide="pen-tool" class="w-8 h-8"></i>
             </div>
             <div>
-              <span class="inline-block text-[11px] font-extrabold bg-emerald-950/60 text-amber-300 border border-orange-400/60 px-3 py-0.5 rounded-full mb-2">الهيئة التدريسية • دخول محمي</span>
-              <h3 class="text-xl font-extrabold text-white">بوابة دخول المدرس (الدرجات والحضور)</h3>
-              <p class="text-xs text-emerald-100 mt-1">أدخل اسم المستخدم والرقم السري الخاص بك (المكون من 6 أرقام) لفتح سجل درجاتك</p>
+              <h3 class="text-xl font-extrabold text-white">بوابة التدريسي لإدخال الدرجات والحضور</h3>
+              <p class="text-xs text-emerald-100 mt-1">أدخل اسم المستخدم والرقم السري الخاص بك (6 أرقام)</p>
             </div>
             <div class="space-y-3 text-right">
               <div>
                 <label class="block text-xs font-extrabold text-amber-200 mb-1">اسم المستخدم للمدرس:</label>
-                <input type="text" id="teacher-username-input" placeholder="مثال: waddah" dir="ltr" onkeydown="if(event.key==='Enter') document.getElementById('teacher-pin-input').focus()" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
+                <input type="text" id="teacher-username-input" placeholder="مثال: waddah" dir="ltr" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter') document.getElementById('teacher-pin-input').focus()" class="w-full text-center font-mono text-lg font-extrabold py-2.5 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-amber-200 mb-1">الرقم السري للمدرس (6 أرقام):</label>
-                <input type="password" id="teacher-pin-input" maxlength="6" placeholder="••••••" dir="ltr" onkeydown="if(event.key==='Enter') loginTeacherByPin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-2.5 px-4 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
-              </div>
-            </div>
-            <button onclick="loginTeacherByPin()" class="w-full portal-btn-glossy-blue-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
-              <i data-lucide="log-in" class="w-4 h-4"></i>
-              <span>دخول إلى سجل درجاتي والحضور</span>
-            </button>
-          </div>
-
-          <div id="teacher-workspace-card" class="hidden space-y-5">
-            <div class="glass-card rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <span class="text-xs font-bold text-amber-600">بوابة التدريسي الإلكترونية</span>
-                <h3 id="logged-teacher-name" class="text-xl font-extrabold text-emerald-950"></h3>
-                <p class="text-xs font-bold text-slate-600 mt-1">
-                  المواد المكلف بها: <span id="logged-teacher-subject" class="bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-lg font-extrabold"></span>
-                </p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-2.5 no-print">
-                <div class="flex bg-emerald-100 p-1 rounded-xl">
-                  <button onclick="switchTeacherWorkMode('grades')" id="tr-mode-grades" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow">رصد الدرجات</button>
-                  <button onclick="switchTeacherWorkMode('attendance')" id="tr-mode-attendance" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-900">تسجيل الحضور</button>
-                </div>
-                <div id="teacher-portal-subject-wrapper">
-                  <label class="block text-[11px] font-bold text-amber-800 mb-1">اختر المادة للرصد:</label>
-                  <select id="teacher-portal-subject-select" onchange="renderTeacherPortalGrades()" class="px-3 py-2 rounded-xl border-2 border-amber-300 font-extrabold text-xs sm:text-sm text-emerald-950 bg-amber-50/50"></select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 mb-1">اختر الصف:</label>
-                  <select id="teacher-portal-class" onchange="onTeacherPortalClassChange()" class="px-3 py-2 rounded-xl border border-emerald-200 font-bold text-xs sm:text-sm text-emerald-950 bg-white"></select>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-bold text-slate-500 mb-1">الشعبة:</label>
-                  <select id="teacher-portal-section" onchange="onTeacherPortalSectionChange()" class="px-3 py-2 rounded-xl border border-emerald-200 font-bold text-xs sm:text-sm text-emerald-950 bg-white">
-                    <option value="all">الكل</option>
-                    <option value="أ">شعبة أ</option>
-                    <option value="ب">شعبة ب</option>
-                  </select>
-                </div>
-                <div class="pt-4">
-                  <button onclick="logoutTeacherPortal()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1 transition">
-                    <i data-lucide="log-out" class="w-4 h-4"></i>
-                    <span>خروج</span>
+                <div class="relative">
+                  <input type="password" id="teacher-pin-input" inputmode="numeric" maxlength="6" placeholder="••••••" dir="ltr" onkeydown="if(event.key==='Enter') loginTeacherByPin()" class="w-full text-center tracking-widest font-mono text-2xl font-extrabold py-2.5 px-12 rounded-2xl border-2 border-orange-400 focus:border-amber-300 focus:outline-none bg-emerald-950/75 text-white placeholder-emerald-300/60 shadow-inner" />
+                  <button type="button" onclick="toggleSecretField('teacher-pin-input', this)" class="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-200 hover:text-amber-300 p-1.5" title="إظهار / إخفاء الرمز">
+                    <i data-lucide="eye" class="w-5 h-5"></i>
                   </button>
                 </div>
               </div>
             </div>
+            <button onclick="loginTeacherByPin()" class="w-full portal-btn-orange-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>دخول إلى مساحة المدرس</span>
+            </button>
+          </div>
 
-            <!-- وضع الدرجات للمدرس -->
-            <div id="teacher-grades-subview" class="space-y-4">
-              <div class="flex justify-end no-print">
-                <button onclick="publishTeacherGradesNotification()" class="btn-gold-3d text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5">
-                  <i data-lucide="bell-ring" class="w-4 h-4"></i>
-                  <span>إشعار الطلاب بتحديث درجات المادة</span>
+          <div id="teacher-workspace-card" class="hidden space-y-5">
+            <div class="glass-card rounded-3xl p-5 bg-gradient-to-l from-amber-800 to-emerald-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-1 rounded-full">مساحة عمل التدريسي</span>
+                <h3 id="logged-teacher-name" class="text-xl font-extrabold mt-2"></h3>
+                <p class="text-xs text-emerald-100 mt-0.5">المواد المكلف بتدريسها: <strong id="logged-teacher-subject" class="text-gold-400"></strong></p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="flex bg-white/15 p-1 rounded-xl">
+                  <button onclick="switchTeacherWorkMode('grades')" id="tr-mode-grades" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow">رصد الدرجات</button>
+                  <button onclick="switchTeacherWorkMode('attendance')" id="tr-mode-attendance" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-white">تسجيل الحضور</button>
+                </div>
+                <select id="teacher-portal-subject-select" onchange="renderTeacherPortalGrades()" class="px-3 py-2 rounded-xl text-xs font-extrabold text-emerald-950 bg-amber-100 border border-amber-300"></select>
+                <select id="teacher-portal-class" onchange="onTeacherPortalClassChange()" class="px-3 py-2 rounded-xl text-xs font-bold text-emerald-950 bg-white"></select>
+                <select id="teacher-portal-section" onchange="onTeacherPortalSectionChange()" class="px-3 py-2 rounded-xl text-xs font-bold text-emerald-950 bg-white">
+                  <option value="all">جميع الشعب</option>
+                  <option value="أ">شعبة أ</option>
+                  <option value="ب">شعبة ب</option>
+                </select>
+                <button onclick="logoutTeacherPortal()" class="bg-red-500 hover:bg-red-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1">
+                  <i data-lucide="log-out" class="w-4 h-4"></i>
+                  <span>خروج</span>
                 </button>
               </div>
-              <div id="teacher-subject-warning" class="hidden bg-amber-50 border border-amber-300 text-amber-900 p-4 rounded-2xl text-xs font-bold">
-                ملاحظة: لم يتم تحديد مادة دراسية لهذا التدريسي بعد من قبل الإدارة، أو أن المادة المختارة غير مقررة لهذا الصف. يرجى اختيار مادة وصف تدرس فيه هذه المادة.
-              </div>
+            </div>
 
+            <div id="teacher-grades-subview" class="space-y-4">
+              <div id="teacher-subject-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
+                ملاحظة: هذه المادة غير مدرجة ضمن خطة هذا الصف الدراسي أو لم يتم تحديد مواد التدريسي بعد من قبل الإدارة.
+              </div>
+              <div class="flex justify-end">
+                <button onclick="publishTeacherGradesNotification()" class="btn-gold-3d text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5">
+                  <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                  <span>إرسال إشعار للطلاب بتحديث درجات المادة</span>
+                </button>
+              </div>
               <div class="glass-card rounded-3xl overflow-hidden">
                 <div class="overflow-x-auto">
-                  <table class="w-full text-center border-collapse min-w-[950px]">
+                  <table class="w-full text-center border-collapse min-w-[900px]">
                     <thead>
-                      <tr class="bg-gradient-to-l from-amber-800 to-emerald-800 text-white text-xs sm:text-sm">
-                        <th class="py-3.5 px-2 w-10">#</th>
-                        <th class="py-3.5 px-3 text-right sticky right-0 bg-amber-900 z-10 w-52">اسم الطالب</th>
-                        <th class="py-3 px-1.5">شهر 1<br><span class="text-[10px] text-amber-200">(ف1)</span></th>
-                        <th class="py-3 px-1.5">شهر 2<br><span class="text-[10px] text-amber-200">(ف1)</span></th>
-                        <th class="py-3 px-2 bg-emerald-950/40 text-gold-400">معدل<br>الفصل 1</th>
-                        <th class="py-3 px-1.5">نصف<br>السنة</th>
-                        <th class="py-3 px-1.5">شهر 1<br><span class="text-[10px] text-amber-200">(ف2)</span></th>
-                        <th class="py-3 px-1.5">شهر 2<br><span class="text-[10px] text-amber-200">(ف2)</span></th>
-                        <th class="py-3 px-2 bg-emerald-950/40 text-gold-400">معدل<br>الفصل 2</th>
-                        <th class="py-3 px-2 bg-teal-900/60 text-mint-100">السعي<br>السنوي</th>
-                        <th class="py-3 px-1.5">الامتحان<br>النهائي</th>
-                        <th class="py-3 px-3 bg-emerald-950 text-gold-400 font-extrabold">الدرجة<br>النهائية</th>
+                      <tr class="bg-emerald-900 text-white text-xs">
+                        <th rowspan="2" class="py-3 px-2 border-l border-emerald-700 w-10">#</th>
+                        <th rowspan="2" class="py-3 px-3 text-right border-l border-emerald-700 min-w-[180px] sticky right-0 bg-emerald-900 z-10">اسم الطالب</th>
+                        <th colspan="3" class="py-2 px-2 bg-emerald-800 border-l border-emerald-700">الفصل الأول</th>
+                        <th rowspan="2" class="py-3 px-2 bg-amber-600/90 border-l border-emerald-700 w-20">نصف السنة</th>
+                        <th colspan="3" class="py-2 px-2 bg-emerald-800 border-l border-emerald-700">الفصل الثاني</th>
+                        <th rowspan="2" class="py-3 px-2 bg-teal-700 border-l border-emerald-700 w-24">السعي السنوي</th>
+                        <th rowspan="2" class="py-3 px-2 bg-sky-800 border-l border-emerald-700 w-24">النهائي</th>
+                        <th rowspan="2" class="py-3 px-2 bg-emerald-950 text-gold-400 w-24">الدرجة النهائية</th>
+                      </tr>
+                      <tr class="bg-emerald-800/90 text-[11px] text-emerald-100">
+                        <th class="py-2 px-1 border-l border-emerald-700">شهر 1</th>
+                        <th class="py-2 px-1 border-l border-emerald-700">شهر 2</th>
+                        <th class="py-2 px-1 border-l border-emerald-700 bg-emerald-700">المعدل</th>
+                        <th class="py-2 px-1 border-l border-emerald-700">شهر 1</th>
+                        <th class="py-2 px-1 border-l border-emerald-700">شهر 2</th>
+                        <th class="py-2 px-1 border-l border-emerald-700 bg-emerald-700">المعدل</th>
                       </tr>
                     </thead>
-                    <tbody id="teacher-portal-grades-body" class="divide-y divide-emerald-100 text-sm"></tbody>
+                    <tbody id="teacher-portal-grades-body" class="divide-y divide-emerald-100 text-xs sm:text-sm"></tbody>
                   </table>
                 </div>
               </div>
             </div>
 
-            <!-- وضع الحضور للمدرس -->
             <div id="teacher-attendance-subview" class="hidden space-y-4">
               <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
-                  <span class="text-xs font-bold text-emerald-900">تاريخ الحصة:</span>
-                  <input type="date" id="teacher-att-date" onchange="renderTeacherPortalAttendance()" class="px-3 py-1.5 rounded-xl border border-emerald-200 font-bold text-xs bg-white" />
+                  <span class="text-xs font-bold text-slate-600">تاريخ الحصة:</span>
+                  <input type="date" id="teacher-att-date" onchange="renderTeacherPortalAttendance()" class="px-3 py-1.5 rounded-xl border border-emerald-200 text-xs font-bold" />
                 </div>
-                <button onclick="markAllPresentTeacher()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-1.5">
-                  <i data-lucide="check-check" class="w-4 h-4"></i>
-                  <span>تحضير الكل كحاضرين</span>
-                </button>
+                <button onclick="markAllPresentTeacher()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs px-3.5 py-2 rounded-xl">تحضير الكل (حاضر)</button>
               </div>
               <div class="glass-card rounded-3xl overflow-hidden">
                 <div class="overflow-x-auto">
-                  <table class="w-full text-right border-collapse min-w-[600px]">
+                  <table class="w-full text-right border-collapse text-sm">
                     <thead>
-                      <tr class="bg-emerald-800 text-white text-xs sm:text-sm">
+                      <tr class="bg-emerald-800 text-white">
                         <th class="py-3 px-4 w-12">#</th>
                         <th class="py-3 px-4">اسم الطالب</th>
-                        <th class="py-3 px-4 text-center">حالة الحضور</th>
+                        <th class="py-3 px-4 text-center">الحالة</th>
                       </tr>
                     </thead>
-                    <tbody id="teacher-portal-att-body" class="divide-y divide-emerald-100 text-sm"></tbody>
+                    <tbody id="teacher-portal-att-body" class="divide-y divide-emerald-100"></tbody>
                   </table>
                 </div>
               </div>
@@ -1935,6 +1830,27 @@
     const DEFAULT_ADMIN_USER = 'admin';
     const DEFAULT_ADMIN_PIN = '201591';
 
+    function normalizeDigitsAndText(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/\s+/g, '')
+        .trim();
+    }
+
+    function toggleSecretField(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      const icon = btn?.querySelector('i');
+      if (icon) {
+        icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
+        lucide.createIcons();
+      }
+    }
+
     let appState = {
       adminUsername: DEFAULT_ADMIN_USER,
       adminPin: DEFAULT_ADMIN_PIN,
@@ -2167,10 +2083,10 @@
     }
 
     function verifyAdminLogin() {
-      const enteredUser = (document.getElementById('admin-user-input').value || '').trim().toLowerCase();
-      const enteredPin = (document.getElementById('admin-pass-input').value || '').trim();
-      const correctUser = String(appState.adminUsername || DEFAULT_ADMIN_USER).trim().toLowerCase();
-      const correctPin = String(appState.adminPin || DEFAULT_ADMIN_PIN).trim();
+      const enteredUser = normalizeDigitsAndText(document.getElementById('admin-user-input').value).toLowerCase();
+      const enteredPin = normalizeDigitsAndText(document.getElementById('admin-pass-input').value);
+      const correctUser = normalizeDigitsAndText(appState.adminUsername || DEFAULT_ADMIN_USER).toLowerCase();
+      const correctPin = normalizeDigitsAndText(appState.adminPin || DEFAULT_ADMIN_PIN);
 
       if (!enteredUser || !enteredPin) {
         showToast('يرجى إدخال اسم المستخدم والرقم السري (6 أرقام)');
@@ -2196,8 +2112,8 @@
     }
 
     function saveNewAdminPin() {
-      const userVal = (document.getElementById('new-admin-user-input').value || '').trim();
-      const pinVal = (document.getElementById('new-admin-pin-input').value || '').trim();
+      const userVal = normalizeDigitsAndText(document.getElementById('new-admin-user-input').value);
+      const pinVal = normalizeDigitsAndText(document.getElementById('new-admin-pin-input').value);
       if (!userVal || userVal.length < 3) {
         showToast('يجب أن يتكون اسم المستخدم من 3 أحرف على الأقل');
         return;
@@ -2733,18 +2649,21 @@
           : a.priority === 'امتحانات'
           ? 'bg-amber-100 text-amber-800 border-amber-200'
           : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        const delBtn = isAdminUnlocked
+          ? `<button onclick="deleteAnnouncement('${a.id}')" class="text-red-500 hover:bg-red-50 p-1.5 rounded-lg" title="حذف التبليغ"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
+          : '';
 
         return `
-          <div class="glass-card rounded-3xl p-5 space-y-3 border-r-4 ${a.pinned ? 'border-r-amber-500' : 'border-r-emerald-500'}">
+          <div class="glass-card rounded-3xl p-6 space-y-3 border-t-4 ${a.priority === 'عاجل' ? 'border-t-red-500' : 'border-t-emerald-500'}">
             <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeCls}">${a.priority}</span>
-                <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">موجه إلى: ${a.audience}</span>
-                ${a.pinned ? `<span class="text-[10px] font-extrabold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">📌 مثبت</span>` : ''}
+                <span class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">إلى: ${a.audience}</span>
+                ${a.pinned ? '<span class="text-[11px] font-bold bg-gold-400/20 text-amber-800 px-2 py-0.5 rounded-full">مثبت 📌</span>' : ''}
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-[11px] text-slate-400">${a.date}</span>
-                ${isAdminUnlocked ? `<button onclick="deleteAnnouncement('${a.id}')" class="text-red-500 hover:bg-red-50 p-1 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                <span class="text-[11px] text-slate-400 font-bold">${a.date}</span>
+                ${delBtn}
               </div>
             </div>
             <h4 class="font-extrabold text-base text-emerald-950">${a.title}</h4>
@@ -3134,8 +3053,8 @@
       const type = document.getElementById('person-form-type').value;
       const editId = document.getElementById('person-form-edit-id').value;
       const name = document.getElementById('person-form-name').value.trim();
-      const emisId = document.getElementById('person-form-emisid').value.trim();
-      let pin = document.getElementById('person-form-pin').value.trim();
+      const emisId = normalizeDigitsAndText(document.getElementById('person-form-emisid').value);
+      let pin = normalizeDigitsAndText(document.getElementById('person-form-pin').value);
 
       if (!name) {
         showToast('يرجى إدخال الاسم الكامل أولاً');
@@ -3185,7 +3104,7 @@
           showToast(`تمت إضافة الطالب برقم سري: ${pin}`);
         }
       } else {
-        const username = (document.getElementById('person-form-username').value || '').trim();
+        const username = normalizeDigitsAndText(document.getElementById('person-form-username').value);
         if (!username || username.length < 3) {
           showToast('يرجى إدخال اسم مستخدم صحيح للمدرس (3 أحرف على الأقل)');
           return;
@@ -3415,7 +3334,6 @@
         if (val < 0) { val = 0; inputEl.value = 0; }
       }
 
-      // تلوين خلية الإدخال فوراً بالأحمر إذا كانت الدرجة أقل من 50
       inputEl.classList.remove('grade-fail', 'grade-pass');
       if (val !== '' && !isNaN(val)) {
         if (val < 50) {
@@ -3438,26 +3356,30 @@
 
       if (t1El) {
         t1El.textContent = calc.term1Avg ?? '-';
-        t1El.className = 'p-2 font-extrabold ' + (
-          calc.term1Avg === null ? 'text-emerald-900 bg-emerald-50/70' : calc.term1Avg < 50 ? 'text-red-600 bg-red-100/90' : 'text-emerald-900 bg-emerald-50/70'
-        );
+        t1El.className = calc.term1Avg !== null && calc.term1Avg < 50
+          ? 'p-2 font-extrabold text-red-600 bg-red-100/90'
+          : 'p-2 font-extrabold text-emerald-900 bg-emerald-50/70';
       }
       if (t2El) {
         t2El.textContent = calc.term2Avg ?? '-';
-        t2El.className = 'p-2 font-extrabold ' + (
-          calc.term2Avg === null ? 'text-emerald-900 bg-emerald-50/70' : calc.term2Avg < 50 ? 'text-red-600 bg-red-100/90' : 'text-emerald-900 bg-emerald-50/70'
-        );
+        t2El.className = calc.term2Avg !== null && calc.term2Avg < 50
+          ? 'p-2 font-extrabold text-red-600 bg-red-100/90'
+          : 'p-2 font-extrabold text-emerald-900 bg-emerald-50/70';
       }
       if (efEl) {
         efEl.textContent = calc.annualEffort ?? '-';
-        efEl.className = 'p-2 font-extrabold ' + (
-          calc.annualEffort === null ? 'text-teal-900 bg-teal-50/80' : calc.annualEffort < 50 ? 'text-red-600 bg-red-100/90' : 'text-teal-900 bg-teal-50/80'
-        );
+        efEl.className = calc.annualEffort !== null && calc.annualEffort < 50
+          ? 'p-2 font-extrabold text-red-600 bg-red-100/90'
+          : 'p-2 font-extrabold text-teal-900 bg-teal-50/80';
       }
       if (fnEl) {
         fnEl.textContent = calc.finalGrade ?? '-';
         fnEl.className = 'p-2.5 font-extrabold text-base ' + (
-          calc.finalGrade === null ? 'text-slate-400' : calc.finalGrade >= 50 ? 'text-emerald-700 bg-emerald-100/80' : 'text-red-600 bg-red-100/90'
+          calc.finalGrade === null
+            ? 'text-slate-400'
+            : calc.finalGrade >= 50
+            ? 'text-emerald-700 bg-emerald-100/80'
+            : 'text-red-600 bg-red-100/90'
         );
       }
     }
@@ -3715,17 +3637,17 @@
             </thead>
             <tbody class="divide-y divide-emerald-100">
         `;
-        subjects.forEach((sub, idx) => {
-          const dayVal = savedData[`sub_${idx}_day`] || '';
-          const dateVal = savedData[`sub_${idx}_date`] || '';
-          const noteVal = savedData[`sub_${idx}_note`] || '';
+        subjects.forEach((sub, sIdx) => {
+          const dayVal = savedData[`sub${sIdx}_day`] || '';
+          const dateVal = savedData[`sub${sIdx}_date`] || '';
+          const noteVal = savedData[`sub${sIdx}_note`] || '';
           html += `
             <tr class="hover:bg-emerald-50/50">
-              <td class="py-2.5 px-3 font-bold text-slate-400">${idx + 1}</td>
+              <td class="py-2.5 px-3 font-bold text-slate-400">${sIdx + 1}</td>
               <td class="py-2.5 px-3 text-right font-extrabold text-emerald-950">${sub}</td>
-              <td class="p-1.5"><input type="text" ${readonlyAttr} value="${dayVal}" onchange="saveScheduleCell('${key}', 'sub_${idx}_day', this.value)" placeholder="${isAdminUnlocked ? 'الأحد...' : ''}" class="w-full text-center py-1.5 rounded-lg border border-slate-200/70 focus:border-emerald-500 focus:outline-none bg-white/80 font-semibold" /></td>
-              <td class="p-1.5"><input type="text" ${readonlyAttr} value="${dateVal}" onchange="saveScheduleCell('${key}', 'sub_${idx}_date', this.value)" placeholder="${isAdminUnlocked ? '2026/01/...' : ''}" class="w-full text-center py-1.5 rounded-lg border border-slate-200/70 focus:border-emerald-500 focus:outline-none bg-white/80 font-mono text-xs" /></td>
-              <td class="p-1.5"><input type="text" ${readonlyAttr} value="${noteVal}" onchange="saveScheduleCell('${key}', 'sub_${idx}_note', this.value)" placeholder="${isAdminUnlocked ? 'الساعة 8:30 صباحاً' : ''}" class="w-full text-center py-1.5 rounded-lg border border-slate-200/70 focus:border-emerald-500 focus:outline-none bg-white/80 text-xs" /></td>
+              <td class="p-1.5"><input type="text" ${readonlyAttr} value="${dayVal}" onchange="saveScheduleCell('${key}', 'sub${sIdx}_day', this.value)" placeholder="${isAdminUnlocked ? 'الأحد...' : ''}" class="w-full text-center py-1.5 rounded-lg border border-slate-200/70 focus:border-emerald-500 focus:outline-none bg-white/80 font-semibold" /></td>
+              <td class="p-1.5"><input type="text" ${readonlyAttr} value="${dateVal}" onchange="saveScheduleCell('${key}', 'sub${sIdx}_date', this.value)" placeholder="${isAdminUnlocked ? '2026/01/20' : ''}" class="w-full text-center py-1.5 rounded-lg border border-slate-200/70 focus:border-emerald-500 focus:outline-none bg-white/80 font-semibold" /></td>
+              <td class="p-1.5"><input type="text" ${readonlyAttr} value="${noteVal}" onchange="saveScheduleCell('${key}', 'sub${sIdx}_note', this.value)" placeholder="${isAdminUnlocked ? 'الساعة 8:30 صباحاً' : ''}" class="w-full text-center py-1.5 rounded-lg border border-slate-200/70 focus:border-emerald-500 focus:outline-none bg-white/80 text-slate-600" /></td>
             </tr>
           `;
         });
@@ -3921,12 +3843,12 @@
     }
 
     function loginStudentByPin() {
-      const pin = document.getElementById('student-pin-input').value.trim();
+      const pin = normalizeDigitsAndText(document.getElementById('student-pin-input').value);
       if (!pin) {
         showToast('يرجى إدخال الرقم السري المكون من 4 أرقام');
         return;
       }
-      const student = appState.students.find(s => String(s.pin) === pin);
+      const student = appState.students.find(s => normalizeDigitsAndText(s.pin) === pin);
       if (!student) {
         showToast('الرقم السري غير صحيح، تأكد من الرقم وحاول مجدداً');
         return;
@@ -4003,13 +3925,13 @@
 
       if (mode === 'grades') {
         gBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow';
-        aBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-900';
+        aBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-white';
         gView.classList.remove('hidden');
         aView.classList.add('hidden');
         renderTeacherPortalGrades();
       } else {
         aBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow';
-        gBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-emerald-900';
+        gBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-white';
         aView.classList.remove('hidden');
         gView.classList.add('hidden');
         const tDate = document.getElementById('teacher-att-date');
@@ -4029,14 +3951,14 @@
     }
 
     function loginTeacherByPin() {
-      const username = (document.getElementById('teacher-username-input').value || '').trim().toLowerCase();
-      const pin = (document.getElementById('teacher-pin-input').value || '').trim();
+      const username = normalizeDigitsAndText(document.getElementById('teacher-username-input').value).toLowerCase();
+      const pin = normalizeDigitsAndText(document.getElementById('teacher-pin-input').value);
       if (!username || !pin) {
         showToast('يرجى إدخال اسم المستخدم والرقم السري (6 أرقام)');
         return;
       }
       const teacher = appState.teachers.find(t =>
-        String(t.username || '').trim().toLowerCase() === username && String(t.pin || '').trim() === pin
+        normalizeDigitsAndText(t.username).toLowerCase() === username && normalizeDigitsAndText(t.pin) === pin
       );
       if (!teacher) {
         showToast('اسم المستخدم أو الرقم السري للمدرس غير صحيح!');
