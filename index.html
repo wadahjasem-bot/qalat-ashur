@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#065f46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/png" href="./icon.png" />
-  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="icon" type="image/jpeg" href="./icon.jpg" />
+  <link rel="apple-touch-icon" href="./icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -445,6 +445,11 @@
         <button id="header-admin-btn" onclick="handleHeaderAdminClick()" class="bg-gradient-to-l from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600 text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-xl flex items-center gap-1.5 shadow-md transition">
           <i id="header-admin-icon" data-lucide="lock" class="w-4 h-4 text-white"></i>
           <span id="header-admin-text">دخول الإدارة</span>
+        </button>
+
+        <button onclick="downloadBothPwaIcons()" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 shadow-md transition" title="تحميل أيقونات التثبيت لرفعها في GitHub">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">أيقونات التثبيت</span>
         </button>
 
         <div class="hidden sm:flex items-center gap-2 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-800">
@@ -3928,47 +3933,60 @@
       document.getElementById(modalId).classList.add('hidden');
     }
 
-    function downloadGeneratedPngIcon() {
+    function createPngIconDataUrl(size) {
       const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
+      canvas.width = size;
+      canvas.height = size;
       const ctx = canvas.getContext('2d');
+      const s = size / 512;
 
-      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      const grad = ctx.createLinearGradient(0, 0, size, size);
       grad.addColorStop(0, '#10b981');
       grad.addColorStop(1, '#064e3b');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillRect(0, 0, size, size);
 
       ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 18;
-      ctx.strokeRect(20, 20, 472, 472);
+      ctx.lineWidth = 18 * s;
+      ctx.strokeRect(20 * s, 20 * s, 472 * s, 472 * s);
 
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
-      ctx.moveTo(256, 125);
-      ctx.lineTo(96, 202);
-      ctx.lineTo(256, 278);
-      ctx.lineTo(416, 202);
+      ctx.moveTo(256 * s, 125 * s);
+      ctx.lineTo(96 * s, 202 * s);
+      ctx.lineTo(256 * s, 278 * s);
+      ctx.lineTo(416 * s, 202 * s);
       ctx.closePath();
       ctx.fill();
 
-      ctx.fillRect(386, 202, 24, 105);
+      ctx.fillRect(386 * s, 202 * s, 24 * s, 105 * s);
 
       ctx.beginPath();
-      ctx.moveTo(160, 255);
-      ctx.lineTo(160, 330);
-      ctx.quadraticCurveTo(256, 395, 352, 330);
-      ctx.lineTo(352, 255);
-      ctx.lineTo(256, 300);
+      ctx.moveTo(160 * s, 255 * s);
+      ctx.lineTo(160 * s, 330 * s);
+      ctx.quadraticCurveTo(256 * s, 395 * s, 352 * s, 330 * s);
+      ctx.lineTo(352 * s, 255 * s);
+      ctx.lineTo(256 * s, 300 * s);
       ctx.closePath();
       ctx.fill();
 
-      const link = document.createElement('a');
-      link.download = 'icon.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('تم تحميل أيقونة icon.png بنجاح! ارفعها في GitHub بجانب index.html');
+      return canvas.toDataURL('image/png');
+    }
+
+    function downloadBothPwaIcons() {
+      [192, 512].forEach((size, idx) => {
+        setTimeout(() => {
+          const link = document.createElement('a');
+          link.download = `icon-${size}.png`;
+          link.href = createPngIconDataUrl(size);
+          link.click();
+        }, idx * 400);
+      });
+      showToast('تم تحميل icon-192.png و icon-512.png! ارفعهما في GitHub بجانب index.html');
+    }
+
+    function downloadGeneratedPngIcon() {
+      downloadBothPwaIcons();
     }
 
     function populateDropdowns() {
