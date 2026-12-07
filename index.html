@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#065f46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23065f46'/%3E%3Cpath d='M256 128L96 204l160 76 130-62v98h32V204L256 128zm-96 156v64c0 35 43 64 96 64s96-29 96-64v-64l-96 46-96-46z' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23065f46'/%3E%3Cpath d='M256 128L96 204l160 76 130-62v98h32V204L256 128zm-96 156v64c0 35 43 64 96 64s96-29 96-64v-64l-96 46-96-46z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -522,192 +522,9 @@
                 <i data-lucide="settings" class="w-4 h-4 text-emerald-200"></i>
                 <span>بيانات دخول الإدارة</span>
               </button>
-            </div>
-          </div>
-          <div class="hidden lg:flex absolute left-8 bottom-0 top-0 items-center opacity-15 pointer-events-none">
-            <i data-lucide="school" class="w-56 h-56 text-white"></i>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <i data-lucide="users" class="w-7 h-7"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold text-slate-500">إجمالي الطلبة</p>
-              <h4 id="stat-students" class="text-2xl font-extrabold text-emerald-950 mt-0.5">289</h4>
-              <span class="text-[11px] text-emerald-600 font-semibold">مسجلون في 8 شعب</span>
-            </div>
-          </div>
-
-          <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-              <i data-lucide="briefcase" class="w-7 h-7"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold text-slate-500">الهيئة التدريسية</p>
-              <h4 id="stat-teachers" class="text-2xl font-extrabold text-emerald-950 mt-0.5">16</h4>
-              <span class="text-[11px] text-amber-600 font-semibold">كادر ملاك وعقد ومحاضرين</span>
-            </div>
-          </div>
-
-          <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
-              <i data-lucide="user-check" class="w-7 h-7"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold text-slate-500">نسبة الحضور اليوم</p>
-              <h4 id="stat-attendance-today" class="text-2xl font-extrabold text-emerald-950 mt-0.5">100%</h4>
-              <span id="stat-absent-count" class="text-[11px] text-teal-600 font-semibold">0 غائب اليوم</span>
-            </div>
-          </div>
-
-          <div class="glass-card glass-card-hover rounded-3xl p-5 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
-              <i data-lucide="trending-up" class="w-7 h-7"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold text-slate-500">نسبة النجاح المرصودة</p>
-              <h4 id="stat-passrate" class="text-2xl font-extrabold text-emerald-950 mt-0.5">100%</h4>
-              <span class="text-[11px] text-sky-600 font-semibold">تحديث تلقائي مباشر</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-3xl p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h4 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2">
-              <i data-lucide="layers" class="w-5 h-5 text-emerald-600"></i>
-              الصفوف والشعب الدراسية المعتمدة
-            </h4>
-            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">انقر على أي صف لفتح سجل درجاته</span>
-          </div>
-          <div id="grades-overview-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-        </div>
-      </section>
-
-      <!-- 2. قسم الحضور والغياب اليومي -->
-      <section id="section-attendance" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-          <div class="flex flex-wrap items-center gap-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-500 mb-1">التاريخ:</label>
-              <input type="date" id="att-date-select" onchange="renderAdminAttendanceTable()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-500 mb-1">الصف الدراسي:</label>
-              <select id="att-class-select" onchange="renderAdminAttendanceTable()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none"></select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-500 mb-1">الشعبة:</label>
-              <select id="att-section-select" onchange="renderAdminAttendanceTable()" class="px-3.5 py-2.5 rounded-xl border border-emerald-200 font-bold text-sm text-emerald-950 bg-white focus:outline-none">
-                <option value="all">جميع الشعب</option>
-                <option value="أ">شعبة أ</option>
-                <option value="ب">شعبة ب</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button onclick="markAllPresentAdmin()" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition">
-              <i data-lucide="check-check" class="w-4 h-4"></i>
-              <span>تحضير الكل (حاضر)</span>
-            </button>
-            <button onclick="broadcastAttendanceAlert()" class="btn-gold-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-              <i data-lucide="bell-ring" class="w-4 h-4"></i>
-              <span>إرسال إشعار الغيابات</span>
-            </button>
-            <button onclick="exportAttendanceExcel()" class="btn-emerald-3d text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-1.5">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span>تصدير Excel</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-emerald-500">
-            <p class="text-xs font-bold text-slate-500">حاضر</p>
-            <h4 id="att-summary-present" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</h4>
-          </div>
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-red-500">
-            <p class="text-xs font-bold text-slate-500">غائب بدون عذر</p>
-            <h4 id="att-summary-absent" class="text-xl font-extrabold text-red-600 mt-0.5">0</h4>
-          </div>
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-amber-500">
-            <p class="text-xs font-bold text-slate-500">مجاز بعذر</p>
-            <h4 id="att-summary-excused" class="text-xl font-extrabold text-amber-600 mt-0.5">0</h4>
-          </div>
-          <div class="glass-card rounded-2xl p-4 border-r-4 border-r-sky-500">
-            <p class="text-xs font-bold text-slate-500">متأخر</p>
-            <h4 id="att-summary-late" class="text-xl font-extrabold text-sky-600 mt-0.5">0</h4>
-          </div>
-        </div>
-
-        <div class="glass-card rounded-3xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-right border-collapse text-sm">
-              <thead>
-                <tr class="bg-emerald-800 text-white">
-                  <th class="py-3.5 px-4 w-12">#</th>
-                  <th class="py-3.5 px-4">اسم الطالب الكامل</th>
-                  <th class="py-3.5 px-4">الشعبة</th>
-                  <th class="py-3.5 px-4 text-center">حالة الدوام اليوم</th>
-                  <th class="py-3.5 px-4 text-center">إجمالي الغياب</th>
-                </tr>
-              </thead>
-              <tbody id="admin-attendance-tbody" class="divide-y divide-emerald-100"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. قسم تبليغات الإدارة والإعلانات -->
-      <section id="section-announcements" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="font-extrabold text-lg text-emerald-950 flex items-center gap-2">
-              <i data-lucide="megaphone" class="w-5 h-5 text-amber-600"></i>
-              لوحة التبليغات الإدارية والتعميمات الرسمية
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">تظهر جميع التبليغات للطلبة والمدرسين وأولياء الأمور فور نشرها مع إشعار تنبيهي مباشر</p>
-          </div>
-          <button onclick="openNewAnnouncementModal()" class="admin-only-control hidden btn-gold-3d text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>نشر تبليغ جديد وإشعار الجميع</span>
-          </button>
-        </div>
-
-        <div id="announcements-list-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-      </section>
-
-      <!-- 4. إدارة الطلاب والمدرسين -->
-      <section id="section-people" class="hidden space-y-6">
-        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="flex bg-emerald-100/70 p-1.5 rounded-2xl w-fit">
-              <button onclick="switchPeopleSubTab('students')" id="subtab-students" class="px-5 py-2 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow transition">
-                قائمة الطلاب (<span id="count-students-tab">289</span>)
-              </button>
-              <button onclick="switchPeopleSubTab('teachers')" id="subtab-teachers" class="px-5 py-2 rounded-xl font-bold text-sm text-emerald-900 hover:bg-white/60 transition">
-                الكادر التدريسي (<span id="count-teachers-tab">16</span>)
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="relative flex-1 sm:w-64">
-                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-3"></i>
-                <input type="text" id="people-search" oninput="renderPeopleTable()" placeholder="ابحث بالاسم أو الرقم الوطني..." class="w-full pr-10 pl-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-emerald-500 bg-white" />
-              </div>
-
-              <button onclick="exportSectionsExcel()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition" title="تصدير قوائم الشعب">
-                <i data-lucide="download" class="w-4 h-4"></i>
-                <span>تصدير Excel</span>
-              </button>
-
-              <button onclick="openAddPersonModal('student')" id="btn-add-person" class="btn-emerald-3d text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shrink-0">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span id="btn-add-person-text">إضافة طالب</span>
+              <button onclick="downloadGeneratedPngIcon()" class="bg-sky-500/30 hover:bg-sky-500/50 text-white border border-sky-300/50 font-bold px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 backdrop-blur transition">
+                <i data-lucide="image-down" class="w-4 h-4 text-sky-200"></i>
+                <span>تحميل أيقونة التطبيق (icon.png)</span>
               </button>
             </div>
           </div>
@@ -4109,6 +3926,49 @@
 
     function closeModal(modalId) {
       document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function downloadGeneratedPngIcon() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, '#10b981');
+      grad.addColorStop(1, '#064e3b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(20, 20, 472, 472);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(256, 125);
+      ctx.lineTo(96, 202);
+      ctx.lineTo(256, 278);
+      ctx.lineTo(416, 202);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillRect(386, 202, 24, 105);
+
+      ctx.beginPath();
+      ctx.moveTo(160, 255);
+      ctx.lineTo(160, 330);
+      ctx.quadraticCurveTo(256, 395, 352, 330);
+      ctx.lineTo(352, 255);
+      ctx.lineTo(256, 300);
+      ctx.closePath();
+      ctx.fill();
+
+      const link = document.createElement('a');
+      link.download = 'icon.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('تم تحميل أيقونة icon.png بنجاح! ارفعها في GitHub بجانب index.html');
     }
 
     function populateDropdowns() {
