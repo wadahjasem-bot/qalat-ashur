@@ -7,15 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>ثانوية قلعة آشور للبنين - منظومة الإدارة المدرسية الذكية</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
 
   <!-- الخطوط العربية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- مكتبات الواجهة والتصدير (مع حماية كاملة ضد انقطاع الإنترنت) -->
+  <!-- مكتبات الواجهة والتصدير -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
@@ -103,6 +101,60 @@
       background-color: #ecfdf5 !important;
       color: #065f46 !important;
     }
+    /* العبارة الترحيبية بالخلفية الزرقاء اللامعة */
+    .glossy-blue-welcome {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 48%, #0369a1 52%, #075985 100%);
+      box-shadow: 0 6px 0 #0c4a6e, 0 12px 24px rgba(2, 132, 199, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+      border: 2px solid #7dd3fc;
+    }
+    /* توقيع المصمم البرتقالي اللامع وإطار ذهبي ثلاثي الأبعاد */
+    .designer-credit-3d {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 48%, #ea580c 52%, #c2410c 100%);
+      box-shadow: 0 4px 0 #7c2d12, 0 8px 18px rgba(234, 88, 12, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      border: 2px solid #fbbf24;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    /* التبويبات ثلاثية الأبعاد للقائمة الجانبية */
+    .nav-tab-3d {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 78, 59, 0.65) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      box-shadow: 0 4px 0 rgba(2, 44, 34, 0.9), 0 6px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: all 0.15s ease;
+    }
+    .nav-tab-3d:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.42) 0%, rgba(6, 95, 70, 0.8) 100%);
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+    .nav-tab-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(2, 44, 34, 0.9);
+    }
+    .nav-tab-3d-active {
+      background: linear-gradient(180deg, #10b981 0%, #059669 55%, #047857 100%) !important;
+      border: 2px solid #fbbf24 !important;
+      box-shadow: 0 4px 0 #064e3b, 0 8px 16px rgba(16, 185, 129, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+    /* التبويبات ثلاثية الأبعاد للهواتف */
+    .mob-tab-3d {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(254, 243, 199, 0.35) 100%);
+      border: 1px solid rgba(180, 83, 9, 0.35);
+      box-shadow: 0 3px 0 rgba(146, 64, 14, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: all 0.15s ease;
+    }
+    .mob-tab-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(146, 64, 14, 0.65);
+    }
+    .mob-tab-3d-active {
+      background: linear-gradient(180deg, #ffffff 0%, #fef3c7 100%) !important;
+      border: 2px solid #065f46 !important;
+      box-shadow: 0 3px 0 #064e3b, 0 5px 10px rgba(6, 78, 59, 0.3) !important;
+      transform: translateY(-2px);
+    }
     @media print {
       .no-print { display: none !important; }
       .print-only { display: block !important; }
@@ -110,6 +162,7 @@
       .glass-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
     }
   </style>
+
   <!-- محرك المزامنة السحابية الحية (Firebase SDK) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -222,50 +275,51 @@
         <span id="admin-lock-badge" class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-md text-[10px] font-extrabold">مقفل 🔒</span>
       </div>
 
-      <nav class="flex-1 space-y-1.5 mt-2 overflow-y-auto">
-        <button onclick="switchTab('portals')" id="nav-portals" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-bold transition-all bg-white/15 text-white shadow-inner border border-white/15">
-          <i data-lucide="key-round" class="w-5 h-5 text-amber-400"></i>
+      <nav class="flex-1 space-y-2.5 mt-2 overflow-y-auto pb-2">
+        <button onclick="switchTab('portals')" id="nav-portals" class="nav-btn nav-tab-3d nav-tab-3d-active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-extrabold text-white">
+          <i data-lucide="key-round" class="w-5 h-5 text-amber-300"></i>
           <span>بوابات الطلاب والمدرسين</span>
         </button>
 
-        <button onclick="switchTab('announcements')" id="nav-announcements" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all">
-          <i data-lucide="megaphone" class="w-5 h-5 text-amber-400"></i>
+        <button onclick="switchTab('announcements')" id="nav-announcements" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
+          <i data-lucide="megaphone" class="w-5 h-5 text-amber-300"></i>
           <span>تبليغات الإدارة والإعلانات</span>
         </button>
 
-        <button onclick="switchTab('schedules')" id="nav-schedules" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all">
-          <i data-lucide="calendar-days" class="w-5 h-5 text-amber-400"></i>
+        <button onclick="switchTab('schedules')" id="nav-schedules" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
+          <i data-lucide="calendar-days" class="w-5 h-5 text-amber-300"></i>
           <span>الجداول المدرسية والامتحانية</span>
         </button>
 
-        <div class="pt-3 pb-1 px-3 text-[10px] font-extrabold text-emerald-400 uppercase tracking-wider">قسم الإدارة والكادر</div>
+        <div class="pt-2 pb-0.5 px-3 text-[10px] font-extrabold text-amber-300 uppercase tracking-wider">قسم الإدارة والكادر</div>
 
-        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
           <i data-lucide="shield-check" class="w-5 h-5 text-emerald-300"></i>
           <span>لوحة تحكم الإدارة</span>
         </button>
 
-        <button onclick="switchTab('attendance')" id="nav-attendance" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+        <button onclick="switchTab('attendance')" id="nav-attendance" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
           <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-300"></i>
           <span>الحضور والغياب اليومي</span>
         </button>
 
-        <button onclick="switchTab('people')" id="nav-people" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+        <button onclick="switchTab('people')" id="nav-people" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
           <i data-lucide="users" class="w-5 h-5 text-emerald-300"></i>
           <span>الطلاب والهيئة التدريسية</span>
         </button>
 
-        <button onclick="switchTab('grades')" id="nav-grades" class="nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all">
+        <button onclick="switchTab('grades')" id="nav-grades" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
           <i data-lucide="calculator" class="w-5 h-5 text-emerald-300"></i>
           <span>سجل الدرجات العام</span>
         </button>
       </nav>
 
-      <div class="pt-4 border-t border-white/10 space-y-2">
-        <button onclick="downloadBothPwaIcons()" class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-emerald-100 text-xs font-bold flex items-center justify-center gap-2 transition">
-          <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
-          <span>تحميل أيقونات التطبيق (PNG)</span>
-        </button>
+      <!-- توقيع المصمم البرتقالي اللامع وإطار ذهبي أسفل القائمة الجانبية -->
+      <div class="pt-4 border-t border-white/10">
+        <div class="designer-credit-3d w-full py-2.5 px-3 rounded-2xl text-xs font-black flex items-center justify-center gap-2 select-none">
+          <i data-lucide="sparkles" class="w-4 h-4 text-yellow-200 shrink-0"></i>
+          <span>تصميم أستاذ وضاح جاسم</span>
+        </div>
       </div>
     </aside>
 
@@ -302,6 +356,13 @@
       </header>
 
       <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- العبارة الترحيبية في سطر واحد بخلفية زرقاء لامعة -->
+        <div class="no-print glossy-blue-welcome rounded-2xl py-2.5 px-4 text-center text-white overflow-hidden">
+          <p class="font-black text-xs sm:text-base md:text-lg tracking-wide whitespace-nowrap truncate drop-shadow">
+            ✨ مرحباً بكم في ثانوية قلعة آشور للبنين ✨
+          </p>
+        </div>
 
         <!-- ==================== 1. بوابة قفل الإدارة ==================== -->
         <section id="section-admin-gate" class="hidden max-w-md mx-auto mt-6">
@@ -929,29 +990,37 @@
           </div>
         </section>
 
+        <!-- توقيع المصمم للهواتف المحمولة -->
+        <div class="no-print md:hidden pt-2 pb-1 flex justify-center">
+          <div class="designer-credit-3d py-2 px-5 rounded-2xl text-xs font-black inline-flex items-center gap-2 select-none">
+            <i data-lucide="sparkles" class="w-4 h-4 text-yellow-200"></i>
+            <span>تصميم أستاذ وضاح جاسم</span>
+          </div>
+        </div>
+
       </main>
     </div>
   </div>
 
   <!-- شريط التنقل السفلي للهواتف المحمولة -->
-  <nav class="no-print md:hidden fixed bottom-2 inset-x-3 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-amber-500 border-2 border-amber-700 flex justify-around items-center py-2 px-1 z-30 shadow-2xl">
-    <button onclick="switchTab('portals')" id="mob-nav-portals" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl bg-white/80 text-slate-950 font-extrabold text-[11px] shadow-sm">
+  <nav class="no-print md:hidden fixed bottom-2 inset-x-3 rounded-2xl bg-gradient-to-l from-amber-400 via-orange-400 to-amber-500 border-2 border-amber-700 flex justify-around items-center gap-1.5 py-2 px-2 z-30 shadow-2xl">
+    <button onclick="switchTab('portals')" id="mob-nav-portals" class="mob-nav-btn mob-tab-3d mob-tab-3d-active flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]">
       <i data-lucide="key-round" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
       <span class="text-slate-950">البوابات</span>
     </button>
-    <button onclick="switchTab('announcements')" id="mob-nav-announcements" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-950 font-extrabold text-[11px]">
+    <button onclick="switchTab('announcements')" id="mob-nav-announcements" class="mob-nav-btn mob-tab-3d flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]">
       <i data-lucide="megaphone" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
       <span class="text-slate-950">التبليغات</span>
     </button>
-    <button onclick="switchTab('schedules')" id="mob-nav-schedules" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-950 font-extrabold text-[11px]">
+    <button onclick="switchTab('schedules')" id="mob-nav-schedules" class="mob-nav-btn mob-tab-3d flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]">
       <i data-lucide="calendar-days" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
       <span class="text-slate-950">الجداول</span>
     </button>
-    <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-950 font-extrabold text-[11px]">
+    <button onclick="switchTab('dashboard')" id="mob-nav-dashboard" class="mob-nav-btn mob-tab-3d flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]">
       <i data-lucide="shield-check" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
       <span class="text-slate-950">الإدارة</span>
     </button>
-    <button onclick="switchTab('grades')" id="mob-nav-grades" class="mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-950 font-extrabold text-[11px]">
+    <button onclick="switchTab('grades')" id="mob-nav-grades" class="mob-nav-btn mob-tab-3d flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]">
       <i data-lucide="calculator" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
       <span class="text-slate-950">الدرجات</span>
     </button>
@@ -2096,11 +2165,11 @@
         if (sec) sec.classList.add('hidden');
         const navBtn = document.getElementById(`nav-${id}`);
         if (navBtn) {
-          navBtn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-semibold text-emerald-100 hover:bg-white/10 transition-all';
+          navBtn.className = 'nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50';
         }
         const mobBtn = document.getElementById(`mob-nav-${id}`);
         if (mobBtn) {
-          mobBtn.className = 'mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl text-slate-950 font-extrabold text-[11px]';
+          mobBtn.className = 'mob-nav-btn mob-tab-3d flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]';
         }
       });
 
@@ -2111,11 +2180,11 @@
 
       const activeNav = document.getElementById(`nav-${tabId}`);
       if (activeNav) {
-        activeNav.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-right font-bold transition-all bg-white/15 text-white shadow-inner border border-white/15';
+        activeNav.className = 'nav-btn nav-tab-3d nav-tab-3d-active w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-extrabold text-white';
       }
       const activeMob = document.getElementById(`mob-nav-${tabId}`);
       if (activeMob) {
-        activeMob.className = 'mob-nav-btn flex flex-col items-center gap-1 p-1.5 rounded-xl bg-white/80 text-slate-950 font-extrabold text-[11px] shadow-sm';
+        activeMob.className = 'mob-nav-btn mob-tab-3d mob-tab-3d-active flex-1 flex flex-col items-center gap-1 py-1.5 px-1 rounded-xl text-slate-950 font-extrabold text-[11px]';
       }
 
       if (tabId === 'dashboard') updateDashboardStats();
@@ -2212,7 +2281,6 @@
       onGradeClassChange();
     }
 
-    // ==================== نظام الحضور والغياب اليومي ====================
     function getStudentAttendanceStats(studentId) {
       let absent = 0, excused = 0, late = 0;
       const attObj = appState.attendance || {};
@@ -2355,7 +2423,6 @@
       showToast('تم تصدير سجل الحضور بصيغة Excel');
     }
 
-    // ==================== تبليغات الإدارة والإعلانات ====================
     function openNewAnnouncementModal() {
       document.getElementById('ann-title-input').value = '';
       document.getElementById('ann-body-input').value = '';
@@ -3193,7 +3260,6 @@
       showToast('تم تصدير سجل الدرجات بصيغة Excel');
     }
 
-    // ==================== بوابات الدخول الإلكترونية ====================
     function switchPortalMode(mode) {
       if (mode === 'admin_pins' && !isAdminUnlocked) {
         showToast('هذا القسم مخصص للإدارة فقط');
@@ -3416,7 +3482,68 @@
 
       saveState();
       renderTeacherPortalAttendance();
-      showToast('تم تحضير جميع الطلاب');
+      showToast('تم تحضير جميع طلاب الشعبة');
+    }
+
+    function renderTeacherPortalGrades() {
+      if (!loggedInTeacher) return;
+      const classId = document.getElementById('teacher-portal-class').value;
+      const secFilter = document.getElementById('teacher-portal-section').value;
+      const subSel = document.getElementById('teacher-portal-subject-select');
+      const subject = subSel ? subSel.value : 'غير محدد';
+      const allowedSubjects = getSubjectsForClass(classId);
+      const warning = document.getElementById('teacher-subject-warning');
+      const tbody = document.getElementById('teacher-portal-grades-body');
+
+      if (!subject || subject === 'غير محدد' || !allowedSubjects.includes(subject)) {
+        warning.classList.remove('hidden');
+        tbody.innerHTML = '';
+        return;
+      }
+      warning.classList.add('hidden');
+
+      const studentsInClass = appState.students.filter(s => s.gradeId === classId && (secFilter === 'all' || (s.section || 'أ') === secFilter));
+      const getInputStatusClass = (val) => {
+        if (val === '' || val === null || val === undefined) return '';
+        return Number(val) < 50 ? 'grade-fail' : 'grade-pass';
+      };
+
+      const getCalcTextClass = (val, baseClass) => {
+        if (val === null || val === undefined) return baseClass;
+        return val < 50 ? 'text-red-600 bg-red-100/90 font-extrabold' : baseClass;
+      };
+
+      tbody.innerHTML = studentsInClass.map((st, idx) => {
+        const key = `${st.id}_${subject}`;
+        const rec = appState.grades[key] || {};
+        const calc = calculateStudentRowGrades(rec);
+        const finalColor = calc.finalGrade === null
+          ? 'text-slate-400'
+          : calc.finalGrade >= 50
+          ? 'text-emerald-700 bg-emerald-100/80'
+          : 'text-red-600 bg-red-100/90';
+
+        const secPill = secFilter === 'all'
+          ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 mr-1">(${st.section || 'أ'})</span>`
+          : '';
+
+        return `
+          <tr class="hover:bg-emerald-50/60 transition">
+            <td class="py-2.5 px-2 font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-950 sticky right-0 bg-white/95 z-10 border-l border-emerald-50">${st.name}${secPill}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m1_1)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m1_2)}" /></td>
+            <td id="tr-cell-t1-${st.id}" class="p-2 font-extrabold ${getCalcTextClass(calc.term1Avg, 'text-emerald-900 bg-emerald-50/70')}">${calc.term1Avg ?? '-'}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.midYear)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m2_1)}" /></td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m2_2)}" /></td>
+            <td id="tr-cell-t2-${st.id}" class="p-2 font-extrabold ${getCalcTextClass(calc.term2Avg, 'text-emerald-900 bg-emerald-50/70')}">${calc.term2Avg ?? '-'}</td>
+            <td id="tr-cell-effort-${st.id}" class="p-2 font-extrabold ${getCalcTextClass(calc.annualEffort, 'text-teal-900 bg-teal-50/80')}">${calc.annualEffort ?? '-'}</td>
+            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.finalExam)}" /></td>
+            <td id="tr-cell-final-${st.id}" class="p-2.5 font-extrabold text-base ${finalColor}">${calc.finalGrade ?? '-'}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function logoutTeacherPortal() {
@@ -3427,72 +3554,20 @@
       document.getElementById('teacher-login-box').classList.remove('hidden');
     }
 
-    function renderTeacherPortalGrades() {
-      if (!loggedInTeacher) return;
-      const classId = document.getElementById('teacher-portal-class').value;
-      const secFilter = document.getElementById('teacher-portal-section').value;
-      const subSelect = document.getElementById('teacher-portal-subject-select');
-      const subject = subSelect ? subSelect.value : 'غير محدد';
-      const classSubjects = getSubjectsForClass(classId);
-      const warnBox = document.getElementById('teacher-subject-warning');
-      const tbody = document.getElementById('teacher-portal-grades-body');
-
-      if (!subject || subject === 'غير محدد' || !classSubjects.includes(subject)) {
-        warnBox.classList.remove('hidden');
-        tbody.innerHTML = '';
-        return;
-      }
-      warnBox.classList.add('hidden');
-
-      const studentsInClass = appState.students.filter(s => s.gradeId === classId && (secFilter === 'all' || (s.section || 'أ') === secFilter));
-      const getInputStatusClass = (val) => (val === '' || val === null || val === undefined) ? '' : (Number(val) < 50 ? 'grade-fail' : 'grade-pass');
-
-      tbody.innerHTML = studentsInClass.map((st, idx) => {
-        const key = `${st.id}_${subject}`;
-        const rec = appState.grades[key] || {};
-        const calc = calculateStudentRowGrades(rec);
-
-        const finalColor = calc.finalGrade === null
-          ? 'text-slate-400'
-          : calc.finalGrade >= 50
-          ? 'text-emerald-700 bg-emerald-100/80'
-          : 'text-red-600 bg-red-100/90';
-
-        return `
-          <tr class="hover:bg-emerald-50/60 transition">
-            <td class="py-2.5 px-2 font-bold text-slate-400">${idx + 1}</td>
-            <td class="py-2.5 px-3 text-right font-extrabold text-emerald-950 sticky right-0 bg-white/95 z-10 border-l border-emerald-50">
-              ${st.name} <span class="text-[10px] text-slate-500">(${st.section || 'أ'})</span>
-            </td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this, 'tr_')" class="grade-input ${getInputStatusClass(rec.m1_1)}" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this, 'tr_')" class="grade-input ${getInputStatusClass(rec.m1_2)}" /></td>
-            <td id="tr_cell-t1-${st.id}" class="p-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term1Avg ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this, 'tr_')" class="grade-input ${getInputStatusClass(rec.midYear)}" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this, 'tr_')" class="grade-input ${getInputStatusClass(rec.m2_1)}" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this, 'tr_')" class="grade-input ${getInputStatusClass(rec.m2_2)}" /></td>
-            <td id="tr_cell-t2-${st.id}" class="p-2 font-extrabold text-emerald-900 bg-emerald-50/70">${calc.term2Avg ?? '-'}</td>
-            <td id="tr_cell-effort-${st.id}" class="p-2 font-extrabold text-teal-900 bg-teal-50/80">${calc.annualEffort ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this, 'tr_')" class="grade-input ${getInputStatusClass(rec.finalExam)}" /></td>
-            <td id="tr_cell-final-${st.id}" class="p-2.5 font-extrabold text-base ${finalColor}">${calc.finalGrade ?? '-'}</td>
-          </tr>
-        `;
-      }).join('');
-    }
-
     function switchPinsListType(type) {
       currentPinsListType = type;
       const stBtn = document.getElementById('pins-list-btn-students');
       const trBtn = document.getElementById('pins-list-btn-teachers');
-      const filtersDiv = document.getElementById('pins-student-filters');
+      const stFilters = document.getElementById('pins-student-filters');
 
       if (type === 'students') {
         stBtn.className = 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow transition';
         trBtn.className = 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition';
-        filtersDiv.classList.remove('hidden');
+        stFilters.classList.remove('hidden');
       } else {
         trBtn.className = 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow transition';
         stBtn.className = 'px-4 py-2 rounded-xl font-bold text-xs sm:text-sm bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition';
-        filtersDiv.classList.add('hidden');
+        stFilters.classList.add('hidden');
       }
       renderPinsAdminTable();
     }
@@ -3504,24 +3579,24 @@
       if (!thead || !tbody) return;
 
       if (currentPinsListType === 'students') {
-        const gradeFilter = document.getElementById('pins-grade-filter').value;
-        const secFilter = document.getElementById('pins-section-filter').value;
-        document.getElementById('print-pins-subtitle').textContent = 'قائمة الأرقام السرية للطلبة (4 أرقام)';
+        const gradeFilter = document.getElementById('pins-grade-filter')?.value || 'all';
+        const secFilter = document.getElementById('pins-section-filter')?.value || 'all';
+        const subEl = document.getElementById('print-pins-subtitle');
+        if (subEl) subEl.textContent = 'قائمة الأرقام السرية للطلبة وأولياء الأمور (4 أرقام)';
 
         thead.innerHTML = `
           <th class="py-3 px-4 w-12">#</th>
           <th class="py-3 px-4">اسم الطالب الكامل</th>
-          <th class="py-3 px-4">الصف الدراسي</th>
-          <th class="py-3 px-4">الشعبة</th>
-          <th class="py-3 px-4">الرقم السري (PIN)</th>
-          <th class="py-3 px-4 text-center no-print">إجراءات</th>
+          <th class="py-3 px-4">الصف والشعبة</th>
+          <th class="py-3 px-4">الرقم السري (4 أرقام)</th>
+          <th class="py-3 px-4 text-center no-print">تحديث الرمز</th>
         `;
 
         const list = appState.students.filter(s => {
-          const mSearch = s.name.toLowerCase().includes(search) || (s.pin && s.pin.includes(search));
-          const mGrade = gradeFilter === 'all' || s.gradeId === gradeFilter;
-          const mSec = secFilter === 'all' || (s.section || 'أ') === secFilter;
-          return mSearch && mGrade && mSec;
+          const matchG = gradeFilter === 'all' || s.gradeId === gradeFilter;
+          const matchS = secFilter === 'all' || (s.section || 'أ') === secFilter;
+          const matchQ = !search || s.name.toLowerCase().includes(search) || (s.pin && s.pin.includes(search));
+          return matchG && matchS && matchQ;
         });
 
         tbody.innerHTML = list.map((s, idx) => {
@@ -3530,34 +3605,34 @@
             <tr class="hover:bg-emerald-50/70">
               <td class="py-2.5 px-4 font-bold text-slate-400">${idx + 1}</td>
               <td class="py-2.5 px-4 font-extrabold text-emerald-950">${s.name}</td>
-              <td class="py-2.5 px-4 text-xs font-bold text-slate-700">${clsObj ? clsObj.name : ''}</td>
-              <td class="py-2.5 px-4 text-xs font-bold text-slate-700">شعبة ${s.section || 'أ'}</td>
+              <td class="py-2.5 px-4 text-xs font-bold text-slate-600">${clsObj ? clsObj.name : ''} - شعبة (${s.section || 'أ'})</td>
               <td class="py-2.5 px-4">
-                <span class="bg-amber-100 text-amber-950 border border-amber-300 font-mono font-extrabold text-sm px-3 py-1 rounded-lg">${s.pin}</span>
+                <button onclick="copyTextToClipboard('${s.pin}', 'الرقم السري للطالب')" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-mono font-extrabold text-sm px-3 py-1 rounded-lg">
+                  <span>${s.pin}</span>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-600 no-print"></i>
+                </button>
               </td>
               <td class="py-2.5 px-4 text-center no-print">
-                <button onclick="copyTextToClipboard('${s.pin}', 'الرقم السري')" class="text-xs font-bold text-emerald-700 hover:bg-emerald-100 px-2.5 py-1 rounded-lg">نسخ الرمز</button>
+                <button onclick="regenerateSinglePin('student', '${s.id}')" class="text-xs font-bold text-emerald-700 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition">
+                  توليد جديد
+                </button>
               </td>
             </tr>
           `;
         }).join('');
       } else {
-        document.getElementById('print-pins-subtitle').textContent = 'بيانات دخول الهيئة التدريسية (اسم المستخدم + 6 أرقام)';
+        const subEl = document.getElementById('print-pins-subtitle');
+        if (subEl) subEl.textContent = 'قائمة أسماء المستخدمين والأرقام السرية للهيئة التدريسية (6 أرقام)';
         thead.innerHTML = `
           <th class="py-3 px-4 w-12">#</th>
           <th class="py-3 px-4">اسم التدريسي</th>
           <th class="py-3 px-4">المواد الدراسية</th>
           <th class="py-3 px-4">اسم المستخدم</th>
           <th class="py-3 px-4">الرقم السري (6 أرقام)</th>
-          <th class="py-3 px-4 text-center no-print">إجراءات</th>
+          <th class="py-3 px-4 text-center no-print">تحديث الرمز</th>
         `;
 
-        const list = appState.teachers.filter(t =>
-          t.name.toLowerCase().includes(search) ||
-          (t.username && t.username.toLowerCase().includes(search)) ||
-          (t.pin && t.pin.includes(search))
-        );
-
+        const list = appState.teachers.filter(t => !search || t.name.toLowerCase().includes(search) || (t.username && t.username.toLowerCase().includes(search)) || (t.pin && t.pin.includes(search)));
         tbody.innerHTML = list.map((t, idx) => {
           const tSubs = getTeacherSubjectsList(t);
           return `
@@ -3566,28 +3641,65 @@
               <td class="py-2.5 px-4 font-extrabold text-emerald-950">${t.name}</td>
               <td class="py-2.5 px-4 text-xs font-bold text-emerald-800">${tSubs.length > 0 ? tSubs.join(' ، ') : 'غير محدد'}</td>
               <td class="py-2.5 px-4">
-                <span class="bg-sky-100 text-sky-950 border border-sky-300 font-mono font-extrabold text-sm px-3 py-1 rounded-lg">${t.username || '-'}</span>
+                <button onclick="copyTextToClipboard('${t.username || ''}', 'اسم المستخدم')" class="inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-950 font-mono font-extrabold text-sm px-3 py-1 rounded-lg">
+                  <span>${t.username || '-'}</span>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-sky-600 no-print"></i>
+                </button>
               </td>
               <td class="py-2.5 px-4">
-                <span class="bg-amber-100 text-amber-950 border border-amber-300 font-mono font-extrabold text-sm px-3 py-1 rounded-lg">${t.pin}</span>
+                <button onclick="copyTextToClipboard('${t.pin}', 'الرقم السري للمدرس')" class="inline-flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-mono font-extrabold text-sm px-3 py-1 rounded-lg">
+                  <span>${t.pin}</span>
+                  <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-600 no-print"></i>
+                </button>
               </td>
               <td class="py-2.5 px-4 text-center no-print">
-                <button onclick="openEditTeacherModal('${t.id}')" class="text-xs font-bold text-amber-800 hover:bg-amber-100 px-2.5 py-1 rounded-lg">تعديل</button>
+                <button onclick="regenerateSinglePin('teacher', '${t.id}')" class="text-xs font-bold text-emerald-700 hover:bg-emerald-100 px-2.5 py-1 rounded-lg transition">
+                  توليد جديد
+                </button>
               </td>
             </tr>
           `;
         }).join('');
       }
+      safeCreateIcons();
+    }
+
+    function regenerateSinglePin(type, id) {
+      const used = getAllUsedPinsSet(id);
+      if (type === 'student') {
+        const st = appState.students.find(s => s.id === id);
+        if (st) {
+          st.pin = generateUniquePin(used, 4);
+          showToast(`تم تحديث الرقم السري للطالب (${st.name}): ${st.pin}`);
+        }
+      } else {
+        const tr = appState.teachers.find(t => t.id === id);
+        if (tr) {
+          tr.pin = generateUniquePin(used, 6);
+          showToast(`تم تحديث الرقم السري للمدرس (${tr.name}): ${tr.pin}`);
+        }
+      }
+      saveState();
+      renderPinsAdminTable();
+      renderPeopleTable();
     }
 
     function regenerateAllPins() {
       const used = new Set();
-      appState.students.forEach(s => { s.pin = generateUniquePin(used, 4); });
-      appState.teachers.forEach(t => { t.pin = generateUniquePin(used, 6); });
+      if (currentPinsListType === 'students') {
+        appState.students.forEach(s => {
+          s.pin = generateUniquePin(used, 4);
+        });
+        showToast('تم توليد أرقام سرية جديدة (4 أرقام) لجميع الطلبة');
+      } else {
+        appState.teachers.forEach(t => {
+          t.pin = generateUniquePin(used, 6);
+        });
+        showToast('تم توليد أرقام سرية جديدة (6 أرقام) لجميع المدرسين');
+      }
       saveState();
       renderPinsAdminTable();
       renderPeopleTable();
-      showToast('تم إعادة توليد جميع الأرقام السرية بنجاح');
     }
 
     function exportPinsExcel() {
@@ -3596,25 +3708,34 @@
         return;
       }
       const wb = XLSX.utils.book_new();
-      const stRows = [['ت', 'اسم الطالب', 'الصف الدراسي', 'الشعبة', 'الرقم السري (4 أرقام)']];
-      appState.students.forEach((s, i) => {
-        const clsObj = CLASSES_CONFIG.find(c => c.id === s.gradeId);
-        stRows.push([i + 1, s.name, clsObj ? clsObj.name : '', s.section || 'أ', s.pin]);
-      });
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(stRows), 'أرقام الطلاب السرية');
-
-      const trRows = [['ت', 'اسم التدريسي', 'المواد الدراسية', 'اسم المستخدم', 'الرقم السري (6 أرقام)']];
-      appState.teachers.forEach((t, i) => {
-        const tSubs = getTeacherSubjectsList(t);
-        trRows.push([i + 1, t.name, tSubs.join(' ، '), t.username || '', t.pin]);
-      });
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(trRows), 'بيانات دخول المدرسين');
-
-      XLSX.writeFile(wb, 'سجل_الأرقام_السرية_قلعة_آشور.xlsx');
-      showToast('تم تصدير سجل الأرقام السرية بصيغة Excel');
+      if (currentPinsListType === 'students') {
+        const rows = [
+          ['ثانوية قلعة آشور للبنين - سجل الأرقام السرية للطلبة (4 أرقام)'],
+          [],
+          ['ت', 'اسم الطالب الكامل', 'الصف الدراسي', 'الشعبة', 'الرقم السري (PIN)']
+        ];
+        appState.students.forEach((s, i) => {
+          const clsObj = CLASSES_CONFIG.find(c => c.id === s.gradeId);
+          rows.push([i + 1, s.name, clsObj ? clsObj.name : '', s.section || 'أ', s.pin]);
+        });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'أرقام الطلاب');
+        XLSX.writeFile(wb, 'الأرقام_السرية_للطلاب_قلعة_آشور.xlsx');
+      } else {
+        const rows = [
+          ['ثانوية قلعة آشور للبنين - بيانات الدخول للهيئة التدريسية (اسم المستخدم + 6 أرقام)'],
+          [],
+          ['ت', 'اسم التدريسي', 'المواد الدراسية', 'اسم المستخدم', 'الرقم السري (6 أرقام)', 'نوع التوظيف']
+        ];
+        appState.teachers.forEach((t, i) => {
+          const tSubs = getTeacherSubjectsList(t);
+          rows.push([i + 1, t.name, tSubs.length > 0 ? tSubs.join(' ، ') : 'غير محدد', t.username || '-', t.pin, t.empType || 'ملاك']);
+        });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), 'بيانات المدرسين');
+        XLSX.writeFile(wb, 'بيانات_دخول_المدرسين_قلعة_آشور.xlsx');
+      }
+      showToast('تم تصدير الملف بصيغة Excel بنجاح');
     }
 
-    // ==================== الجداول المدرسية والامتحانية ====================
     const SCHEDULE_TYPE_NAMES = {
       weekly: 'جدول الدروس الأسبوعي',
       monthly: 'جدول الامتحانات الشهرية',
@@ -3626,12 +3747,13 @@
       currentScheduleType = type;
       ['weekly', 'monthly', 'midyear', 'final'].forEach(t => {
         const btn = document.getElementById(`sched-tab-${t}`);
-        if (btn) {
-          btn.className = t === type
-            ? 'sched-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow transition'
-            : 'sched-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition';
+        if (t === type) {
+          btn.className = 'sched-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 text-white shadow transition';
+        } else {
+          btn.className = 'sched-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition';
         }
       });
+
       document.getElementById('schedule-section-title').innerHTML = `
         <i data-lucide="folder-open" class="w-5 h-5 text-emerald-600"></i>
         <span>الملفات والجداول المرفقة - ${SCHEDULE_TYPE_NAMES[type]}</span>
@@ -3652,81 +3774,78 @@
       const title = document.getElementById('sched-upload-title').value.trim();
       const type = document.getElementById('sched-upload-type').value;
       const fileInput = document.getElementById('sched-upload-file');
+      const file = fileInput.files[0];
 
       if (!title) {
-        showToast('يرجى كتابة عنوان الجدول');
+        showToast('يرجى كتابة عنوان للجدول');
         return;
       }
-      if (!fileInput.files || fileInput.files.length === 0) {
-        showToast('يرجى اختيار ملف أو صورة الجدول أولاً');
+      if (!file) {
+        showToast('يرجى اختيار ملف (صورة أو PDF أو Word)');
         return;
       }
 
-      const file = fileInput.files[0];
       const reader = new FileReader();
-      reader.onload = function(e) {
+      reader.onload = function (e) {
         appState.scheduleFiles.unshift({
-          id: 'sch_' + Date.now(),
+          id: 'file_' + Date.now(),
           title,
           type,
           fileName: file.name,
           mimeType: file.type,
           dataUrl: e.target.result,
-          date: new Date().toLocaleDateString('ar-IQ')
+          uploadedAt: new Date().toLocaleDateString('ar-IQ')
         });
         saveState();
         closeModal('modal-upload-schedule');
         switchScheduleType(type);
-        pushSystemNotification('نشر جدول جديد', title, `تم رفع ${SCHEDULE_TYPE_NAMES[type]} في قسم الجداول المدرسية.`, 'schedules');
-        showToast('تم رفع وحفظ الجدول بنجاح');
+        pushSystemNotification('جدول مدرسي جديد', `تم رفع: ${title}`, `أضافت إدارة المدرسة (${SCHEDULE_TYPE_NAMES[type]}): ${title}`, 'schedules');
+        showToast('تم استيراد وحفظ الجدول بنجاح');
       };
       reader.readAsDataURL(file);
     }
 
     function renderScheduleFiles() {
       const grid = document.getElementById('schedule-files-grid');
-      if (!grid) return;
-      const list = appState.scheduleFiles.filter(f => f.type === currentScheduleType);
+      const files = appState.scheduleFiles.filter(f => f.type === currentScheduleType);
 
-      if (list.length === 0) {
+      if (files.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full py-8 px-4 rounded-2xl border-2 border-dashed border-emerald-200 text-center bg-emerald-50/40">
-            <p class="text-sm font-bold text-slate-600">لا توجد ملفات أو صور مرفقة حالياً لـ (${SCHEDULE_TYPE_NAMES[currentScheduleType]})</p>
-            <p class="text-xs text-slate-400 mt-1">يمكنك استيراد جدول كصورة أو PDF أو Word من زر "استيراد جدول" عند فتح وضع الإدارة</p>
+          <div class="col-span-full border-2 border-dashed border-emerald-200 rounded-2xl p-8 text-center text-slate-500">
+            <p class="font-bold text-sm">لا توجد ملفات أو صور مرفوعة لهذا القسم بعد</p>
+            <p class="text-xs mt-1">يمكن للإدارة رفع صورة الجدول أو ملف PDF/Word من زر "استيراد جدول"</p>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = list.map(item => {
-        const isImg = item.mimeType && item.mimeType.startsWith('image/');
-        const delBtn = isAdminUnlocked
-          ? `<button onclick="deleteScheduleFile('${item.id}')" class="p-2 rounded-xl bg-red-50 text-red-600 hover:bg-red-100 transition" title="حذف الملف">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>`
+      grid.innerHTML = files.map(f => {
+        const isImg = f.mimeType && f.mimeType.startsWith('image/');
+        const isPdf = f.mimeType === 'application/pdf' || f.fileName.toLowerCase().endsWith('.pdf');
+        const badge = isImg ? 'صورة' : isPdf ? 'ملف PDF' : 'ملف Word';
+        const deleteBtnHtml = isAdminUnlocked
+          ? `<button onclick="deleteScheduleFile('${f.id}')" class="text-red-500 hover:bg-red-50 p-2 rounded-xl transition" title="حذف"><i data-lucide="trash-2" class="w-4 h-4"></i></button>`
           : '';
 
         return `
-          <div class="rounded-2xl border border-emerald-100 bg-white overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-            <div class="h-40 bg-slate-100 flex items-center justify-center overflow-hidden relative cursor-pointer" onclick="previewScheduleFile('${item.id}')">
-              ${isImg
-                ? `<img src="${item.dataUrl}" alt="${item.title}" class="w-full h-full object-cover" />`
-                : `<div class="text-center p-4">
-                    <i data-lucide="file-text" class="w-12 h-12 text-amber-500 mx-auto mb-1"></i>
-                    <span class="text-xs font-bold text-slate-600 block truncate max-w-[200px]">${item.fileName}</span>
-                  </div>`
-              }
-              <span class="absolute top-2 right-2 bg-emerald-900/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${item.date}</span>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <h5 class="font-extrabold text-sm text-emerald-950 line-clamp-2">${item.title}</h5>
-              <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-                <button onclick="previewScheduleFile('${item.id}')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs py-2 rounded-xl transition">معاينة / تكبير</button>
-                <a href="${item.dataUrl}" download="${item.fileName}" class="p-2 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-100 transition" title="تحميل">
-                  <i data-lucide="download" class="w-4 h-4"></i>
-                </a>
-                ${delBtn}
+          <div class="border border-emerald-100 rounded-2xl p-4 bg-emerald-50/40 flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">${badge}</span>
+                <h5 class="font-extrabold text-emerald-950 mt-2 text-sm">${f.title}</h5>
+                <p class="text-[11px] text-slate-500 mt-0.5 truncate max-w-[200px]">${f.fileName}</p>
               </div>
+              <span class="text-[11px] text-slate-400">${f.uploadedAt}</span>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-emerald-100">
+              <button onclick="previewScheduleFile('${f.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2 rounded-xl flex items-center justify-center gap-1">
+                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                <span>عرض / معاينة</span>
+              </button>
+              <a href="${f.dataUrl}" download="${f.fileName}" class="bg-white border border-emerald-200 hover:bg-emerald-50 text-emerald-900 text-xs font-bold px-3 py-2 rounded-xl" title="تحميل">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              </a>
+              ${deleteBtnHtml}
             </div>
           </div>
         `;
@@ -3734,26 +3853,26 @@
       safeCreateIcons();
     }
 
-    function previewScheduleFile(id) {
-      const item = appState.scheduleFiles.find(f => f.id === id);
-      if (!item) return;
+    function previewScheduleFile(fileId) {
+      const f = appState.scheduleFiles.find(x => x.id === fileId);
+      if (!f) return;
 
-      document.getElementById('preview-file-title').textContent = item.title;
-      const dlLink = document.getElementById('preview-file-download');
-      dlLink.href = item.dataUrl;
-      dlLink.download = item.fileName;
+      document.getElementById('preview-file-title').textContent = f.title;
+      const dl = document.getElementById('preview-file-download');
+      dl.href = f.dataUrl;
+      dl.download = f.fileName;
 
       const content = document.getElementById('preview-file-content');
-      if (item.mimeType && item.mimeType.startsWith('image/')) {
-        content.innerHTML = `<img src="${item.dataUrl}" class="max-w-full max-h-[68vh] rounded-xl shadow" />`;
-      } else if (item.mimeType === 'application/pdf') {
-        content.innerHTML = `<iframe src="${item.dataUrl}" class="w-full h-[68vh] rounded-xl border-0"></iframe>`;
+      if (f.mimeType && f.mimeType.startsWith('image/')) {
+        content.innerHTML = `<img src="${f.dataUrl}" alt="${f.title}" class="max-h-[70vh] rounded-xl shadow-md object-contain" />`;
+      } else if (f.mimeType === 'application/pdf' || f.fileName.toLowerCase().endsWith('.pdf')) {
+        content.innerHTML = `<iframe src="${f.dataUrl}" class="w-full h-[70vh] rounded-xl border-0"></iframe>`;
       } else {
         content.innerHTML = `
-          <div class="text-center space-y-3 p-8">
-            <i data-lucide="file-check" class="w-16 h-16 text-emerald-600 mx-auto"></i>
-            <p class="font-bold text-slate-800">${item.fileName}</p>
-            <p class="text-xs text-slate-500">هذا الملف جاهز للتحميل والفتح مباشرة على جهازك</p>
+          <div class="text-center p-8 space-y-3">
+            <i data-lucide="file-text" class="w-16 h-16 text-emerald-600 mx-auto"></i>
+            <p class="font-bold text-slate-800">ملف مستند (${f.fileName})</p>
+            <p class="text-xs text-slate-500">اضغط على زر "تحميل الملف" في الأعلى لفتحه عبر برنامج Word</p>
           </div>
         `;
       }
@@ -3761,8 +3880,8 @@
       safeCreateIcons();
     }
 
-    function deleteScheduleFile(id) {
-      appState.scheduleFiles = appState.scheduleFiles.filter(f => f.id !== id);
+    function deleteScheduleFile(fileId) {
+      appState.scheduleFiles = appState.scheduleFiles.filter(x => x.id !== fileId);
       saveState();
       renderScheduleFiles();
       showToast('تم حذف الملف');
@@ -3773,94 +3892,104 @@
       const section = document.getElementById('schedule-section-select').value;
       const container = document.getElementById('interactive-schedule-container');
       const subjects = getSubjectsForClass(classId);
-      const key = `${currentScheduleType}_${classId}_${section}`;
-
-      if (!appState.interactiveSchedules[key]) {
-        appState.interactiveSchedules[key] = {};
-      }
-      const data = appState.interactiveSchedules[key];
 
       if (currentScheduleType === 'weekly') {
         const days = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
-        const lessons = [1, 2, 3, 4, 5, 6];
+        const key = `weekly_${classId}_${section}`;
+        if (!appState.interactiveSchedules[key]) appState.interactiveSchedules[key] = {};
+        const data = appState.interactiveSchedules[key];
 
-        container.innerHTML = `
-          <table class="w-full text-center border-collapse min-w-[700px] text-xs sm:text-sm">
+        let html = `
+          <table class="w-full text-center border-collapse min-w-[760px] text-xs sm:text-sm">
             <thead>
-              <tr class="bg-emerald-900 text-white">
-                <th class="py-3 px-3 border-l border-emerald-700">اليوم / الدرس</th>
-                ${lessons.map(l => `<th class="py-3 px-2 border-l border-emerald-700">الدرس ${l}</th>`).join('')}
+              <tr class="bg-emerald-800 text-white">
+                <th class="py-3 px-3 border-l border-emerald-700 w-28">اليوم</th>
+                <th class="py-3 px-2 border-l border-emerald-700">الدرس الأول</th>
+                <th class="py-3 px-2 border-l border-emerald-700">الدرس الثاني</th>
+                <th class="py-3 px-2 border-l border-emerald-700">الدرس الثالث</th>
+                <th class="py-3 px-2 border-l border-emerald-700">الدرس الرابع</th>
+                <th class="py-3 px-2 border-l border-emerald-700">الدرس الخامس</th>
+                <th class="py-3 px-2">الدرس السادس</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-emerald-100">
-              ${days.map((day, dIdx) => `
-                <tr class="hover:bg-emerald-50/50">
-                  <td class="py-3 px-3 font-extrabold text-emerald-950 bg-emerald-50/70 border-l border-emerald-100">${day}</td>
-                  ${lessons.map(l => {
-                    const cellKey = `${dIdx}_${l}`;
-                    const currentVal = data[cellKey] || '';
-                    if (!isAdminUnlocked) {
-                      return `<td class="p-2.5 border-l border-emerald-50 font-bold text-emerald-950">${currentVal || '<span class="text-slate-300">-</span>'}</td>`;
-                    }
-                    return `
-                      <td class="p-1.5 border-l border-emerald-50">
-                        <select onchange="updateInteractiveCell('${key}', '${cellKey}', this.value)" class="w-full px-2 py-2 rounded-lg border border-slate-200 focus:border-emerald-500 text-xs font-bold text-slate-800 bg-white">
-                          <option value="">-- اختر --</option>
-                          ${subjects.map(s => `<option value="${s}" ${currentVal === s ? 'selected' : ''}>${s}</option>`).join('')}
-                        </select>
-                      </td>
-                    `;
-                  }).join('')}
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
         `;
+
+        days.forEach((day, dIdx) => {
+          html += `<tr class="hover:bg-emerald-50/50">
+            <td class="py-3 px-3 font-extrabold bg-emerald-50 text-emerald-950 border-l border-emerald-100">${day}</td>`;
+          for (let p = 1; p <= 6; p++) {
+            const cellKey = `${dIdx}_${p}`;
+            const selectedSub = data[cellKey] || '';
+            if (isAdminUnlocked) {
+              html += `
+                <td class="p-1.5 border-l border-emerald-50">
+                  <select onchange="updateInteractiveCell('${key}', '${cellKey}', this.value)" class="w-full p-2 rounded-xl border border-slate-200 focus:border-emerald-500 text-xs font-bold text-slate-800 bg-white">
+                    <option value="">-- اختر --</option>
+                    ${subjects.map(s => `<option value="${s}" ${selectedSub === s ? 'selected' : ''}>${s}</option>`).join('')}
+                  </select>
+                </td>
+              `;
+            } else {
+              html += `
+                <td class="p-2.5 border-l border-emerald-50 font-bold text-emerald-950 text-xs">
+                  ${selectedSub || '<span class="text-slate-300">-</span>'}
+                </td>
+              `;
+            }
+          }
+          html += `</tr>`;
+        });
+        html += `</tbody></table>`;
+        container.innerHTML = html;
       } else {
+        const key = `${currentScheduleType}_${classId}_${section}`;
+        if (!appState.interactiveSchedules[key]) {
+          appState.interactiveSchedules[key] = subjects.map(sub => ({
+            subject: sub,
+            date: '',
+            day: '',
+            time: '08:30 صباحاً'
+          }));
+        }
+        const rows = appState.interactiveSchedules[key];
+
         container.innerHTML = `
-          <table class="w-full text-center border-collapse min-w-[650px] text-xs sm:text-sm">
+          <table class="w-full text-center border-collapse min-w-[600px] text-xs sm:text-sm">
             <thead>
               <tr class="bg-amber-600 text-white">
-                <th class="py-3 px-3 border-l border-amber-500 w-12">#</th>
-                <th class="py-3 px-4 text-right border-l border-amber-500">المادة الدراسية</th>
-                <th class="py-3 px-4 border-l border-amber-500">اليوم</th>
-                <th class="py-3 px-4 border-l border-amber-500">التاريخ</th>
-                <th class="py-3 px-4">ملاحظات القاعة / الوقت</th>
+                <th class="py-3 px-3">ت</th>
+                <th class="py-3 px-4 text-right">المادة الدراسية</th>
+                <th class="py-3 px-3">اليوم</th>
+                <th class="py-3 px-3">التاريخ</th>
+                <th class="py-3 px-3">وقت الامتحان</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-amber-100">
-              ${subjects.map((sub, idx) => {
-                const rowObj = data[sub] || { day: '', date: '', note: '' };
-                if (!isAdminUnlocked) {
-                  return `
-                    <tr class="hover:bg-amber-50/40">
-                      <td class="py-3 px-2 font-bold text-slate-400">${idx + 1}</td>
-                      <td class="py-3 px-4 text-right font-extrabold text-emerald-950">${sub}</td>
-                      <td class="py-3 px-4 font-bold text-slate-700">${rowObj.day || '-'}</td>
-                      <td class="py-3 px-4 font-mono font-bold text-slate-700">${rowObj.date || '-'}</td>
-                      <td class="py-3 px-4 text-slate-600">${rowObj.note || '-'}</td>
-                    </tr>
-                  `;
-                }
-                return `
-                  <tr class="hover:bg-amber-50/40">
-                    <td class="py-2.5 px-2 font-bold text-slate-400">${idx + 1}</td>
-                    <td class="py-2.5 px-4 text-right font-extrabold text-emerald-950">${sub}</td>
-                    <td class="p-1.5">
-                      <select onchange="updateExamRowCell('${key}', '${sub}', 'day', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold">
-                        <option value="">اختر اليوم</option>
-                        ${['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'السبت'].map(d => `<option value="${d}" ${rowObj.day === d ? 'selected' : ''}>${d}</option>`).join('')}
-                      </select>
-                    </td>
-                    <td class="p-1.5">
-                      <input type="date" value="${rowObj.date || ''}" onchange="updateExamRowCell('${key}', '${sub}', 'date', this.value)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold" />
-                    </td>
-                    <td class="p-1.5">
-                      <input type="text" value="${rowObj.note || ''}" placeholder="قاعة 1 - الساعة 8:30" onchange="updateExamRowCell('${key}', '${sub}', 'note', this.value)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 text-xs" />
-                    </td>
-                  </tr>
-                `;
-              }).join('')}
+              ${rows.map((r, i) => `
+                <tr class="hover:bg-amber-50/40">
+                  <td class="py-2.5 px-3 font-bold text-slate-400">${i + 1}</td>
+                  <td class="py-2.5 px-4 text-right font-extrabold text-emerald-950">${r.subject}</td>
+                  <td class="p-2">
+                    ${isAdminUnlocked
+                      ? `<input type="text" value="${r.day}" placeholder="مثال: الأحد" onchange="updateExamRow('${key}', ${i}, 'day', this.value)" class="w-28 text-center p-1.5 rounded-xl border border-slate-200 text-xs font-bold" />`
+                      : `<span class="font-bold text-slate-700 text-xs">${r.day || '-'}</span>`
+                    }
+                  </td>
+                  <td class="p-2">
+                    ${isAdminUnlocked
+                      ? `<input type="date" value="${r.date}" onchange="updateExamRow('${key}', ${i}, 'date', this.value)" class="p-1.5 rounded-xl border border-slate-200 text-xs font-bold" />`
+                      : `<span class="font-mono font-bold text-slate-700 text-xs">${r.date || '-'}</span>`
+                    }
+                  </td>
+                  <td class="p-2">
+                    ${isAdminUnlocked
+                      ? `<input type="text" value="${r.time}" onchange="updateExamRow('${key}', ${i}, 'time', this.value)" class="w-28 text-center p-1.5 rounded-xl border border-slate-200 text-xs font-bold" />`
+                      : `<span class="font-bold text-emerald-800 text-xs">${r.time || '-'}</span>`
+                    }
+                  </td>
+                </tr>
+              `).join('')}
             </tbody>
           </table>
         `;
@@ -3871,101 +4000,39 @@
       if (!appState.interactiveSchedules[key]) appState.interactiveSchedules[key] = {};
       appState.interactiveSchedules[key][cellKey] = val;
       saveState();
-      showToast('تم تحديث الجدول الأسبوعي');
+      showToast('تم حفظ الحصة في الجدول');
     }
 
-    function updateExamRowCell(key, subject, field, val) {
-      if (!appState.interactiveSchedules[key]) appState.interactiveSchedules[key] = {};
-      if (!appState.interactiveSchedules[key][subject]) appState.interactiveSchedules[key][subject] = {};
-      appState.interactiveSchedules[key][subject][field] = val;
-      saveState();
-      showToast('تم حفظ موعد الامتحان');
+    function updateExamRow(key, idx, field, val) {
+      if (appState.interactiveSchedules[key] && appState.interactiveSchedules[key][idx]) {
+        appState.interactiveSchedules[key][idx][field] = val;
+        saveState();
+        showToast('تم تحديث موعد الامتحان');
+      }
     }
 
-    function closeModal(modalId) {
-      document.getElementById(modalId)?.classList.add('hidden');
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
     }
 
     function populateDropdowns() {
       const optionsHtml = CLASSES_CONFIG.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-      const gradeSelectClass = document.getElementById('grade-select-class');
-      const personFormGrade = document.getElementById('person-form-grade');
-      const schedClassSelect = document.getElementById('schedule-class-select');
-      const pinsGradeFilter = document.getElementById('pins-grade-filter');
-      const attClassSelect = document.getElementById('att-class-select');
-
-      if (gradeSelectClass) gradeSelectClass.innerHTML = optionsHtml;
-      if (personFormGrade) personFormGrade.innerHTML = optionsHtml;
-      if (schedClassSelect) schedClassSelect.innerHTML = optionsHtml;
-      if (attClassSelect) attClassSelect.innerHTML = optionsHtml;
-      if (pinsGradeFilter) {
-        pinsGradeFilter.innerHTML = `<option value="all">جميع الصفوف</option>` + optionsHtml;
+      ['grade-select-class', 'person-form-grade', 'schedule-class-select', 'att-class-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = optionsHtml;
+      });
+      const pinsGradeEl = document.getElementById('pins-grade-filter');
+      if (pinsGradeEl) {
+        pinsGradeEl.innerHTML = `<option value="all">جميع الصفوف</option>` + optionsHtml;
       }
-
-      const attDate = document.getElementById('att-date-select');
-      if (attDate && !attDate.value) attDate.value = getTodayISO();
     }
 
-    function createPwaIconCanvas(size) {
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, '#047857');
-      grad.addColorStop(1, '#064e3b');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, size, size);
-
-      ctx.strokeStyle = '#f59e0b';
-      ctx.lineWidth = Math.max(4, size * 0.03);
-      const pad = size * 0.08;
-      ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
-
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.moveTo(size * 0.5, size * 0.2);
-      ctx.lineTo(size * 0.8, size * 0.34);
-      ctx.lineTo(size * 0.5, size * 0.48);
-      ctx.lineTo(size * 0.2, size * 0.34);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `bold ${Math.round(size * 0.14)}px Cairo, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText('قلعة آشور', size * 0.5, size * 0.68);
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = `bold ${Math.round(size * 0.085)}px Cairo, sans-serif`;
-      ctx.fillText('للبنين • 2007', size * 0.5, size * 0.82);
-
-      return canvas;
-    }
-
-    function triggerCanvasDownload(canvas, filename) {
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = canvas.toDataURL('image/png');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-
-    function downloadBothPwaIcons() {
-      triggerCanvasDownload(createPwaIconCanvas(192), 'icon-192.png');
-      setTimeout(() => {
-        triggerCanvasDownload(createPwaIconCanvas(512), 'icon-512.png');
-        showToast('تم تحميل أيقونات التطبيق (icon-192.png و icon-512.png)');
-      }, 400);
-    }
-
-    function initApp() {
+    window.addEventListener('DOMContentLoaded', () => {
       initDefaultData();
       populateDropdowns();
-      onGradeClassChange();
       updateAdminUIState();
+      onGradeClassChange();
+      renderQuickGradeButtons();
       renderNotificationCenter();
       switchTab('portals');
       switchPortalMode('student_login');
@@ -3974,16 +4041,7 @@
       if (window.CloudSyncEngine) {
         window.CloudSyncEngine.init();
       }
-      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
+    });
   </script>
 </body>
 </html>
