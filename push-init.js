@@ -12,8 +12,34 @@ const firebaseConfig = {
 };
 
 const VAPID_KEY = "BFK-WNVZrIGFNAnV-cY1IR9gQUW3RCWck8kBdIPHUBwzdyXb_zHbDWShZvneNrNaI22gbCvR5YWvsAYU9hMlhxc";
+const APPS_SCRIPT_PUSH_URL = "https://script.google.com/macros/s/AKfycbzHFZc7_SX73tXjAD3QTVFMFPnN0YHuqkc0RLJNfZVb5JMMiC0h6HlIZZjlY5A_BEyc6A/exec";
+
+async function sendRealBackgroundPush(title, body) {
+  try {
+    await fetch(APPS_SCRIPT_PUSH_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ title, body })
+    });
+  } catch (err) {
+    console.warn("Background push error:", err);
+  }
+}
+
+function hookAppNotifications() {
+  if (typeof window.pushSystemNotification === "function" && !window._pushHooked) {
+    window._pushHooked = true;
+    const originalPush = window.pushSystemNotification;
+    window.pushSystemNotification = function (typeLabel, title, body, targetTab) {
+      originalPush.apply(this, arguments);
+      sendRealBackgroundPush(title || typeLabel, body || "لديك إشعار جديد من ثانوية قلعة آشور للبنين");
+    };
+  }
+}
 
 async function initBackgroundPush() {
+  hookAppNotifications();
   try {
     if (!('serviceWorker' in navigator) || !('Notification' in window)) return;
     const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -50,5 +76,6 @@ async function initBackgroundPush() {
 }
 
 window.addEventListener('load', () => {
-  setTimeout(initBackgroundPush, 1500);
+  hookAppNotifications();
+  setTimeout(initBackgroundPush, 1200);
 });
