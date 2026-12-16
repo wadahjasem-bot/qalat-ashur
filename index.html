@@ -1810,7 +1810,7 @@
         <div onclick="handleNotificationItemClick('${n.id}')" class="p-3.5 rounded-2xl border cursor-pointer transition ${n.read ? 'bg-slate-50 border-slate-200' : 'bg-amber-50/80 border-amber-300 shadow-sm'}">
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${n.read ? 'bg-slate-200 text-slate-700' : 'bg-amber-500 text-white'}">${n.type}</span>
-            <div class="flex items-center gap-2"><span class="text-[10px] text-slate-400">${n.date} • ${n.time}</span><button type="button" onclick="event.stopPropagation(); deleteNotificationForAll('${n.id}')" class="text-[10px] font-bold text-red-600 px-1.5 py-0.5 rounded border border-red-200">حذف ×</button></div>
+<div class="flex items-center gap-2"><span class="text-[10px] text-slate-400">${n.date} • ${n.time}</span>${isAdminUnlocked ? `<button type="button" onclick="event.stopPropagation(); deleteNotificationForAll('${n.id}')" class="text-[10px] font-bold text-red-600 px-1.5 py-0.5 rounded border border-red-200">حذف ×</button>` : ''}</div>
           </div>
           <h5 class="font-extrabold text-xs sm:text-sm text-emerald-950">${n.title}</h5>
           <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${n.body}</p>
@@ -2464,6 +2464,10 @@
       showToast('تم نشر التبليغ وإرسال إشعار فوري للجميع');
     }
 function deleteNotificationForAll(id) {
+  if (!isAdminUnlocked) {
+    showToast('عذراً، الحذف متاح للإدارة فقط');
+    return;
+  }
   const target = (appState.notifications || []).find(n => n.id === id);
   appState.notifications = (appState.notifications || []).filter(n => n.id !== id);
   if (Array.isArray(appState.announcements)) {
@@ -2476,6 +2480,10 @@ function deleteNotificationForAll(id) {
 }
 
 function deleteAnnouncement(id) {
+  if (!isAdminUnlocked) {
+    showToast('عذراً، حذف التبليغ متاح للإدارة فقط');
+    return;
+  }
   const target = (appState.announcements || []).find(a => a.id === id);
   appState.announcements = (appState.announcements || []).filter(a => a.id !== id);
   if (Array.isArray(appState.notifications)) {
