@@ -3556,9 +3556,32 @@ const selectedClasses = classCheckedBoxes.map(cb => cb.value);
       renderTeacherPortalAttendance();
       showToast('تم تحضير جميع طلاب الشعبة');
     }
+function filterTeacherPortalClasses() {
+  if (!loggedInTeacher) return;
+  const classSelect = document.getElementById('teacher-portal-class');
+  if (!classSelect) return;
 
+  const assignedClasses = Array.isArray(loggedInTeacher.classes) ? loggedInTeacher.classes : [];
+
+  Array.from(classSelect.options).forEach(opt => {
+    const labelText = (opt.textContent || '').trim();
+    const isAllowed = assignedClasses.length === 0 || assignedClasses.some(cls =>
+      labelText.includes(cls) || opt.value === cls
+    );
+    opt.hidden = !isAllowed;
+    opt.style.display = isAllowed ? '' : 'none';
+  });
+
+  // إذا كان الصف المختار حالياً مخفياً، نختار أول صف مسموح للمدرس تلقائياً
+  const currentOpt = classSelect.options[classSelect.selectedIndex];
+  if (currentOpt && currentOpt.hidden) {
+    const firstAllowed = Array.from(classSelect.options).find(opt => !opt.hidden);
+    if (firstAllowed) classSelect.value = firstAllowed.value;
+  }
+}
     function renderTeacherPortalGrades() {
       if (!loggedInTeacher) return;
+      filterTeacherPortalClasses();
       const classId = document.getElementById('teacher-portal-class').value;
       const secFilter = document.getElementById('teacher-portal-section').value;
       const subSel = document.getElementById('teacher-portal-subject-select');
