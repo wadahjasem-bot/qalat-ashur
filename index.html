@@ -1137,7 +1137,12 @@
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1.5">المواد الدراسية المكلف بتدريسها (يمكن اختيار أكثر من مادة):</label>
           <div id="person-form-subjects-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/40"></div>
-        </div>
+        </div><div>
+  <label class="block text-xs font-bold text-slate-700 mb-1.5">الصفوف الدراسية المكلف بتدريسها (يمكن اختيار أكثر من صف):</label>
+  <div id="person-form-classes-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-40 overflow-y-auto p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+    <!-- سيتم توليد مربعات اختيار الصفوف تلقائياً هنا -->
+  </div>
+</div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">نوع التوظيف:</label>
@@ -2735,6 +2740,7 @@ function deleteAnnouncement(id) {
           <th class="py-3.5 px-4 w-12">#</th>
           <th class="py-3.5 px-4">اسم التدريسي</th>
           <th class="py-3.5 px-4">المواد الدراسية المكلف بها</th>
+          <th class="py-3 px-4">الصفوف الدراسية</th>
           <th class="py-3.5 px-4">اسم المستخدم</th>
           <th class="py-3.5 px-4">الرقم السري (6 أرقام)</th>
           <th class="py-3.5 px-4">نوع التوظيف</th>
@@ -2763,7 +2769,10 @@ function deleteAnnouncement(id) {
           const badgesHtml = tSubs.length > 0
             ? tSubs.map(sub => `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-950 border border-emerald-300 px-2 py-0.5 rounded-lg text-[11px] font-extrabold">${sub}</span>`).join(' ')
             : `<span class="text-xs text-slate-400 font-bold">غير محدد</span>`;
-
+const tClasses = Array.isArray(t.classes) ? t.classes : [];
+const classesHtml = tClasses.length > 0
+  ? tClasses.map(c => `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-950 border border-emerald-300 px-2 py-0.5 rounded-lg text-[11px] font-extrabold">${c}</span>`).join('')
+  : `<span class="text-xs text-slate-400 font-bold">غير محدد</span>`;
           return `
             <tr class="hover:bg-emerald-50/70 transition">
               <td class="py-3 px-4 font-bold text-slate-400">${idx + 1}</td>
@@ -2777,6 +2786,14 @@ function deleteAnnouncement(id) {
                 </div>
               </td>
               <td class="py-3 px-4">
+  <div class="flex flex-wrap items-center gap-1">
+    ${classesHtml}
+    <button onclick="openEditTeacherModal('${t.id}')" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2 py-0.5 rounded-lg border border-amber-300">
+      + تحديد الصفوف
+    </button>
+  </div>
+</td>
+<td class="py-3 px-4">
                 <button onclick="copyTextToClipboard('${t.username || ''}', 'اسم المستخدم للمدرس')" class="inline-flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-950 font-mono font-extrabold text-xs px-2.5 py-1 rounded-lg transition" title="انقر للنسخ">
                   <span>${t.username || '-'}</span>
                   <i data-lucide="copy" class="w-3 h-3 text-sky-600"></i>
@@ -2822,6 +2839,27 @@ function deleteAnnouncement(id) {
         `;
       }).join('');
     }
+    function renderTeacherClassesCheckboxes(selectedClasses = []) {
+  const grid = document.getElementById('person-form-classes-grid');
+  if (!grid) return;
+  const ALL_CLASSES = [
+    'الأول المتوسط',
+    'الثاني المتوسط',
+    'الثالث المتوسط',
+    'الرابع العلمي',
+    'الخامس العلمي',
+    'السادس العلمي'
+  ];
+  grid.innerHTML = ALL_CLASSES.map(cls => {
+    const checked = selectedClasses.includes(cls) ? 'checked' : '';
+    return `
+      <label class="flex items-center gap-1.5 p-1.5 rounded-lg bg-white border border-emerald-100 hover:bg-emerald-50 cursor-pointer text-xs font-bold text-emerald-950">
+        <input type="checkbox" name="teacher-class-chk" value="${cls}" ${checked} class="accent-emerald-600 w-3.5 h-3.5 rounded" />
+        <span class="truncate">${cls}</span>
+      </label>
+    `;
+  }).join('');
+}
 
     function fillRandomPinInForm() {
       const type = document.getElementById('person-form-type').value;
@@ -2838,6 +2876,7 @@ function deleteAnnouncement(id) {
       document.getElementById('person-form-emisid').value = '';
       document.getElementById('person-form-username').value = '';
       renderTeacherSubjectsCheckboxes([]);
+      renderTeacherClassesCheckboxes([]);
       document.getElementById('person-form-emp-type').value = 'ملاك';
       document.getElementById('person-form-teacher-num').value = '';
       document.getElementById('person-form-section').value = 'أ';
@@ -2875,6 +2914,7 @@ function deleteAnnouncement(id) {
       document.getElementById('person-form-name').value = tr.name;
       document.getElementById('person-form-username').value = tr.username || '';
       renderTeacherSubjectsCheckboxes(getTeacherSubjectsList(tr));
+      renderTeacherClassesCheckboxes(Array.isArray(tr.classes) ? tr.classes : []);
       document.getElementById('person-form-emp-type').value = tr.empType || 'ملاك';
       document.getElementById('person-form-teacher-num').value = tr.teacherNum || '';
       document.getElementById('person-form-emisid').value = tr.emisId || '';
@@ -2982,6 +3022,8 @@ function deleteAnnouncement(id) {
 
         const checkedBoxes = Array.from(document.querySelectorAll('input[name="teacher-subject-chk"]:checked'));
         const selectedSubjects = checkedBoxes.map(cb => cb.value);
+        const classCheckedBoxes = Array.from(document.querySelectorAll('input[name="teacher-class-chk"]:checked'));
+const selectedClasses = classCheckedBoxes.map(cb => cb.value);
         const specialty = selectedSubjects.length > 0 ? selectedSubjects.join(' ، ') : 'غير محدد';
         const empType = document.getElementById('person-form-emp-type').value || 'ملاك';
         const teacherNum = document.getElementById('person-form-teacher-num').value.trim() || '-';
@@ -2994,6 +3036,7 @@ function deleteAnnouncement(id) {
               name,
               username,
               subjects: selectedSubjects,
+              classes: selectedClasses,
               specialty,
               empType,
               teacherNum,
@@ -3008,6 +3051,7 @@ function deleteAnnouncement(id) {
             name,
             username,
             subjects: selectedSubjects,
+            classes: selectedClasses,
             specialty,
             empType,
             teacherNum,
