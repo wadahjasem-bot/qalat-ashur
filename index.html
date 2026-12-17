@@ -239,12 +239,29 @@
         }
       }
     };
-  </script><style><style>
+  </script><style>
   body {
     background-color: #ffedd5 !important;
     background-image: none !important;
-  }
-</style></style>
+ }
+</style>
+<style>
+  #teacher-portal-grades-body td:nth-child(3),
+  #teacher-portal-grades-body td:nth-child(4) { background-color: #f0f9ff; border: 1px solid #e0f2fe; text-align: center; }
+  #teacher-portal-grades-body td:nth-child(5) { background-color: #e0f2fe; border: 1px solid #bae6fd; text-align: center; font-weight: 800; color: #0c4a6e; }
+
+  #teacher-portal-grades-body td:nth-child(6) { background-color: #fffbeb; border: 1px solid #fde68a; text-align: center; }
+
+  #teacher-portal-grades-body td:nth-child(7),
+  #teacher-portal-grades-body td:nth-child(8) { background-color: #ecfdf5; border: 1px solid #d1fae5; text-align: center; }
+  #teacher-portal-grades-body td:nth-child(9) { background-color: #d1fae5; border: 1px solid #a7f3d0; text-align: center; font-weight: 800; color: #064e3b; }
+
+  #teacher-portal-grades-body td:nth-child(10) { background-color: #f5f3ff; border: 1px solid #ddd6fe; text-align: center; font-weight: 800; color: #4c1d95; }
+  #teacher-portal-grades-body td:nth-child(11) { background-color: #fff7ed; border: 1px solid #fed7aa; text-align: center; }
+  #teacher-portal-grades-body td:nth-child(12) { background-color: #d1fae5; border: 2px solid #059669; text-align: center; font-weight: 900; color: #064e3b; }
+</style>
+
+  
 </head>
 <body class="pb-24 md:pb-6">
 
@@ -891,24 +908,32 @@
                   <div class="overflow-x-auto">
                     <table class="w-full text-center border-collapse min-w-[920px]">
                       <thead>
-                        <tr class="bg-emerald-900 text-white text-xs">
-                          <th rowspan="2" class="py-3 px-2 border-l border-emerald-700 w-10">#</th>
-                          <th rowspan="2" class="py-3 px-3 text-right border-l border-emerald-700 min-w-[180px] sticky right-0 bg-emerald-900 z-10">اسم الطالب</th>
-                          <th colspan="3" class="py-2 px-2 bg-emerald-800 border-l border-emerald-700">الفصل الأول</th>
-                          <th rowspan="2" class="py-3 px-2 bg-amber-600/90 border-l border-emerald-700 w-20">نصف السنة</th>
-                          <th colspan="3" class="py-2 px-2 bg-emerald-800 border-l border-emerald-700">الفصل الثاني</th>
-                          <th rowspan="2" class="py-3 px-2 bg-teal-700 border-l border-emerald-700 w-24">السعي السنوي</th>
-                          <th rowspan="2" class="py-3 px-2 bg-sky-800 border-l border-emerald-700 w-24">النهائي</th>
-                          <th rowspan="2" class="py-3 px-2 bg-emerald-950 text-amber-300 w-24">الدرجة النهائية</th>
-                        </tr>
-                        <tr class="bg-emerald-800/90 text-[11px] text-emerald-100">
-                          <th class="py-2 px-1 border-l border-emerald-700">شهر 1</th>
-                          <th class="py-2 px-1 border-l border-emerald-700">شهر 2</th>
-                          <th class="py-2 px-1 border-l border-emerald-700 bg-emerald-700">المعدل</th>
-                          <th class="py-2 px-1 border-l border-emerald-700">شهر 1</th>
-                          <th class="py-2 px-1 border-l border-emerald-700">شهر 2</th>
-                          <th class="py-2 px-1 border-l border-emerald-700 bg-emerald-700">المعدل</th>
-                        </tr>
+                        <tr class="text-xs font-extrabold text-center">
+    <th class="py-2.5 px-2 bg-slate-100 text-slate-700 border border-slate-300 w-10">#</th>
+    <th class="py-2.5 px-3 bg-slate-100 text-slate-800 border border-slate-300 text-right min-w-[180px] sticky right-0 z-10">اسم الطالب</th>
+
+    <!-- الفصل الأول (أزرق سماوي هادئ) -->
+    <th class="py-2.5 px-2 bg-sky-100 text-sky-950 border border-sky-200 leading-tight">شهر 1<br>فصل 1</th>
+    <th class="py-2.5 px-2 bg-sky-100 text-sky-950 border border-sky-200 leading-tight">شهر 2<br>فصل 1</th>
+    <th class="py-2.5 px-2 bg-sky-200 text-sky-950 border border-sky-300 leading-tight">معدل<br>الفصل 1</th>
+
+    <!-- نصف السنة (ذهبي ناعم) -->
+    <th class="py-2.5 px-2 bg-amber-100 text-amber-950 border border-amber-300 leading-tight w-20">نصف<br>السنة</th>
+
+    <!-- الفصل الثاني (أخضر زمردي هادئ) -->
+    <th class="py-2.5 px-2 bg-emerald-100 text-emerald-950 border border-emerald-200 leading-tight">شهر 1<br>فصل 2</th>
+    <th class="py-2.5 px-2 bg-emerald-100 text-emerald-950 border border-emerald-200 leading-tight">شهر 2<br>فصل 2</th>
+    <th class="py-2.5 px-2 bg-emerald-200 text-emerald-950 border border-emerald-300 leading-tight">معدل<br>الفصل 2</th>
+
+    <!-- السعي السنوي (بنفسجي ناعم) -->
+    <th class="py-2.5 px-2 bg-violet-100 text-violet-950 border border-violet-300 leading-tight w-24">السعي<br>السنوي</th>
+
+    <!-- الامتحان النهائي (برتقالي ناعم) -->
+    <th class="py-2.5 px-2 bg-orange-100 text-orange-950 border border-orange-300 leading-tight w-24">الامتحان<br>النهائي</th>
+
+    <!-- الدرجة النهائية (أخضر داكن بارز بحد ذهبي) -->
+    <th class="py-2.5 px-2 bg-emerald-800 text-white border-2 border-amber-400 leading-tight w-24">الدرجة<br>النهائية</th>
+  </tr>
                       </thead>
                       <tbody id="teacher-portal-grades-body" class="divide-y divide-emerald-100 text-xs sm:text-sm"></tbody>
                     </table>
