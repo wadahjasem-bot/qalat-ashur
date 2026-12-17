@@ -4192,5 +4192,96 @@ function filterTeacherPortalClasses() {
     });
   }
 </script>
+  <script>
+(function() {
+  const arabicDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+
+  function toArabicDigits(val) {
+    return String(val).replace(/[0-9]/g, d => arabicDigits[d]);
+  }
+
+  function toEnglishDigits(val) {
+    return String(val).replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+  }
+
+  function colorizeElement(el, rawVal) {
+    const numStr = toEnglishDigits(String(rawVal || '')).trim();
+    if (numStr === '' || isNaN(numStr)) {
+      el.style.color = '';
+      el.style.fontWeight = '';
+      return;
+    }
+    const num = parseFloat(numStr);
+    if (num < 50) {
+      el.style.setProperty('color', '#dc2626', 'important');
+      el.style.setProperty('font-weight', '900', 'important');
+    } else {
+      el.style.color = '';
+      el.style.fontWeight = '';
+    }
+  }
+
+  function applyArabicGradesRules() {
+    const tables = [
+      document.getElementById('teacher-portal-grades-body'),
+      document.getElementById('grades-table-body')
+    ];
+
+    tables.forEach(tbody => {
+      if (!tbody) return;
+
+      tbody.querySelectorAll('input').forEach(input => {
+        if (!input.dataset.arabicIndianReady) {
+          input.dataset.arabicIndianReady = '1';
+          if (input.type === 'number') input.type = 'text';
+          input.setAttribute('inputmode', 'numeric');
+          input.setAttribute('dir', 'ltr');
+          input.style.textAlign = 'center';
+
+          input.addEventListener('input', function() {
+            const engClean = toEnglishDigits(this.value).replace(/[^0-9]/g, '');
+            let finalEng = engClean;
+            if (finalEng !== '' && parseInt(finalEng, 10) > 100) finalEng = '100';
+            const arabVal = toArabicDigits(finalEng);
+            if (this.value !== arabVal) this.value = arabVal;
+            colorizeElement(this, finalEng);
+          });
+        }
+
+        if (input.value && /[0-9]/.test(input.value)) {
+          const engClean = toEnglishDigits(input.value).replace(/[^0-9]/g, '');
+          input.value = toArabicDigits(engClean);
+        }
+        colorizeElement(input, input.value);
+      });
+
+      tbody.querySelectorAll('tr').forEach(tr => {
+        for (let i = 2; i < tr.cells.length; i++) {
+          const td = tr.cells[i];
+          if (!td || td.querySelector('input')) continue;
+          const rawText = (td.textContent || '').trim();
+          const numText = toEnglishDigits(rawText);
+          if (numText !== '' && !isNaN(numText)) {
+            const arabText = toArabicDigits(numText);
+            if (rawText !== arabText) td.textContent = arabText;
+            colorizeElement(td, numText);
+          }
+        }
+      });
+    });
+  }
+
+  const observer = new MutationObserver(() => applyArabicGradesRules());
+  window.addEventListener('DOMContentLoaded', () => {
+    ['teacher-portal-grades-body', 'grades-table-body'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el, { childList: true, subtree: true, characterData: true });
+    });
+    applyArabicGradesRules();
+  });
+
+  setInterval(applyArabicGradesRules, 800);
+})();
+</script>
 </body>
 </html>
