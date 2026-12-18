@@ -3287,12 +3287,15 @@ const selectedClasses = classCheckedBoxes.map(cb => cb.value);
       }).join('');
     }
 
-    function updateGradeCell(studentId, subject, field, rawValue, inputEl, prefix = '') {
-      let val = rawValue === '' ? '' : Number(rawValue);
-      if (val !== '') {
-        if (val > 100) { val = 100; inputEl.value = 100; }
-        if (val < 0) { val = 0; inputEl.value = 0; }
-      }
+   function updateGradeCell(studentId, subject, field, rawValue, inputEl, prefix = '') {
+  const cleanRaw = String(rawValue ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  let val = cleanRaw === '' ? '' : Number(cleanRaw);
+  if (val !== '' && !isNaN(val)) {
+    if (val > 100) { val = 100; inputEl.value = 100; }
+    if (val < 0) { val = 0; inputEl.value = 0; }
+  } else if (cleanRaw !== '') {
+    val = '';
+  }
 
       inputEl.classList.remove('grade-fail', 'grade-pass');
       if (val !== '' && !isNaN(val)) {
