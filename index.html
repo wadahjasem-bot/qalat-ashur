@@ -3156,11 +3156,12 @@ const selectedClasses = classCheckedBoxes.map(cb => cb.value);
       return Math.ceil(val - 0.0001);
     }
 
-    function parseScore(val) {
-      if (val === '' || val === null || val === undefined) return null;
-      const num = Number(val);
-      return isNaN(num) ? null : Math.min(100, Math.max(0, num));
-    }
+ function parseScore(val) {
+  if (val === '' || val === null || val === undefined) return null;
+  const cleanVal = String(val).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const num = Number(cleanVal);
+  return isNaN(num) ? null : Math.min(100, Math.max(0, num));
+}
 
     function calculateStudentRowGrades(record = {}) {
       const m1_1 = parseScore(record.m1_1);
