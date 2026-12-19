@@ -3312,11 +3312,10 @@ const selectedClasses = classCheckedBoxes.map(cb => cb.value);
       saveState();
 
       const calc = calculateStudentRowGrades(appState.grades[key]);
-      const t1El = document.getElementById(`${prefix}cell-t1-${studentId}`);
-      const t2El = document.getElementById(`${prefix}cell-t2-${studentId}`);
-      const efEl = document.getElementById(`${prefix}cell-effort-${studentId}`);
-      const fnEl = document.getElementById(`${prefix}cell-final-${studentId}`);
-
+      const t1El = document.getElementById(`${prefix}cell-t1-${studentId}`) || document.getElementById(`tr-cell-t1-${studentId}`);
+const t2El = document.getElementById(`${prefix}cell-t2-${studentId}`) || document.getElementById(`tr-cell-t2-${studentId}`);
+const efEl = document.getElementById(`${prefix}cell-effort-${studentId}`) || document.getElementById(`tr-cell-effort-${studentId}`);
+const fnEl = document.getElementById(`${prefix}cell-final-${studentId}`) || document.getElementById(`tr-cell-final-${studentId}`);
       if (t1El) {
         t1El.textContent = calc.term1Avg ?? '-';
         t1El.className = calc.term1Avg !== null && calc.term1Avg < 50
