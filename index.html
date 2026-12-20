@@ -3309,7 +3309,10 @@ const selectedClasses = classCheckedBoxes.map(cb => cb.value);
       const key = `${studentId}_${subject}`;
       if (!appState.grades[key]) appState.grades[key] = {};
       appState.grades[key][field] = val;
-      saveState();
+      if (window._gradeSaveTimer) clearTimeout(window._gradeSaveTimer);
+      window._gradeSaveTimer = setTimeout(() => {
+        saveState();
+      }, 600);
 
       const calc = calculateStudentRowGrades(appState.grades[key]);
       const t1El = document.getElementById(`${prefix}cell-t1-${studentId}`) || document.getElementById(`tr-cell-t1-${studentId}`);
