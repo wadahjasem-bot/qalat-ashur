@@ -3675,15 +3675,15 @@ function filterTeacherPortalClasses() {
           <tr class="hover:bg-emerald-50/60 transition">
             <td class="py-2.5 px-2 font-bold text-slate-400">${idx + 1}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-emerald-950 sticky right-0 bg-white/95 z-10 border-l border-emerald-50">${st.name}${secPill}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m1_1)}" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m1_2)}" /></td>
+            <td class="p-1.5"><input type="text" min="0" max="100" value="${rec.m1_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_1', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m1_1)}" /></td>
+            <td class="p-1.5"><input type="text" min="0" max="100" value="${rec.m1_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm1_2', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m1_2)}" /></td>
             <td id="tr-cell-t1-${st.id}" class="p-2 font-extrabold ${getCalcTextClass(calc.term1Avg, 'text-emerald-900 bg-emerald-50/70')}">${calc.term1Avg ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.midYear)}" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m2_1)}" /></td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m2_2)}" /></td>
+            <td class="p-1.5"><input type="text" min="0" max="100" value="${rec.midYear ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'midYear', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.midYear)}" /></td>
+            <td class="p-1.5"><input type="text" min="0" max="100" value="${rec.m2_1 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_1', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m2_1)}" /></td>
+            <td class="p-1.5"><input type="text" min="0" max="100" value="${rec.m2_2 ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'm2_2', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.m2_2)}" /></td>
             <td id="tr-cell-t2-${st.id}" class="p-2 font-extrabold ${getCalcTextClass(calc.term2Avg, 'text-emerald-900 bg-emerald-50/70')}">${calc.term2Avg ?? '-'}</td>
             <td id="tr-cell-effort-${st.id}" class="p-2 font-extrabold ${getCalcTextClass(calc.annualEffort, 'text-teal-900 bg-teal-50/80')}">${calc.annualEffort ?? '-'}</td>
-            <td class="p-1.5"><input type="number" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.finalExam)}" /></td>
+            <td class="p-1.5"><input type="text" min="0" max="100" value="${rec.finalExam ?? ''}" oninput="updateGradeCell('${st.id}', '${subject}', 'finalExam', this.value, this, 'tr-')" class="grade-input ${getInputStatusClass(rec.finalExam)}" /></td>
             <td id="tr-cell-final-${st.id}" class="p-2.5 font-extrabold text-base ${finalColor}">${calc.finalGrade ?? '-'}</td>
           </tr>
         `;
