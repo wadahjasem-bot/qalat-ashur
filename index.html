@@ -4230,7 +4230,17 @@ function filterTeacherPortalClasses() {
     return el && el.tagName === 'INPUT' && el.closest('#grades-table-body, #teacher-portal-grades-body');
   }
 
-  // تحويل أي حقل number إلى text فور الضغط عليه (يخفي السهمين نهائياً)
+  function forceTextInputs() {
+    document.querySelectorAll('#grades-table-body input, #teacher-portal-grades-body input').forEach(inp => {
+      if (inp.type === 'number') {
+        inp.type = 'text';
+        inp.setAttribute('inputmode', 'numeric');
+        inp.setAttribute('maxlength', '3');
+      }
+    });
+  }
+
+  // تحويل الحقل فور لمسه أو التركيز عليه ليقبل الأرقام العربية الهندية فوراً
   document.addEventListener('focusin', function(e) {
     if (!isGradeInput(e.target)) return;
     if (e.target.type === 'number') {
@@ -4240,14 +4250,14 @@ function filterTeacherPortalClasses() {
     }
   }, true);
 
-  // أثناء الكتابة: تلوين فقط بدون لمس القيمة أو قطع المؤشر
+  // أثناء الكتابة: السماح بكل من الأرقام العربية (٠-٩) والإنجليزية (0-9) مع تلوين فوري فقط
   document.addEventListener('input', function(e) {
     if (!isGradeInput(e.target)) return;
     const engClean = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '');
     colorize(e.target, engClean);
   }, true);
 
-  // بعد مغادرة الخانة: تحويل الرقم إلى الأرقام العربية الهندية
+  // بعد مغادرة الخانة: التأكد من العرض بالخط العربي الهندي (٠-٩)
   document.addEventListener('focusout', function(e) {
     if (!isGradeInput(e.target)) return;
     let engClean = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '');
@@ -4256,14 +4266,9 @@ function filterTeacherPortalClasses() {
     colorize(e.target, engClean);
   }, true);
 
-  // تحويل أولي لجميع الحقول الموجودة عند فتح الجدول
-  window.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('#grades-table-body input, #teacher-portal-grades-body input').forEach(inp => {
-      inp.type = 'text';
-      inp.setAttribute('inputmode', 'numeric');
-      inp.setAttribute('maxlength', '3');
-    });
-  });
+  window.addEventListener('DOMContentLoaded', forceTextInputs);
+  // التأكد عند تغيير المادة أو الشعبة
+  document.addEventListener('change', () => setTimeout(forceTextInputs, 150));
 })();
 </script>
 </body>
