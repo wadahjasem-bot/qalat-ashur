@@ -273,15 +273,6 @@
 
   #teacher-portal-grades-body td:nth-child(12),
   #grades-table-body td:nth-child(12) { background-color: #d1fae5; border: 2px solid #059669; text-align: center; font-weight: 900; color: #064e3b; }
-  #grades-table-body td input,
-  #teacher-portal-grades-body td input {
-    width: 100% !important;
-    min-width: 52px !important;
-    padding: 4px 2px !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-    font-size: 14px !important;
-  }
 </style>
   
 </head>
@@ -4204,7 +4195,7 @@ function filterTeacherPortalClasses() {
     });
   }
 </script>
- <script>
+  <script>
 (function() {
   const arabicDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 
@@ -4248,25 +4239,17 @@ function filterTeacherPortalClasses() {
           if (input.type === 'number') input.type = 'text';
           input.setAttribute('inputmode', 'numeric');
           input.setAttribute('dir', 'ltr');
-          input.setAttribute('maxlength', '3');
+          input.style.textAlign = 'center';
 
-          // التلوين أثناء الكتابة بدون تغيير قيمة الحقل أو قطع التركيز
           input.addEventListener('input', function() {
             const engClean = toEnglishDigits(this.value).replace(/[^0-9]/g, '');
-            colorizeElement(this, engClean);
-          });
-
-          // التحويل إلى الأرقام العربية الهندية بعد الانتهاء من كتابة الدرجة كاملة
-          input.addEventListener('blur', function() {
-            let engClean = toEnglishDigits(this.value).replace(/[^0-9]/g, '');
-            if (engClean !== '' && parseInt(engClean, 10) > 100) engClean = '100';
-            this.value = toArabicDigits(engClean);
-            colorizeElement(this, engClean);
+            let finalEng = engClean;
+            if (finalEng !== '' && parseInt(finalEng, 10) > 100) finalEng = '100';
+            const arabVal = toArabicDigits(finalEng);
+            if (this.value !== arabVal) this.value = arabVal;
+            colorizeElement(this, finalEng);
           });
         }
-
-        // عدم لمس الحقل إذا كان المستخدم يكتب داخله حالياً!
-        if (document.activeElement === input) return;
 
         if (input.value && /[0-9]/.test(input.value)) {
           const engClean = toEnglishDigits(input.value).replace(/[^0-9]/g, '');
