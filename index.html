@@ -4223,45 +4223,44 @@ function filterTeacherPortalClasses() {
     }
   }
 
-  // تلوين الخلايا المحسوبة (المعدل، السعي، النهائية) فقط بدون لمس حقول الإدخال
-  function formatCalculatedCells(tr) {
-    if (!tr || !tr.cells) return;
-    for (let i = 2; i < tr.cells.length; i++) {
-      const td = tr.cells[i];
-      if (!td || td.querySelector('input')) continue;
-      const rawText = (td.textContent || '').trim();
-      const numText = toEnglishDigits(rawText);
-      if (numText !== '' && !isNaN(numText)) {
-        const arabText = toArabicDigits(numText);
-        if (rawText !== arabText) td.textContent = arabText;
-        colorize(td, numText);
-      }
-    }
-  }
-
-  // التحقق أن العنصر داخل أحد الجدولين
   function isGradeInput(el) {
     return el && el.tagName === 'INPUT' && el.closest('#grades-table-body, #teacher-portal-grades-body');
   }
 
-  // 1. أثناء الكتابة: تلوين فوري فقط دون تغيير النص أو قطع التركيز نهائياً!
+  // تحويل أي حقل number إلى text فور الضغط عليه (يخفي السهمين نهائياً)
+  document.addEventListener('focusin', function(e) {
+    if (!isGradeInput(e.target)) return;
+    if (e.target.type === 'number') {
+      e.target.type = 'text';
+      e.target.setAttribute('inputmode', 'numeric');
+      e.target.setAttribute('maxlength', '3');
+    }
+  }, true);
+
+  // أثناء الكتابة: تلوين فقط بدون لمس القيمة أو قطع المؤشر
   document.addEventListener('input', function(e) {
     if (!isGradeInput(e.target)) return;
     const engClean = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '');
     colorize(e.target, engClean);
-    // تحديث ألوان الخلايا المحسوبة في نفس الصف فقط
-    formatCalculatedCells(e.target.closest('tr'));
   }, true);
 
-  // 2. بعد الانتهاء من كتابة الرقم والانتقال لخانة أخرى: تحويله للخط العربي الهندي
+  // بعد مغادرة الخانة: تحويل الرقم إلى الأرقام العربية الهندية
   document.addEventListener('focusout', function(e) {
     if (!isGradeInput(e.target)) return;
     let engClean = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '');
     if (engClean !== '' && parseInt(engClean, 10) > 100) engClean = '100';
     e.target.value = toArabicDigits(engClean);
     colorize(e.target, engClean);
-    formatCalculatedCells(e.target.closest('tr'));
   }, true);
+
+  // تحويل أولي لجميع الحقول الموجودة عند فتح الجدول
+  window.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('#grades-table-body input, #teacher-portal-grades-body input').forEach(inp => {
+      inp.type = 'text';
+      inp.setAttribute('inputmode', 'numeric');
+      inp.setAttribute('maxlength', '3');
+    });
+  });
 })();
 </script>
 </body>
