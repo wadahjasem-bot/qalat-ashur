@@ -4195,7 +4195,7 @@ function filterTeacherPortalClasses() {
     });
   }
 </script>
-  <script>
+<script>
 (function() {
   const arabicDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 
@@ -4207,15 +4207,14 @@ function filterTeacherPortalClasses() {
     return String(val).replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
   }
 
-  function colorizeElement(el, rawVal) {
+  function colorize(el, rawVal) {
     const numStr = toEnglishDigits(String(rawVal || '')).trim();
     if (numStr === '' || isNaN(numStr)) {
       el.style.color = '';
       el.style.fontWeight = '';
       return;
     }
-    const num = parseFloat(numStr);
-    if (num < 50) {
+    if (parseFloat(numStr) < 50) {
       el.style.setProperty('color', '#dc2626', 'important');
       el.style.setProperty('font-weight', '900', 'important');
     } else {
@@ -4224,66 +4223,45 @@ function filterTeacherPortalClasses() {
     }
   }
 
-  function applyArabicGradesRules() {
-    const tables = [
-      document.getElementById('teacher-portal-grades-body'),
-      document.getElementById('grades-table-body')
-    ];
-
-    tables.forEach(tbody => {
-      if (!tbody) return;
-
-      tbody.querySelectorAll('input').forEach(input => {
-        if (!input.dataset.arabicIndianReady) {
-          input.dataset.arabicIndianReady = '1';
-          if (input.type === 'number') input.type = 'text';
-          input.setAttribute('inputmode', 'numeric');
-          input.setAttribute('dir', 'ltr');
-          input.style.textAlign = 'center';
-
-          input.addEventListener('input', function() {
-            const engClean = toEnglishDigits(this.value).replace(/[^0-9]/g, '');
-            let finalEng = engClean;
-            if (finalEng !== '' && parseInt(finalEng, 10) > 100) finalEng = '100';
-            const arabVal = toArabicDigits(finalEng);
-            if (this.value !== arabVal) this.value = arabVal;
-            colorizeElement(this, finalEng);
-          });
-        }
-
-        if (input.value && /[0-9]/.test(input.value)) {
-          const engClean = toEnglishDigits(input.value).replace(/[^0-9]/g, '');
-          input.value = toArabicDigits(engClean);
-        }
-        colorizeElement(input, input.value);
-      });
-
-      tbody.querySelectorAll('tr').forEach(tr => {
-        for (let i = 2; i < tr.cells.length; i++) {
-          const td = tr.cells[i];
-          if (!td || td.querySelector('input')) continue;
-          const rawText = (td.textContent || '').trim();
-          const numText = toEnglishDigits(rawText);
-          if (numText !== '' && !isNaN(numText)) {
-            const arabText = toArabicDigits(numText);
-            if (rawText !== arabText) td.textContent = arabText;
-            colorizeElement(td, numText);
-          }
-        }
-      });
-    });
+  // تلوين الخلايا المحسوبة (المعدل، السعي، النهائية) فقط بدون لمس حقول الإدخال
+  function formatCalculatedCells(tr) {
+    if (!tr || !tr.cells) return;
+    for (let i = 2; i < tr.cells.length; i++) {
+      const td = tr.cells[i];
+      if (!td || td.querySelector('input')) continue;
+      const rawText = (td.textContent || '').trim();
+      const numText = toEnglishDigits(rawText);
+      if (numText !== '' && !isNaN(numText)) {
+        const arabText = toArabicDigits(numText);
+        if (rawText !== arabText) td.textContent = arabText;
+        colorize(td, numText);
+      }
+    }
   }
 
-  const observer = new MutationObserver(() => applyArabicGradesRules());
-  window.addEventListener('DOMContentLoaded', () => {
-    ['teacher-portal-grades-body', 'grades-table-body'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el, { childList: true, subtree: true, characterData: true });
-    });
-    applyArabicGradesRules();
-  });
+  // التحقق أن العنصر داخل أحد الجدولين
+  function isGradeInput(el) {
+    return el && el.tagName === 'INPUT' && el.closest('#grades-table-body, #teacher-portal-grades-body');
+  }
 
-  setInterval(applyArabicGradesRules, 800);
+  // 1. أثناء الكتابة: تلوين فوري فقط دون تغيير النص أو قطع التركيز نهائياً!
+  document.addEventListener('input', function(e) {
+    if (!isGradeInput(e.target)) return;
+    const engClean = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '');
+    colorize(e.target, engClean);
+    // تحديث ألوان الخلايا المحسوبة في نفس الصف فقط
+    formatCalculatedCells(e.target.closest('tr'));
+  }, true);
+
+  // 2. بعد الانتهاء من كتابة الرقم والانتقال لخانة أخرى: تحويله للخط العربي الهندي
+  document.addEventListener('focusout', function(e) {
+    if (!isGradeInput(e.target)) return;
+    let engClean = toEnglishDigits(e.target.value).replace(/[^0-9]/g, '');
+    if (engClean !== '' && parseInt(engClean, 10) > 100) engClean = '100';
+    e.target.value = toArabicDigits(engClean);
+    colorize(e.target, engClean);
+    formatCalculatedCells(e.target.closest('tr'));
+  }, true);
 })();
 </script>
 </body>
