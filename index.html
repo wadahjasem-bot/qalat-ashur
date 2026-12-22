@@ -883,17 +883,12 @@
                   </div>
                 </div>
               </div>
-          </div>
-              <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mt-3 mb-2 cursor-pointer select-none">
-                <input type="checkbox" id="teacher-remember-me" class="w-4 h-4 accent-emerald-700 rounded">
-                <span>حفظ اسم المستخدم والرقم السري للدخول</span>
-              </label>
-
               <button onclick="loginTeacherByPin()" class="w-full btn-gold-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
                 <i data-lucide="log-in" class="w-4 h-4"></i>
                 <span>دخول سجل التدريسي</span>
               </button>
             </div>
+
             <div id="teacher-workspace-card" class="hidden space-y-5">
               <div class="glass-card rounded-3xl p-5 bg-gradient-to-l from-emerald-900 to-emerald-800 text-white flex flex-wrap items-center justify-between gap-4">
                 <div>
@@ -4295,78 +4290,6 @@ function filterTeacherPortalClasses() {
 
   window.addEventListener('DOMContentLoaded', normalizeAll);
   document.addEventListener('change', () => setTimeout(normalizeAll, 150));
-})();
-</script>
-  <script>
-(function() {
-  const USER_KEY = 'qalat_ashur_saved_teacher_user';
-  const PIN_KEY  = 'qalat_ashur_saved_teacher_pin';
-  const REM_KEY  = 'qalat_ashur_saved_teacher_rem';
-
-  function loadSavedTeacherCreds() {
-    const uEl = document.getElementById('teacher-username-input');
-    const pEl = document.getElementById('teacher-pin-input');
-    const rEl = document.getElementById('teacher-remember-me');
-    if (!uEl || !pEl) return;
-
-    const shouldRemember = localStorage.getItem(REM_KEY) === '1';
-    if (rEl) rEl.checked = shouldRemember;
-
-    if (shouldRemember) {
-      const savedUser = localStorage.getItem(USER_KEY) || '';
-      const savedPin  = localStorage.getItem(PIN_KEY) || '';
-      if (savedUser) uEl.value = savedUser;
-      if (savedPin)  pEl.value = savedPin;
-    }
-  }
-
-  function saveTeacherCredsIfChecked() {
-    const uEl = document.getElementById('teacher-username-input');
-    const pEl = document.getElementById('teacher-pin-input');
-    const rEl = document.getElementById('teacher-remember-me');
-    if (!uEl || !pEl || !rEl) return;
-
-    if (rEl.checked) {
-      localStorage.setItem(REM_KEY, '1');
-      localStorage.setItem(USER_KEY, uEl.value.trim());
-      localStorage.setItem(PIN_KEY, pEl.value.trim());
-    } else {
-      localStorage.setItem(REM_KEY, '0');
-      localStorage.removeItem(USER_KEY);
-      localStorage.removeItem(PIN_KEY);
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', loadSavedTeacherCreds);
-
-  document.addEventListener('change', (e) => {
-    if (e.target && e.target.id === 'teacher-remember-me') {
-      saveTeacherCredsIfChecked();
-    }
-  });
-
-  document.addEventListener('input', (e) => {
-    if (e.target && (e.target.id === 'teacher-username-input' || e.target.id === 'teacher-pin-input')) {
-      const rEl = document.getElementById('teacher-remember-me');
-      if (rEl && rEl.checked) saveTeacherCredsIfChecked();
-    }
-  });
-
-  const origLogin = window.loginTeacherByPin;
-  if (typeof origLogin === 'function') {
-    window.loginTeacherByPin = function() {
-      saveTeacherCredsIfChecked();
-      return origLogin.apply(this, arguments);
-    };
-  }
-
-  const origLogout = window.logoutTeacherPortal;
-  if (typeof origLogout === 'function') {
-    window.logoutTeacherPortal = function() {
-      origLogout.apply(this, arguments);
-      setTimeout(loadSavedTeacherCreds, 50);
-    };
-  }
 })();
 </script>
 </body>
