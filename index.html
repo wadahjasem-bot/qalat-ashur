@@ -4399,33 +4399,47 @@ function filterTeacherPortalClasses() {
     }, 2500);
   }
 
-  function injectSaveGradesButton() {
-    if (document.getElementById('manual-save-grades-btn')) return;
-    const workspace = document.getElementById('teacher-workspace-card');
-    if (!workspace) return;
-
-    const wrapper = document.createElement('div');
-    wrapper.className = 'flex justify-end mt-3 mb-2';
-
+  function createSaveBtn(id) {
     const btn = document.createElement('button');
-    btn.id = 'manual-save-grades-btn';
+    btn.id = id;
     btn.type = 'button';
-    btn.className = 'bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer';
+    btn.className = 'bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer whitespace-nowrap';
     btn.innerHTML = '<span>✓</span><span>حفظ الدرجة</span>';
-
     btn.addEventListener('click', () => {
       if (typeof window.saveState === 'function') {
         window.saveState();
       }
       showSaveToast('تم حفظ الدرجات بنجاح ✓');
     });
-
-    wrapper.appendChild(btn);
-    workspace.appendChild(wrapper);
+    return btn;
   }
 
-  window.addEventListener('DOMContentLoaded', injectSaveGradesButton);
-  setTimeout(injectSaveGradesButton, 500);
+  function injectSaveGradesButtons() {
+    const workspace = document.getElementById('teacher-workspace-card');
+    if (!workspace) return;
+
+    // 1) الزر العلوي بجانب زر "إشعار الطلاب بالدرجة"
+    if (!document.getElementById('manual-save-grades-btn-top')) {
+      const notifyBtn = Array.from(workspace.querySelectorAll('button'))
+        .find(b => b.textContent && b.textContent.includes('إشعار الطلاب'));
+      if (notifyBtn && notifyBtn.parentNode) {
+        const topBtn = createSaveBtn('manual-save-grades-btn-top');
+        notifyBtn.parentNode.insertBefore(topBtn, notifyBtn);
+      }
+    }
+
+    // 2) الزر السفلي أسفل الجدول
+    if (!document.getElementById('manual-save-grades-btn')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex justify-end mt-3 mb-2';
+      wrapper.appendChild(createSaveBtn('manual-save-grades-btn'));
+      workspace.appendChild(wrapper);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', injectSaveGradesButtons);
+  setTimeout(injectSaveGradesButtons, 500);
+  setInterval(injectSaveGradesButtons, 1500);
 })();
 </script>
 </body>
