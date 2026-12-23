@@ -4380,5 +4380,53 @@ function filterTeacherPortalClasses() {
   }
 })();
 </script>
+  <script>
+(function() {
+  function showSaveToast(msg) {
+    let toast = document.getElementById('grade-save-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'grade-save-toast';
+      toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[9999] bg-emerald-700 text-white font-bold text-sm px-5 py-3 rounded-2xl shadow-xl transition-opacity duration-300 pointer-events-none';
+      toast.style.opacity = '0';
+      document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.style.opacity = '1';
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.opacity = '0';
+    }, 2500);
+  }
+
+  function injectSaveGradesButton() {
+    if (document.getElementById('manual-save-grades-btn')) return;
+    const workspace = document.getElementById('teacher-workspace-card');
+    if (!workspace) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'flex justify-end mt-3 mb-2';
+
+    const btn = document.createElement('button');
+    btn.id = 'manual-save-grades-btn';
+    btn.type = 'button';
+    btn.className = 'bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md flex items-center gap-2 transition cursor-pointer';
+    btn.innerHTML = '<span>✓</span><span>حفظ الدرجة</span>';
+
+    btn.addEventListener('click', () => {
+      if (typeof window.saveState === 'function') {
+        window.saveState();
+      }
+      showSaveToast('تم حفظ الدرجات بنجاح ✓');
+    });
+
+    wrapper.appendChild(btn);
+    workspace.appendChild(wrapper);
+  }
+
+  window.addEventListener('DOMContentLoaded', injectSaveGradesButton);
+  setTimeout(injectSaveGradesButton, 500);
+})();
+</script>
 </body>
 </html>
