@@ -1733,6 +1733,8 @@
       adminPin: DEFAULT_ADMIN_PIN,
       students: [],
       teachers: [],
+      deletedStudentIds: [],
+      deletedTeacherIds: [],
       grades: {},
       attendance: {},
       announcements: [],
@@ -2019,11 +2021,36 @@
       return used;
     }
 
-    function generateUniquePin(existingSet, digits = 4) {
-      let pin;
-      let attempts = 0;
+    function getDeterministicPin(seedStr, digits = 4) {
+      let hash = 0;
+      const str = String(seedStr || 'default');
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
       const min = digits === 6 ? 100000 : 1000;
       const span = digits === 6 ? 900000 : 9000;
+      return String(min + (Math.abs(hash) % span));
+    }
+
+    function generateUniquePin(existingSet, digits = 4, seedStr = null) {
+      let pin;
+      const min = digits === 6 ? 100000 : 1000;
+      const span = digits === 6 ? 900000 : 9000;
+      if (seedStr) {
+        let num = Number(getDeterministicPin(seedStr, digits));
+        let attempts = 0;
+        do {
+          pin = String(num);
+          if (!existingSet.has(pin)) {
+            existingSet.add(pin);
+            return pin;
+          }
+          num = min + ((num - min + 1) % span);
+          attempts++;
+        } while (attempts < span);
+      }
+      let attempts = 0;
       do {
         pin = String(Math.floor(min + Math.random() * span));
         attempts++;
@@ -2037,12 +2064,15 @@
       const usedUsernames = new Set();
       let changed = false;
 
+      if (!Array.isArray(appState.deletedStudentIds)) appState.deletedStudentIds = [];
+      if (!Array.isArray(appState.deletedTeacherIds)) appState.deletedTeacherIds = [];
+
       appState.students.forEach(s => {
-        if (!s.pin || !/^\d{4}$/.test(String(s.pin)) || used.has(String(s.pin))) {
-          s.pin = generateUniquePin(used, 4);
-          changed = true;
-        } else {
+        if (s.pin && /^\d{4}$/.test(String(s.pin)) && !used.has(String(s.pin))) {
           used.add(String(s.pin));
+        } else if (!s.pin || !/^\d{4}$/.test(String(s.pin))) {
+          s.pin = generateUniquePin(used, 4, s.emisId || s.id || s.name);
+          changed = true;
         }
       });
 
@@ -2060,11 +2090,11 @@
         }
         usedUsernames.add(String(t.username).toLowerCase());
 
-        if (!t.pin || !/^\d{6}$/.test(String(t.pin)) || used.has(String(t.pin))) {
-          t.pin = generateUniquePin(used, 6);
-          changed = true;
-        } else {
+        if (t.pin && /^\d{6}$/.test(String(t.pin)) && !used.has(String(t.pin))) {
           used.add(String(t.pin));
+        } else if (!t.pin || !/^\d{6}$/.test(String(t.pin))) {
+          t.pin = generateUniquePin(used, 6, t.emisId || t.id || t.username || t.name);
+          changed = true;
         }
       });
 
@@ -2082,23 +2112,48 @@
 
     function buildStudentsFromDefault() {
       const usedPins = new Set();
-      return DEFAULT_STUDENTS.map((s, idx) => ({
-        id: 'st_emis_' + (idx + 1),
-        name: s.name,
-        gradeId: GRADE_NAME_TO_ID[s.grade] || '1st_mid',
-        section: s.section || 'أ',
-        emisId: s.nationalId,
-        pin: generateUniquePin(usedPins, 4)
-      }));
+      const deletedSet = new Set(appState.deletedStudentIds || []);
+      return DEFAULT_STUDENTS
+        .map((s, idx) => ({
+          id: 'st_emis_' + (idx + 1),
+          name: s.name,
+          gradeId: GRADE_NAME_TO_ID[s.grade] || '1st_mid',
+          section: s.section || 'أ',
+          emisId: s.nationalId,
+          pin: generateUniquePin(usedPins, 4, s.nationalId || ('st_emis_' + (idx + 1)))
+        }))
+        .filter(s => !deletedSet.has(s.id) && !(s.emisId && deletedSet.has(s.emisId)));
     }
 
     function buildTeachersFromDefault() {
       const usedPins = new Set();
-      appState.students.forEach(s => { if (s.pin) usedPins.add(s.pin); });
-      return DEFAULT_TEACHERS.map(t => ({
-        ...t,
-        pin: generateUniquePin(usedPins, 6)
-      }));
+      appState.students.forEach(s => { if (s.pin) usedPins.add(String(s.pin)); });
+      const deletedSet = new Set(appState.deletedTeacherIds || []);
+      return DEFAULT_TEACHERS
+        .filter(t => !deletedSet.has(t.id) && !(t.emisId && deletedSet.has(t.emisId)))
+        .map(t => ({
+          ...t,
+          pin: generateUniquePin(usedPins, 6, t.emisId || t.id || t.username)
+        }));
+    }
+
+    function mergePeopleList(localList, remoteList, deletedIds) {
+      const deletedSet = new Set(deletedIds || []);
+      const map = new Map();
+      const addItem = (item) => {
+        if (!item || !item.id) return;
+        if (deletedSet.has(item.id) || (item.emisId && deletedSet.has(item.emisId))) return;
+        if (!map.has(item.id)) {
+          map.set(item.id, item);
+        } else {
+          const existing = map.get(item.id);
+          // نحافظ على الرقم السري الموجود مسبقاً ولا نبدله أبداً
+          map.set(item.id, { ...existing, ...item, pin: existing.pin || item.pin });
+        }
+      };
+      (Array.isArray(remoteList) ? remoteList : []).forEach(addItem);
+      (Array.isArray(localList) ? localList : []).forEach(addItem);
+      return Array.from(map.values());
     }
 
     function initDefaultData() {
@@ -2110,11 +2165,22 @@
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
+          const delStudents = Array.isArray(parsed.deletedStudentIds) ? parsed.deletedStudentIds : [];
+          const delTeachers = Array.isArray(parsed.deletedTeacherIds) ? parsed.deletedTeacherIds : [];
+          const delStSet = new Set(delStudents);
+          const delTrSet = new Set(delTeachers);
+
           appState = {
             adminUsername: parsed.adminUsername || DEFAULT_ADMIN_USER,
             adminPin: /^\d{6}$/.test(String(parsed.adminPin || '')) ? String(parsed.adminPin) : DEFAULT_ADMIN_PIN,
-            students: Array.isArray(parsed.students) && parsed.students.length > 0 ? parsed.students : buildStudentsFromDefault(),
-            teachers: Array.isArray(parsed.teachers) && parsed.teachers.length > 0 ? parsed.teachers : buildTeachersFromDefault(),
+            deletedStudentIds: delStudents,
+            deletedTeacherIds: delTeachers,
+            students: Array.isArray(parsed.students) && parsed.students.length > 0
+              ? parsed.students.filter(s => !delStSet.has(s.id) && !(s.emisId && delStSet.has(s.emisId)))
+              : buildStudentsFromDefault(),
+            teachers: Array.isArray(parsed.teachers) && parsed.teachers.length > 0
+              ? parsed.teachers.filter(t => !delTrSet.has(t.id) && !(t.emisId && delTrSet.has(t.emisId)))
+              : buildTeachersFromDefault(),
             grades: parsed.grades || {},
             attendance: parsed.attendance || {},
             announcements: Array.isArray(parsed.announcements) ? parsed.announcements : [],
@@ -2129,6 +2195,8 @@
 
       appState.adminUsername = DEFAULT_ADMIN_USER;
       appState.adminPin = DEFAULT_ADMIN_PIN;
+      appState.deletedStudentIds = [];
+      appState.deletedTeacherIds = [];
       appState.students = buildStudentsFromDefault();
       appState.teachers = buildTeachersFromDefault();
       appState.grades = {};
@@ -2164,13 +2232,18 @@
         const remoteState = JSON.parse(remoteDoc.payload);
         if (remoteState && remoteState.students && remoteState.teachers) {
           const prevNotifId = appState.notifications?.[0]?.id;
+          const mergedDeletedStudents = Array.from(new Set([...(appState.deletedStudentIds || []), ...(remoteState.deletedStudentIds || [])]));
+          const mergedDeletedTeachers = Array.from(new Set([...(appState.deletedTeacherIds || []), ...(remoteState.deletedTeacherIds || [])]));
+
           appState = {
             adminUsername: remoteState.adminUsername || DEFAULT_ADMIN_USER,
             adminPin: /^\d{6}$/.test(String(remoteState.adminPin || '')) ? String(remoteState.adminPin) : DEFAULT_ADMIN_PIN,
-            students: remoteState.students,
-            teachers: remoteState.teachers,
-            grades: remoteState.grades || {},
-            attendance: remoteState.attendance || {},
+            deletedStudentIds: mergedDeletedStudents,
+            deletedTeacherIds: mergedDeletedTeachers,
+            students: mergePeopleList(appState.students, remoteState.students, mergedDeletedStudents),
+            teachers: mergePeopleList(appState.teachers, remoteState.teachers, mergedDeletedTeachers),
+            grades: { ...(remoteState.grades || {}), ...(appState.grades || {}) },
+            attendance: { ...(remoteState.attendance || {}), ...(appState.attendance || {}) },
             announcements: remoteState.announcements || [],
             notifications: remoteState.notifications || [],
             scheduleFiles: remoteState.scheduleFiles || [],
@@ -3117,11 +3190,23 @@ const selectedClasses = classCheckedBoxes.map(cb => cb.value);
 
     function deletePerson(type, id) {
       if (type === 'student') {
+        const target = appState.students.find(s => s.id === id);
+        if (!Array.isArray(appState.deletedStudentIds)) appState.deletedStudentIds = [];
+        if (!appState.deletedStudentIds.includes(id)) appState.deletedStudentIds.push(id);
+        if (target && target.emisId && !appState.deletedStudentIds.includes(target.emisId)) {
+          appState.deletedStudentIds.push(target.emisId);
+        }
         appState.students = appState.students.filter(s => s.id !== id);
-        showToast('تم حذف الطالب');
+        showToast('تم حذف الطالب نهائياً ولن يعود عند التحديث');
       } else {
+        const target = appState.teachers.find(t => t.id === id);
+        if (!Array.isArray(appState.deletedTeacherIds)) appState.deletedTeacherIds = [];
+        if (!appState.deletedTeacherIds.includes(id)) appState.deletedTeacherIds.push(id);
+        if (target && target.emisId && !appState.deletedTeacherIds.includes(target.emisId)) {
+          appState.deletedTeacherIds.push(target.emisId);
+        }
         appState.teachers = appState.teachers.filter(t => t.id !== id);
-        showToast('تم حذف التدريسي');
+        showToast('تم حذف التدريسي نهائياً ولن يعود عند التحديث');
       }
       saveState();
       renderQuickGradeButtons();
