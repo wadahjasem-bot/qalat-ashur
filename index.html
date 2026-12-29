@@ -4527,5 +4527,219 @@ function filterTeacherPortalClasses() {
   setInterval(injectSaveGradesButtons, 1500);
 })();
 </script>
+  <!-- ==================== سكريبت الترتيب الأبجدي + حفظ البيانات + تثبيت الأرقام السرية ==================== -->
+<script>
+(function() {
+  const BACKUP_KEY = 'qalat_ashur_school_backup_safe';
+  const LOCKED_PINS_KEY = 'qalat_ashur_locked_pins_v1';
+
+  // 1) مقارنة عربية ذكية للترتيب الأبجدي
+  function normalizeArabicForSort(str) {
+    return String(str || '')
+      .trim()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/[\u064B-\u065F]/g, '');
+  }
+
+  function arabicCompare(a, b) {
+    const nameA = normalizeArabicForSort(a && a.name);
+    const nameB = normalizeArabicForSort(b && b.name);
+    return nameA.localeCompare(nameB, 'ar', { sensitivity: 'base' });
+  }
+
+  // 2) قراءة وحفظ خريطة الأرقام السرية المقفلة (لا تتغير أبداً)
+  function getLockedPinsMap() {
+    try {
+      return JSON.parse(localStorage.getItem(LOCKED_PINS_KEY) || '{}') || { students: {}, teachers: {} };
+    } catch (e) {
+      return { students: {}, teachers: {} };
+    }
+  }
+
+  function saveLockedPinsMap(map) {
+    try {
+      localStorage.setItem(LOCKED_PINS_KEY, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  // تثبيت واسترجاع الأرقام السرية لجميع الطلاب والمدرسين
+  function lockAndEnforcePins() {
+    if (typeof appState === 'undefined' || !appState) return;
+    const map = getLockedPinsMap();
+    if (!map.students) map.students = {};
+    if (!map.teachers) map.teachers = {};
+
+    // تثبيت أرقام الطلاب السرية (4 أرقام)
+    (appState.students || []).forEach(s => {
+      if (!s) return;
+      const keyById = s.id ? `id:${s.id}` : null;
+      const keyByEmis = s.emisId ? `emis:${s.emisId}` : null;
+
+      const lockedPin = (keyById && map.students[keyById]) || (keyByEmis && map.students[keyByEmis]);
+      if (lockedPin && /^\d{4}$/.test(String(lockedPin))) {
+        s.pin = String(lockedPin);
+      } else if (s.pin && /^\d{4}$/.test(String(s.pin))) {
+        if (keyById) map.students[keyById] = String(s.pin);
+        if (keyByEmis) map.students[keyByEmis] = String(s.pin);
+      }
+    });
+
+    // تثبيت أرقام المدرسين السرية (6 أرقام) + أسماء المستخدمين
+    (appState.teachers || []).forEach(t => {
+      if (!t) return;
+      const keyById = t.id ? `id:${t.id}` : null;
+      const keyByEmis = t.emisId ? `emis:${t.emisId}` : null;
+
+      const locked = (keyById && map.teachers[keyById]) || (keyByEmis && map.teachers[keyByEmis]);
+      if (locked && locked.pin && /^\d{6}$/.test(String(locked.pin))) {
+        t.pin = String(locked.pin);
+        if (locked.username) t.username = locked.username;
+      } else if (t.pin && /^\d{6}$/.test(String(t.pin))) {
+        const entry = { pin: String(t.pin), username: t.username || '' };
+        if (keyById) map.teachers[keyById] = entry;
+        if (keyByEmis) map.teachers[keyByEmis] = entry;
+      }
+    });
+
+    saveLockedPinsMap(map);
+  }
+
+  // 3) ترتيب الأسماء أبجدياً مع الحفاظ التام على الأرقام السرية
+  function sortAllNamesAlphabetically() {
+    if (typeof appState === 'undefined' || !appState) return;
+    if (Array.isArray(appState.students)) {
+      appState.students.sort(arabicCompare);
+    }
+    if (Array.isArray(appState.teachers)) {
+      appState.teachers.sort(arabicCompare);
+    }
+  }
+
+  // 4) حفظ احتياطي إضافي محلي
+  function saveLocalBackup() {
+    try {
+      if (typeof appState !== 'undefined' && appState) {
+        lockAndEnforcePins();
+        const serialized = JSON.stringify(appState);
+        localStorage.setItem(typeof STORAGE_KEY !== 'undefined' ? STORAGE_KEY : 'qalat_ashur_school_v6', serialized);
+        localStorage.setItem(BACKUP_KEY, serialized);
+      }
+    } catch (e) {
+      console.warn('تعذر حفظ النسخة الاحتياطية المحلية:', e);
+    }
+  }
+
+  function restoreIfNeeded() {
+    try {
+      const backupRaw = localStorage.getItem(BACKUP_KEY);
+      if (!backupRaw || typeof appState === 'undefined') return;
+      const backupState = JSON.parse(backupRaw);
+      if (!backupState) return;
+      appState.grades = { ...(backupState.grades || {}), ...(appState.grades || {}) };
+      appState.attendance = { ...(backupState.attendance || {}), ...(appState.attendance || {}) };
+    } catch (e) {}
+  }
+
+  // 5) تغليف saveState
+  const origSaveState = window.saveState;
+  window.saveState = function() {
+    lockAndEnforcePins();
+    sortAllNamesAlphabetically();
+    saveLocalBackup();
+    if (typeof origSaveState === 'function') {
+      return origSaveState.apply(this, arguments);
+    }
+  };
+
+  // 6) تغليف saveNewPerson (الترتيب الفوري وحفظ الرقم السري الجديد إن وجد أو تعديله يدوياً)
+  const origSaveNewPerson = window.saveNewPerson;
+  if (typeof origSaveNewPerson === 'function') {
+    window.saveNewPerson = function() {
+      const typeEl = document.getElementById('person-form-type');
+      const editIdEl = document.getElementById('person-form-edit-id');
+      const emisEl = document.getElementById('person-form-emisid');
+      const pinEl = document.getElementById('person-form-pin');
+      const userEl = document.getElementById('person-form-username');
+
+      const result = origSaveNewPerson.apply(this, arguments);
+
+      // إذا قام الأدمن نفسه بتعديل الرقم السري يدوياً أو إضافة شخص جديد، نحدّث القفل بذلك الرقم
+      try {
+        const map = getLockedPinsMap();
+        const type = typeEl ? typeEl.value : 'student';
+        const editId = editIdEl ? editIdEl.value : '';
+        const emis = emisEl ? emisEl.value.trim() : '';
+        const newPin = pinEl ? pinEl.value.trim() : '';
+        if (editId && newPin) {
+          if (type === 'student' && /^\d{4}$/.test(newPin)) {
+            map.students[`id:${editId}`] = newPin;
+            if (emis) map.students[`emis:${emis}`] = newPin;
+          } else if (type === 'teacher' && /^\d{6}$/.test(newPin)) {
+            const entry = { pin: newPin, username: userEl ? userEl.value.trim() : '' };
+            map.teachers[`id:${editId}`] = entry;
+            if (emis) map.teachers[`emis:${emis}`] = entry;
+          }
+          saveLockedPinsMap(map);
+        }
+      } catch (e) {}
+
+      lockAndEnforcePins();
+      sortAllNamesAlphabetically();
+      saveLocalBackup();
+      if (typeof renderPeopleTable === 'function') renderPeopleTable();
+      if (typeof renderPinsAdminTable === 'function') renderPinsAdminTable();
+      if (typeof renderGradesTable === 'function') renderGradesTable();
+      return result;
+    };
+  }
+
+  // 7) تغليف التحديث السحابي (Firebase) لمنع تغيير الأرقام السرية أو مسح الإدخالات
+  const origOnRemoteCloudUpdate = window.onRemoteCloudUpdate;
+  window.onRemoteCloudUpdate = function(remoteDoc) {
+    const localSnapshot = {
+      grades: { ...(appState.grades || {}) },
+      attendance: { ...(appState.attendance || {}) }
+    };
+    if (typeof origOnRemoteCloudUpdate === 'function') {
+      origOnRemoteCloudUpdate.apply(this, arguments);
+    }
+    appState.grades = { ...(appState.grades || {}), ...localSnapshot.grades };
+    appState.attendance = { ...(appState.attendance || {}), ...localSnapshot.attendance };
+    lockAndEnforcePins();
+    sortAllNamesAlphabetically();
+    saveLocalBackup();
+
+    if (typeof renderPeopleTable === 'function') renderPeopleTable();
+    if (typeof renderGradesTable === 'function') renderGradesTable();
+    if (typeof renderPinsAdminTable === 'function') renderPinsAdminTable();
+    if (typeof renderTeacherPortalGrades === 'function' && typeof loggedInTeacher !== 'undefined' && loggedInTeacher) {
+      renderTeacherPortalGrades();
+    }
+  };
+
+  // 8) حفظ إجباري قبل إغلاق أو تحديث الصفحة
+  window.addEventListener('beforeunload', () => {
+    if (window._gradeSaveTimer) clearTimeout(window._gradeSaveTimer);
+    lockAndEnforcePins();
+    sortAllNamesAlphabetically();
+    saveLocalBackup();
+  });
+
+  // 9) التهيئة عند فتح التطبيق
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      restoreIfNeeded();
+      lockAndEnforcePins();
+      sortAllNamesAlphabetically();
+      saveLocalBackup();
+      if (typeof renderPeopleTable === 'function') renderPeopleTable();
+      if (typeof renderGradesTable === 'function') renderGradesTable();
+      if (typeof renderPinsAdminTable === 'function') renderPinsAdminTable();
+    }, 150);
+  });
+})();
+</script>
 </body>
 </html>
