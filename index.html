@@ -4442,5 +4442,75 @@ function filterTeacherPortalClasses() {
   setInterval(injectSaveGradesButtons, 1500);
 })();
 </script>
+  <script>
+(function() {
+  function normalizeArabic(str) {
+    return (str || '')
+      .trim()
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي');
+  }
+
+  function sortArabicNames(a, b) {
+    return normalizeArabic(a).localeCompare(normalizeArabic(b), 'ar');
+  }
+
+  function sortTableBody(tbody) {
+    if (!tbody) return;
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+    if (rows.length < 2) return;
+
+    // تجاهل الصفوف التي لا تحتوي على أسماء (مثل صفوف الرسائل الفارغة)
+    const sortableRows = rows.filter(r => r.querySelectorAll('td').length >= 2);
+    if (sortableRows.length < 2) return;
+
+    // استخراج عمود اسم الطالب (عادةً العمود الثاني إن كان الأول تسلسلاً، أو الأول)
+    const getName = (row) => {
+      const cells = row.querySelectorAll('td');
+      const first = (cells[0]?.textContent || '').trim();
+      const second = (cells[1]?.textContent || '').trim();
+      return /^\d+$|^[٠-٩]+$/.test(first) ? second : first;
+    };
+
+    const sorted = [...sortableRows].sort((r1, r2) => sortArabicNames(getName(r1), getName(r2)));
+
+    // إعادة إدراج الصفوف فقط إذا تغير الترتيب الفعلي
+    let changed = false;
+    for (let i = 0; i < sorted.length; i++) {
+      if (sorted[i] !== sortableRows[i]) {
+        changed = true;
+        break;
+      }
+    }
+    if (!changed) return;
+
+    sorted.forEach((row, idx) => {
+      tbody.appendChild(row);
+      // تحديث رقم التسلسل في العمود الأول إن كان رقماً
+      const firstCell = row.querySelector('td');
+      if (firstCell && /^\d+$|^[٠-٩]+$/.test(firstCell.textContent.trim())) {
+        firstCell.textContent = (idx + 1).toString();
+      }
+    });
+  }
+
+  function sortAllStudentTables() {
+    document.querySelectorAll('table tbody').forEach(sortTableBody);
+  }
+
+  // تشغيل الترتيب عند تحميل الصفحة وبعد أي إضافة جديدة
+  window.addEventListener('DOMContentLoaded', sortAllStudentTables);
+  setTimeout(sortAllStudentTables, 600);
+
+  // مراقبة أي إضافة أو تحديث تلقائي في الجداول وإعادة الترتيب فوراً
+  const observer = new MutationObserver(() => {
+    clearTimeout(window.__qaSortTimer);
+    window.__qaSortTimer = setTimeout(sortAllStudentTables, 200);
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 </body>
 </html>
