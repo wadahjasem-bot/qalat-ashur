@@ -4741,90 +4741,157 @@ function filterTeacherPortalClasses() {
     }, 150);
   });
 })();
-</script>
-  <!-- ==================== سكريبت تصدير PDF احترافي يدعم العربية ==================== -->
+<!-- ==================== سكريبت تصدير PDF محدَّث ومضمون ==================== -->
 <script>
 (function() {
-  function exportElementToPDF(targetSelector, filename, orientation = 'landscape') {
-    const target = document.querySelector(targetSelector);
-    if (!target) {
-      if (typeof showToast === 'function') showToast('لا يوجد جدول متاح للتصدير حالياً');
+  function printFallback(tableEl, title) {
+    const win = window.open('', '_blank', 'width=1000,height=700');
+    if (!win) {
+      window.print();
+      return;
+    }
+    win.document.write(`
+      <html lang="ar" dir="rtl">
+      <head>
+        <meta charset="UTF-8" />
+        <title>${title}</title>
+        <style>
+          body { font-family: 'Cairo', Tahoma, Arial, sans-serif; direction: rtl; padding: 16px; }
+          h2 { text-align: center; margin-bottom: 12px; color: #064e3b; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+          th, td { border: 1px solid #94a3b8; padding: 6px 4px; }
+          th { background: #065f46; color: #ffffff; }
+          input { border: none; text-align: center; width: 100%; font-weight: bold; background: transparent; }
+          .no-print { display: none !important; }
+        </style>
+      </head>
+      <body>
+        <h2>${title}</h2>
+        ${tableEl.outerHTML}
+      </body>
+      </html>
+    `);
+    win.document.close();
+    win.focus();
+    setTimeout(() => { win.print(); }, 400);
+  }
+
+  function exportTableToPDF(tableSelector, filename, title, orientation = 'landscape') {
+    const table = document.querySelector(tableSelector);
+    if (!table) {
+      if (typeof showToast === 'function') showToast('لا يوجد جدول ظاهر للتصدير');
+      else alert('لا يوجد جدول ظاهر للتصدير');
       return;
     }
 
+    // استنساخ الجدول مع الاحتفاظ بقيم حقول الإدخال (input)
+    const clone = table.cloneNode(true);
+    const origInputs = table.querySelectorAll('input');
+    const cloneInputs = clone.querySelectorAll('input');
+    origInputs.forEach((inp, i) => {
+      if (cloneInputs[i]) {
+        const span = document.createElement('span');
+        span.textContent = inp.value || '';
+        span.style.fontWeight = 'bold';
+        if (inp.classList.contains('grade-fail')) span.style.color = '#dc2626';
+        cloneInputs[i].replaceWith(span);
+      }
+    });
+
+    // إزالة أزرار الإجراءات من النسخة المطبوعة
+    clone.querySelectorAll('.no-print').forEach(el => el.remove());
+
     if (typeof html2pdf === 'undefined') {
-      // بديل فوري في حال عدم توفر الإنترنت
-      window.print();
+      if (typeof showToast === 'function') showToast('تم فتح وضع الطباعة / الحفظ كـ PDF');
+      printFallback(clone, title);
       return;
     }
 
     if (typeof showToast === 'function') showToast('جاري تجهيز ملف PDF...');
 
+    const wrapper = document.createElement('div');
+    wrapper.dir = 'rtl';
+    wrapper.style.padding = '12px';
+    wrapper.style.background = '#ffffff';
+    wrapper.style.fontFamily = 'Cairo, Arial, sans-serif';
+    wrapper.innerHTML = `<h3 style="text-align:center;color:#064e3b;margin:0 0 10px 0;">${title}</h3>`;
+    clone.style.width = '100%';
+    clone.style.minWidth = '0';
+    wrapper.appendChild(clone);
+
     const opt = {
-      margin:       [8, 6, 8, 6],
-      filename:     filename,
-      image:        { type: 'jpeg', quality: 0.98 },
-      html2canvas:  { scale: 2, useCORS: true, logging: false },
-      jsPDF:        { unit: 'mm', format: 'a4', orientation: orientation }
+      margin:      [6, 6, 6, 6],
+      filename:    filename,
+      image:       { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, logging: false },
+      jsPDF:       { unit: 'mm', format: 'a4', orientation: orientation }
     };
 
-    html2pdf().set(opt).from(target).save().then(() => {
-      if (typeof showToast === 'function') showToast('تم تحميل ملف PDF بنجاح ✓');
-    }).catch(() => {
-      window.print();
-    });
+    try {
+      html2pdf().set(opt).from(wrapper).save().then(() => {
+        if (typeof showToast === 'function') showToast('تم تحميل ملف PDF بنجاح ✓');
+      }).catch(() => {
+        printFallback(clone, title);
+      });
+    } catch (e) {
+      printFallback(clone, title);
+    }
   }
 
-  function createPdfBtn(label, onClickFn) {
+  function createPdfBtn(id, label, onClickFn) {
     const btn = document.createElement('button');
+    btn.id = id;
     btn.type = 'button';
     btn.className = 'bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 shadow transition cursor-pointer no-print';
-    btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>${label}</span>`;
-    btn.addEventListener('click', onClickFn);
+    btn.innerHTML = `<span>📄</span><span>${label}</span>`;
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onClickFn();
+    });
     return btn;
   }
 
   function injectPdfButtons() {
-    // 1) زر تصدير PDF في سجل الدرجات العام
+    // 1) سجل الدرجات العام
     const gradesExcelBtn = document.querySelector('button[onclick*="exportGradesCSV"]');
     if (gradesExcelBtn && !document.getElementById('btn-pdf-grades')) {
-      const btn = createPdfBtn('تصدير PDF', () => {
+      const btn = createPdfBtn('btn-pdf-grades', 'تصدير PDF', () => {
         const cls = document.getElementById('grade-select-class');
         const sub = document.getElementById('grade-select-subject');
-        const clsName = cls ? cls.options[cls.selectedIndex]?.text || '' : '';
-        const subName = sub ? sub.value || '' : '';
-        exportElementToPDF('#section-grades .glass-card:last-of-type', `سجل_درجات_${clsName}_${subName}.pdf`, 'landscape');
+        const clsName = cls ? (cls.options[cls.selectedIndex]?.text || '') : '';
+        const subName = sub ? (sub.value || '') : '';
+        const title = `ثانوية قلعة آشور للبنين - سجل درجات (${clsName} - ${subName})`;
+        exportTableToPDF('#section-grades table', `سجل_درجات_${clsName}_${subName}.pdf`, title, 'landscape');
       });
-      btn.id = 'btn-pdf-grades';
       gradesExcelBtn.parentNode.insertBefore(btn, gradesExcelBtn.nextSibling);
     }
 
-    // 2) زر تصدير PDF في قائمة الطلاب والهيئة التدريسية
+    // 2) قوائم الطلاب والهيئة التدريسية
     const peopleExcelBtn = document.querySelector('button[onclick*="exportSectionsExcel"]');
     if (peopleExcelBtn && !document.getElementById('btn-pdf-people')) {
-      const btn = createPdfBtn('تصدير PDF', () => {
+      const btn = createPdfBtn('btn-pdf-people', 'تصدير PDF', () => {
         const isTeachers = typeof currentPeopleTab !== 'undefined' && currentPeopleTab === 'teachers';
-        const title = isTeachers ? 'الهيئة_التدريسية_قلعة_آشور' : 'قوائم_الطلاب_قلعة_آشور';
-        exportElementToPDF('#section-people .glass-card:last-of-type', `${title}.pdf`, 'portrait');
+        const title = isTeachers ? 'ثانوية قلعة آشور للبنين - الهيئة التدريسية' : 'ثانوية قلعة آشور للبنين - قوائم الطلاب';
+        exportTableToPDF('#section-people table', `${isTeachers ? 'الهيئة_التدريسية' : 'قوائم_الطلاب'}.pdf`, title, 'portrait');
       });
-      btn.id = 'btn-pdf-people';
       peopleExcelBtn.parentNode.insertBefore(btn, peopleExcelBtn.nextSibling);
     }
 
-    // 3) زر تصدير PDF في الحضور والغياب اليومي
+    // 3) الحضور والغياب اليومي
     const attExcelBtn = document.querySelector('button[onclick*="exportAttendanceExcel"]');
     if (attExcelBtn && !document.getElementById('btn-pdf-att')) {
-      const btn = createPdfBtn('تصدير PDF', () => {
+      const btn = createPdfBtn('btn-pdf-att', 'تصدير PDF', () => {
         const dateVal = document.getElementById('att-date-select')?.value || '';
-        exportElementToPDF('#section-attendance .glass-card:last-of-type', `سجل_الحضور_${dateVal}.pdf`, 'portrait');
+        const title = `ثانوية قلعة آشور للبنين - سجل الحضور (${dateVal})`;
+        exportTableToPDF('#section-attendance table', `سجل_الحضور_${dateVal}.pdf`, title, 'portrait');
       });
-      btn.id = 'btn-pdf-att';
       attExcelBtn.parentNode.insertBefore(btn, attExcelBtn.nextSibling);
     }
   }
 
   window.addEventListener('DOMContentLoaded', injectPdfButtons);
-  setTimeout(injectPdfButtons, 500);
+  setTimeout(injectPdfButtons, 600);
 })();
 </script>
 </body>
