@@ -4894,5 +4894,37 @@ function filterTeacherPortalClasses() {
   setTimeout(injectPdfButtons, 600);
 })();
 </script>
+  <!-- ==================== تسجيل دخول الإدارة الحقيقي (Firebase Auth) ==================== -->
+<script>
+  // دالة تسجيل دخول الإدارة بـ qalaashor@gmail.com
+  window.loginAdminWithFirebase = async function(password) {
+    const email = 'qalaashor@gmail.com';
+    try {
+      const auth = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth() : null;
+      if (!auth) {
+        alert('تعذّر الوصول إلى خدمة تسجيل الدخول في Firebase.');
+        return false;
+      }
+      await auth.signInWithEmailAndPassword(email, password);
+      alert('تم تسجيل دخول الإدارة بنجاح! يمكنك الآن التعديل والحفظ بأمان ✓');
+      return true;
+    } catch (err) {
+      alert('كلمة المرور غير صحيحة أو حدث خطأ: ' + (err.message || err));
+      return false;
+    }
+  };
+
+  // زر عائم صغير للإدارة (يظهر فقط لك لتسجيل الدخول الآمن عند الحاجة)
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.createElement('button');
+    btn.textContent = '🔐 دخول الإدارة الآمن';
+    btn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9999;background:#0f5132;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.25);';
+    btn.onclick = async () => {
+      const pass = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):');
+      if (pass) await window.loginAdminWithFirebase(pass);
+    };
+    document.body.appendChild(btn);
+  });
+</script>
 </body>
 </html>
