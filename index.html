@@ -4908,10 +4908,10 @@ function filterTeacherPortalClasses() {
       alert('تم تسجيل دخول الإدارة بنجاح ✓');
 
       // فتح لوحة الإدارة داخل التطبيق تلقائياً إن وجدت
-      if (typeof showAdminDashboard === 'function') showAdminDashboard();
-      if (typeof openAdminPanel === 'function') openAdminPanel();
-      if (typeof appState !== 'undefined') appState.isAdmin = true;
-
+      if (typeof isAdminUnlocked !== 'undefined') isAdminUnlocked = true;
+if (typeof appState !== 'undefined') appState.isAdmin = true;
+if (typeof updateAdminUIState === 'function') updateAdminUIState();
+if (typeof switchTab === 'function') switchTab('dashboard');
       return true;
     } catch (err) {
       alert('كلمة المرور غير صحيحة أو حدث خطأ: ' + (err.message || err));
