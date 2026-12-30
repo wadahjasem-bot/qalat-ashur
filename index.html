@@ -4919,16 +4919,18 @@ if (typeof switchTab === 'function') switchTab('dashboard');
     }
   };
 
-  window.addEventListener('DOMContentLoaded', () => {
-    const btn = document.createElement('button');
-    btn.textContent = '🔐 دخول الإدارة الآمن';
-    btn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:9999;background:#0f5132;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.25);';
-    btn.onclick = async () => {
-      const pass = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):');
-      if (pass) await window.loginAdminWithFirebase(pass);
-    };
-    document.body.appendChild(btn);
-  });
-</script>
+  (function() {
+  if (document.getElementById('fb-admin-btn')) return;
+  const btn = document.createElement('button');
+  btn.id = 'fb-admin-btn';
+  btn.textContent = '🔐 دخول الإدارة الآمن';
+  btn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:99999;background:#0f5132;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.25);';
+  btn.onclick = async () => {
+    const pass = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):');
+    if (pass) await window.loginAdminWithFirebase(pass);
+  };
+  document.body.appendChild(btn);
+})();
+ </script>
 </body>
 </html>
