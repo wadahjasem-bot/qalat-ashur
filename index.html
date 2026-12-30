@@ -4894,9 +4894,8 @@ function filterTeacherPortalClasses() {
   setTimeout(injectPdfButtons, 600);
 })();
 </script>
-  <!-- ==================== تسجيل دخول الإدارة الحقيقي (Firebase Auth) ==================== -->
+<!-- ==================== تسجيل دخول الإدارة الحقيقي (Firebase Auth) ==================== -->
 <script>
-  // دالة تسجيل دخول الإدارة بـ qalaashor@gmail.com
   window.loginAdminWithFirebase = async function(password) {
     const email = 'qalaashor@gmail.com';
     try {
@@ -4906,7 +4905,13 @@ function filterTeacherPortalClasses() {
         return false;
       }
       await auth.signInWithEmailAndPassword(email, password);
-      alert('تم تسجيل دخول الإدارة بنجاح! يمكنك الآن التعديل والحفظ بأمان ✓');
+      alert('تم تسجيل دخول الإدارة بنجاح ✓');
+
+      // فتح لوحة الإدارة داخل التطبيق تلقائياً إن وجدت
+      if (typeof showAdminDashboard === 'function') showAdminDashboard();
+      if (typeof openAdminPanel === 'function') openAdminPanel();
+      if (typeof appState !== 'undefined') appState.isAdmin = true;
+
       return true;
     } catch (err) {
       alert('كلمة المرور غير صحيحة أو حدث خطأ: ' + (err.message || err));
@@ -4914,7 +4919,6 @@ function filterTeacherPortalClasses() {
     }
   };
 
-  // زر عائم صغير للإدارة (يظهر فقط لك لتسجيل الدخول الآمن عند الحاجة)
   window.addEventListener('DOMContentLoaded', () => {
     const btn = document.createElement('button');
     btn.textContent = '🔐 دخول الإدارة الآمن';
