@@ -167,7 +167,7 @@
   <!-- محرك المزامنة السحابية الحية (Firebase SDK) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+   import { getAuth, signInAnonymously, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -179,7 +179,16 @@
       appId: "1:349947615007:web:e4ba3545b75575f533422a",
       measurementId: "G-5T5Q1CW326"
     };
-
+window.loginAdminWithFirebase = async function(password) {
+  const auth = getAuth();
+  await signInWithEmailAndPassword(auth, 'qalaashor@gmail.com', password);
+  alert('تم تسجيل دخول الإدارة بنجاح ✓');
+  if (typeof isAdminUnlocked !== 'undefined') isAdminUnlocked = true;
+  if (typeof appState !== 'undefined') appState.isAdmin = true;
+  if (typeof updateAdminUIState === 'function') updateAdminUIState();
+  if (typeof switchTab === 'function') switchTab('dashboard');
+  return true;
+};
     window.CloudSyncEngine = {
       db: null,
       docRef: null,
