@@ -886,7 +886,7 @@ window.loginAdminWithFirebase = async function(password) {
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">الرقم السري (6 أرقام):</label>
                   <div class="relative">
-                    <input type="password" id="teacher-pin-input" maxlength="6" dir="ltr" placeholder="••••••" onkeydown="if(event.key==='Enter') loginTeacherByPin()" class="w-full px-4 py-3 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-center font-mono font-extrabold text-lg tracking-widest bg-white" />
+                    <input type="password" id="teacher-pin-input" maxlength="32" dir="ltr" placeholder="••••••" onkeydown="if(event.key==='Enter') loginTeacherByPin()" class="w-full px-4 py-3 rounded-2xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-center font-mono font-extrabold text-lg tracking-widest bg-white" />
                     <button type="button" onclick="toggleSecretField('teacher-pin-input', this)" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
                       <i data-lucide="eye" class="w-5 h-5"></i>
                     </button>
@@ -3586,23 +3586,36 @@ const fnEl = document.getElementById(`${prefix}cell-final-${studentId}`) || docu
       document.getElementById('student-login-box').classList.remove('hidden');
     }
 
-    function loginTeacherByPin() {
-      const userInput = normalizeDigitsAndText(document.getElementById('teacher-username-input').value).toLowerCase();
-      const pinInput = normalizeDigitsAndText(document.getElementById('teacher-pin-input').value);
-      if (!userInput || !pinInput) {
-        showToast('يرجى إدخال اسم المستخدم والرقم السري (6 أرقام)');
-        return;
-      }
-      const found = appState.teachers.find(t =>
-        normalizeDigitsAndText(t.username || '').toLowerCase() === userInput &&
-        normalizeDigitsAndText(t.pin) === pinInput
-      );
-      if (!found) {
-        showToast('اسم المستخدم أو الرقم السري غير صحيح!');
-        return;
-      }
+   async function loginTeacherByPin() {
+  const userInput = normalizeDigitsAndText(document.getElementById('teacher-username-input').value).trim().toLowerCase();
+  const pinInput = document.getElementById('teacher-pin-input').value;
 
-      loggedInTeacher = found;
+  if (!userInput || !pinInput) {
+    showToast('يرجى إدخال اسم المستخدم وكلمة المرور');
+    return;
+  }
+
+  const email = userInput.includes('@') ? userInput : `${userInput}@qalat-ashur.local`;
+
+  try {
+    const { getAuth, signInWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+    const auth = getAuth();
+    await signInWithEmailAndPassword(auth, email, pinInput);
+  } catch (error) {
+    console.error('Firebase Teacher Login Error:', error.code);
+    showToast('اسم المستخدم أو كلمة المرور غير صحيحة!');
+    return;
+  }
+
+  // البحث عن بيانات المدرس بعد نجاح التحقق في Firebase
+  const found = appState.teachers.find(t =>
+    normalizeDigitsAndText(t.username || '').toLowerCase() === userInput
+  );
+
+  if (!found) {
+    showToast('تم التحقق من الحساب، لكن بيانات المدرس غير موجودة في القائمة.');
+    return;
+  }      loggedInTeacher = found;
       document.getElementById('teacher-login-box').classList.add('hidden');
       document.getElementById('teacher-workspace-card').classList.remove('hidden');
 
