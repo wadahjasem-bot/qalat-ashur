@@ -2283,21 +2283,16 @@ window.loginAdminWithFirebase = async function(password) {
         console.error('Failed to apply remote cloud state', e);
       }
     };
-
-    function switchTab(tabId) {
-      const protectedTabs = ['dashboard', 'attendance', 'people', 'grades'];
-      if (protectedTabs.includes(tabId) && !isAdminUnlocked) {
-        pendingAdminTab = tabId;
-        ['dashboard', 'attendance', 'announcements', 'people', 'grades', 'schedules', 'portals', 'admin-gate'].forEach(id => {
-          const sec = document.getElementById(`section-${id}`);
-          if (sec) sec.classList.add('hidden');
-        });
-        document.getElementById('section-admin-gate').classList.remove('hidden');
-        document.getElementById('page-title').textContent = PAGE_TITLES['admin-gate'];
-        setTimeout(() => document.getElementById('admin-user-input')?.focus(), 100);
-        safeCreateIcons();
-        return;
-      }
+function switchTab(tabId) {
+  const protectedTabs = ['dashboard', 'attendance', 'people', 'grades'];
+if (protectedTabs.includes(tabId) && !isAdminUnlocked) {
+    pendingAdminTab = tabId;
+    const p = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):');
+    if (p) {
+      window.loginAdminWithFirebase(p);
+    }
+    return;
+  }
 
       ['dashboard', 'attendance', 'announcements', 'people', 'grades', 'schedules', 'portals', 'admin-gate'].forEach(id => {
         const sec = document.getElementById(`section-${id}`);
