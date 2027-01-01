@@ -434,7 +434,7 @@ window.loginAdminWithFirebase = async function(password) {
                 </div>
               </div>
             </div>
-            <button onclick="verifyAdminLogin()" class="w-full btn-emerald-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
+           <button onclick="const p = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):'); if (p) window.loginAdminWithFirebase(p);" class="w-full btn-emerald-3d text-white font-extrabold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2">
               <i data-lucide="unlock" class="w-4 h-4"></i>
               <span>فتح لوحة تحكم الإدارة</span>
             </button>
@@ -4942,18 +4942,6 @@ if (typeof switchTab === 'function') switchTab('dashboard');
     }
   };
 
-  (function() {
-  if (document.getElementById('fb-admin-btn')) return;
-  const btn = document.createElement('button');
-  btn.id = 'fb-admin-btn';
-  btn.textContent = '🔐 دخول الإدارة الآمن';
-  btn.style.cssText = 'position:fixed;bottom:14px;left:14px;z-index:99999;background:#0f5132;color:#fff;border:2px solid #fff;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.25);';
-  btn.onclick = async () => {
-    const pass = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):');
-    if (pass) await window.loginAdminWithFirebase(pass);
-  };
-  document.body.appendChild(btn);
-})();
- </script>
+  </script>
 </body>
 </html>
