@@ -343,7 +343,7 @@ window.loginAdminWithFirebase = async function(password) {
           <span>لوحة تحكم الإدارة</span>
         </button>
 
-        <button onclick="switchTab('attendance')" id="nav-attendance" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
+        <button onclick="const p = prompt('أدخل كلمة مرور حساب الإدارة (qalaashor@gmail.com):'); if (p) window.loginAdminWithFirebase(p);" id="nav-attendance" class="nav-btn nav-tab-3d w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-right font-bold text-emerald-50">
           <i data-lucide="clipboard-check" class="w-5 h-5 text-emerald-300"></i>
           <span>الحضور والغياب اليومي</span>
         </button>
